@@ -42,4 +42,6 @@ triple 'ci -i -w00t'
 triple 'ci -i -nomoly'
 triple 'ci -i -w00t -nomoly'
 
+exit 0
+
 # t510 ends here

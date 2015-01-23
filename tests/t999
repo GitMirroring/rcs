@@ -444,4 +444,6 @@ test ! -f $lockfile || problem 'lock file not removed'
 
 cd ..
 
+exit 0
+
 # t999 ends here

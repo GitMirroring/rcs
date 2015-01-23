@@ -51,4 +51,6 @@ for p in $programs ; do
     grep -F 'Report bugs to' $hout || say_what $hcmd
 done
 
+exit 0
+
 # t150 ends here

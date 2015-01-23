@@ -34,4 +34,6 @@ triple 'ci -i4.20 -mOK -w00t'
 triple 'ci -i4.20 -mOK -nomoly'
 triple 'ci -i4.20 -mOK -w00t -nomoly'
 
+exit 0
+
 # t511 ends here
