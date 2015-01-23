@@ -450,14 +450,14 @@ AC_CACHE_CHECK([that `mmap' is sane],[rcs_cv_sane_mmap],[
   # AIX 3.2.0 read-only mmap updates last-modified time of file!
   AS_CASE([$cross_compiling],[no],[AS_CASE([$build_os],[*-aix* | aix*],[
     echo nonempty > conftest.data
-    bef=`date -r conftest.data`
-    sleep 2
+    sleep 1
+    echo later > conftest1
+    sleep 1
     dnl Note that we need not specify ACTION-IF-CROSS-COMPILING
     dnl for the ‘AC_RUN_IFELSE’ as the surrounding (^2) ‘AS_CASE’
     dnl skips this block (and jam ‘res=no’) if actually cross-compiling.
     AC_RUN_IFELSE([SIMPLE_MMAP_PROGRAM])
-    aft=`date -r conftest.data`
-    test "$bef" = "$aft" || res=no
+    test conftest1 -nt conftest.data || res=no
   ])],[res=no])
   rcs_cv_sane_mmap=$res
 ])
