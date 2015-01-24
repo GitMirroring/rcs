@@ -43,6 +43,11 @@
 
 #define exiting  _Noreturn
 
+/* Some compilers, notably:
+   - IBM XL C/C++ for AIX, V11.1 (5724-X13), Version: 11.01.0000.0019
+   don't like implicitly considering non-‘NULL’ pointers as ‘true’.  */
+#define BOOLEAN(x)  ((x) ? true : false)
+
 /* GCC attributes  */
 
 #define ARG_NONNULL(which)  _GL_ARG_NONNULL (which)

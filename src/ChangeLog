@@ -1,3 +1,13 @@
+2015-01-24  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[C slog] Add abstraction: BOOLEAN
+
+	This silences a warning under AIX.  Reported by Michael Felt:
+	<http://lists.gnu.org/archive/html/bug-rcs/2015-01/msg00007.html>.
+
+	* base.h (BOOLEAN): New macro.
+	* b-grok.c (maybe_read_atat): Use it.
+
 2015-01-22  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	Release: 5.9.4

@@ -408,7 +408,7 @@ maybe_read_atat (struct grok *g, struct atat **res)
     }
 
   CEND ();
-  return atat;
+  return BOOLEAN (atat);
 }
 
 static void
