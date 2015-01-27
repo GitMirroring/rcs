@@ -51,6 +51,9 @@ rcs_SOURCES = rcs.c $(subs:=.c) super.c
 
 LDADD = libparts.a -L$(top_builddir)/lib -lgnu
 
+## This is segregated in case we want to conditionalize, later.
+LDADD += $(LIBTHREAD)
+
 CLEANFILES = $(BUILT_SOURCES) $(subs)
 
 EXTRA_DIST = sub.TEMPLATE
