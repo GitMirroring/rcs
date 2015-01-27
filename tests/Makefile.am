@@ -24,6 +24,9 @@ check_PROGRAMS = btdt
 AM_CPPFLAGS = -I$(top_srcdir)/src -I$(top_srcdir)/lib
 btdt_LDADD = ../src/libparts.a ../lib/libgnu.a
 
+## This is segregated in case we want to conditionalize, later.
+btdt_LDADD += $(LIBTHREAD)
+
 # This helps certain RCS programs find their peers.
 PATHPREFIX = $(abs_top_builddir)/src
 
