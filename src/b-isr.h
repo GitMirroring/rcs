@@ -35,7 +35,7 @@ enum isr_actions
   };
 
 extern struct isr_scratch *isr_init (bool *be_quiet);
-extern void access_page (struct isr_scratch *scratch,
+extern char access_page (struct isr_scratch *scratch,
                          char const *filename,
                          char const *p);
 extern void isr_do (struct isr_scratch *scratch,

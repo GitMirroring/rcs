@@ -1,3 +1,10 @@
+2015-01-28  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[C int] Use local var to avoid gcc warning.
+
+	* b-isr.c (access_page): Change return type to ‘char’; return ‘t’.
+	* b-isr.h (access_page): Update func decl.
+
 2015-01-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[build slog] Fix bug: Propagate makefile var ‘LIBTHREAD’.

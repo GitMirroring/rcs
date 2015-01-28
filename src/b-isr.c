@@ -83,7 +83,7 @@ struct isr_scratch
 
 #define ISR(x)  (scratch->x)
 
-void
+char
 access_page (struct isr_scratch *scratch,
              char const *filename, char const *p)
 {
@@ -92,6 +92,9 @@ access_page (struct isr_scratch *scratch,
   ISR (access_name) = filename;
   t = *p;
   ISR (access_name) = NULL;
+  /* Give the compiler (specifically: "gcc -Wunused-but-set-variable")
+     one less reason to complain.  */
+  return t;
 }
 
 static void
