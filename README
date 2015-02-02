@@ -244,6 +244,10 @@ configure script skips the related tests and assumes the following defaults:
 Values are optimistic, unlike for the vars described at the beginning of
 this section, but anyway can be overridden in the usual manner.
 
+Another variable is ‘rcs_cv_LOGNAME_ro’ with optimistic value "no", which
+controls the order of the env vars consulted (normally LOGNAME before USER).
+If "yes", RCS is built to consult USER before LOGNAME.
+
 If you get good results cross-compiling, with or without such variable
 overrides, please consider sharing the good news by posting the configure
 script invocation to the bug-report address with subject "cross-compilation

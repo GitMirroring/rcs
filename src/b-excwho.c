@@ -157,6 +157,14 @@ setrid (void)
 #endif
 }
 
+#if USER_OVER_LOGNAME
+#define CONSULT_FIRST   "USER"
+#define CONSULT_SECOND  "LOGNAME"
+#else
+#define CONSULT_FIRST   "LOGNAME"
+#define CONSULT_SECOND  "USER"
+#endif
+
 char const *
 getusername (bool suspicious)
 /* Get and return the caller's login name.
@@ -169,8 +177,8 @@ getusername (bool suspicious)
 
       /* Prefer ‘getenv’ unless ‘suspicious’; it's much faster.  */
       if (suspicious
-          || (!JAM (cgetenv ("LOGNAME"))
-              && !JAM (cgetenv ("USER"))
+          || (!JAM (cgetenv (CONSULT_FIRST))
+              && !JAM (cgetenv (CONSULT_SECOND))
               && !(0 == getlogin_r (buf, BUFSIZ)
                    && JAM (str_save (buf)))))
         {

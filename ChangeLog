@@ -1,3 +1,12 @@
+2015-02-02  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[slog] Consult USER before LOGNAME if latter is configure-time readonly.
+
+	* configure.ac (rcs_cv_LOGNAME_ro): New AC_CACHE_CHECK.
+	(USER_OVER_LOGNAME): New RCS_CBOOL.
+	* doc/rcs.texi (Environment): Mention possible order
+	inversion of env var checks in footnote; remove paren pair.
+
 2015-01-23  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[build slog] Avoid "date -r".

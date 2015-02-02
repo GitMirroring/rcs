@@ -526,6 +526,18 @@ RCS_CBOOL([BAD_WAIT_IF_SIGCHLD_IGNORED],[no],[rcs_cv_tolerant_wait],
 
 # miscellaneous
 
+AC_CACHE_CHECK([if env var LOGNAME is readonly],[rcs_cv_LOGNAME_ro],[
+AS_IF([RCS_YESP([cross_compiling])],[rcs_cv_LOGNAME_ro=no],[
+saved_LOGNAME="$LOGNAME"
+LOGNAME=x"$LOGNAME" 2>/dev/null
+AS_IF([test "$LOGNAME" = "$saved_LOGNAME"],
+  [rcs_cv_LOGNAME_ro=yes],
+  [rcs_cv_LOGNAME_ro=no
+   LOGNAME="$saved_LOGNAME"])
+])])
+RCS_CBOOL([USER_OVER_LOGNAME],[yes],[rcs_cv_LOGNAME_ro],
+[Consult env var USER before env var LOGNAME?])
+
 AS_IF([RCS_YESP([GCC])],,[enable_coverage=no])
 AS_IF([RCS_YESP([enable_coverage])],[CFLAGS="$CFLAGS --coverage"])
 RCS_CBOOL([USE_NORMAL_EXIT],[yes],[enable_coverage],

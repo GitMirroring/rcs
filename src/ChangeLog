@@ -1,3 +1,11 @@
+2015-02-02  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[slog] Consult USER before LOGNAME if latter is configure-time readonly.
+
+	* b-excwho.c (CONSULT_FIRST, CONSULT_SECOND):
+	New #define:s, bifurcated on ‘USER_OVER_LOGNAME’.
+	(getusername): Use ‘CONSULT_FIRST’, ‘CONSULT_SECOND’.
+
 2015-01-28  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[C int] Use local var to avoid gcc warning.

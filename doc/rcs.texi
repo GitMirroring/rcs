@@ -1047,7 +1047,9 @@ of one of the environment variables @code{TMPDIR}, @code{TMP}, or
 @defvrx {Environment Variable} USER
 Absent @option{-w@var{login}}, or when @var{login} is omitted
 (@pxref{Misc common options}), commands check environment variables
-@code{LOGNAME} and @code{USER} (in that order).  If neither of these
+@code{LOGNAME} and @code{USER} in that order@footnote{However,
+on systems where env var @code{LOGNAME} is readonly at configure time,
+RCS checks @code{USER} first.}.  If neither of these
 are set, RCS queries the host for, and uses, your login.
 @end defvr
 
