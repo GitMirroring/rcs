@@ -23,10 +23,12 @@ $hey echo '                                       -*- org -*-'
 ##
 # Run the program $srcdir/fake/b.make to make ‘b’ and ‘b.d’.
 # Massage these a bit and compare them with that in $srcdir/fake.
-# NB: We jam env ‘LOGNAME=ttn’ to make comparison easier.
+# NB: We jam env vars ‘LOGNAME’ and ‘USER’ (both) to "ttn"
+# to make comparison easier.
 ##
 
-LOGNAME=ttn ; export LOGNAME
+LOGNAME=ttn 2>/dev/null ; export LOGNAME
+USER=ttn ; export USER
 
 prep_b_comparison
 TMPDIR="$wdabs"
