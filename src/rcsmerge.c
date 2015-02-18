@@ -54,7 +54,6 @@ rcsmerge_main (const char *cmd, int argc, char **argv)
   status = 0;                           /* Keep lint happy.  */
   tostdout = false;
   expandarg = suffixarg = versionarg = zonearg = quietarg;      /* no-op */
-  BE (pe) = X_DEFAULT;
 
   argc = getRCSINIT (argc, argv, &newargv);
   argv = newargv;

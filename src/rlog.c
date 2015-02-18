@@ -758,7 +758,6 @@ rlog_main (const char *cmd, int argc, char **argv)
   descflag = selectflag = shownames = true;
   onlylockflag = onlyRCSflag = false;
   out = stdout;
-  BE (pe) = X_DEFAULT;
 
   argc = getRCSINIT (argc, argv, &newargv);
   argv = newargv;

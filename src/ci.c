@@ -651,7 +651,6 @@ ci_main (const char *cmd, int argc, char **argv)
   Ttimeflag = false;
   altdate[0] = '\0';            /* empty alternate date for -d */
   usestatdate = false;
-  BE (pe) = X_DEFAULT;
 
   argc = getRCSINIT (argc, argv, &newargv);
   argv = newargv;

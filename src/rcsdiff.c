@@ -143,7 +143,6 @@ rcsdiff_main (const char *cmd, int argc, char **argv)
   file_labels = 0;
   expandarg = suffixarg = versionarg = zonearg = NULL;
   no_diff_means_no_output = true;
-  BE (pe) = X_DEFAULT;
 
   /* Room for runv extra + args [+ --binary] [+ 2 labels]
      + 1 file + 1 trailing null.  */

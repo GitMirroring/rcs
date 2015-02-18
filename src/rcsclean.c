@@ -122,7 +122,6 @@ rcsclean_main (const char *cmd, int argc, char **argv)
 
   expmode = -1;
   rev = NULL;
-  BE (pe) = X_DEFAULT;
   perform = true;
   unlockflag = false;
   Ttimeflag = false;

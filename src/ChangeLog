@@ -1,3 +1,17 @@
+2015-02-18  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Centralize "possible-endings" defaulting.
+
+	* rcsutil.c (gnurcs_init): Init ‘BE (pe)’ here.
+	* ci.c (ci_main): Don't init ‘BE (pe)’.
+	* co.c (co_main): Likewise.
+	* rcs.c (rcs_main): Likewise.
+	* rcsclean.c (rcsclean_main): Likewise.
+	* rcsdiff.c (rcsdiff_main): Likewise.
+	* rcsmerge.c (rcsmerge_main): Likewise.
+	* rlog.c (rlog_main): Likewise.
+	* base.h (X_DEFAULT): Delete #define.
+
 2015-02-02  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[slog] Consult USER before LOGNAME if latter is configure-time readonly.

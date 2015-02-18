@@ -420,7 +420,6 @@ co_main (const char *cmd, int argc, char **argv)
   author = date = rev = state = NULL;
   joinflag = NULL;
   expmode = -1;
-  BE (pe) = X_DEFAULT;
   tostdout = false;
   Ttimeflag = false;
 

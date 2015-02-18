@@ -117,20 +117,17 @@ enum kwsub
    SLASH        char             Principal filename separator.
    SLASHes      ‘case SLASHes:’  Labels all filename separators.
    ABSFNAME(p)  expression       Is p an absolute filename?
-   X_DEFAULT    string           Default value for -x option.
 */
 #if !WOE
 #define TMPDIR "/tmp"
 #define SLASH '/'
 #define SLASHes '/'
 #define ABSFNAME(p)  (isSLASH ((p)[0]))
-#define X_DEFAULT ",v"
 #else /* WOE */
 #define TMPDIR "\\tmp"
 #define SLASH "'\\'"
 #define SLASHes '\\': case '/': case ':'
 #define ABSFNAME(p)  (isSLASH ((p)[0]) || (p)[0] && (p)[1] == ':')
-#define X_DEFAULT "\\,v"
 #endif
 
 /* Must TZ be set for ‘gmtime_r’ to work?  */
@@ -488,7 +485,6 @@ struct behavior
   char const *pe;
   /* Possible endings, a slash-separated list of filename-end
      fragments to consider for recognizing the name of the RCS file.
-     FIXME: Push defaulting into library.
      -- [ci]main [co]main [rcs]main [rcsclean]main [rcsdiff]main
      -- rcssuffix
      -- [rcsmerge]main [rlog]main  */

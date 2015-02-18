@@ -1126,7 +1126,6 @@ rcs_main (const char *cmd, int argc, char **argv)
   boxrm.next = dc.byelocks;
   tprm = &boxrm;
   expmode = -1;
-  BE (pe) = X_DEFAULT;
   initflag = textflag = false;
   strict_selected = false;
   Ttimeflag = false;
