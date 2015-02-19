@@ -79,7 +79,14 @@ cleanup (int *exitstatus, struct work *work)
 
 #define OK(x)     (x)->string = finish_string (PLEXUS, &((x)->size))
 #define JAM(x,s)  do { ACCF ("%s", s); OK (x); } while (0)
-#define ADD(x,s)  do { ACCF ("%s", (x)->string); JAM (x, s); } while (0)
+
+#define ADD(x,s)  do                            \
+    {                                           \
+      accumulate_nbytes                         \
+        (PLEXUS, (x)->string, (x)->size);       \
+      JAM (x, s);                               \
+    }                                           \
+  while (0)
 
 static void
 incnum (char const *onum, struct cbuf *nnum)

@@ -401,11 +401,11 @@ string_from_atat (struct divvy *space, struct atat const *atat)
 
           while (SSIZE_MAX < len)
             {
-              accumulate_range (space, beg, beg + SSIZE_MAX);
+              accumulate_nbytes (space, beg, SSIZE_MAX);
               len -= SSIZE_MAX;
               beg += SSIZE_MAX;
             }
-          accumulate_range (space, beg, beg + len);
+          accumulate_nbytes (space, beg, len);
         }
       break;
     case RM_STDIO:

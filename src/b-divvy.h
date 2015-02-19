@@ -38,6 +38,8 @@ extern char *intern (struct divvy *divvy, char const *s, size_t len);
 extern void brush_off (struct divvy *divvy, void *ptr);
 extern void forget (struct divvy *divvy);
 extern void accf (struct divvy *divvy, char const *fmt, ...);
+extern void accumulate_nbytes (struct divvy *divvy,
+                               char const *start, size_t count);
 extern void accumulate_byte (struct divvy *divvy, int c);
 extern void accumulate_range (struct divvy *divvy,
                               char const *beg, char const *end);

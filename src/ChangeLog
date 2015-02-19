@@ -1,3 +1,13 @@
+2015-02-19  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Add abstraction: accumulate_nbytes
+
+	* b-divvy.c (accumulate_nbytes): New func.
+	* b-divvy.h (accumulate_nbytes): New func decl.
+	* b-fro.c (string_from_sym): Use ‘accumulate_nbytes’.
+	* ci.c (ADD): Likewise.
+	* rcsfnms.c (fin2open ACC): Likewise.
+
 2015-02-18  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Centralize "possible-endings" defaulting.

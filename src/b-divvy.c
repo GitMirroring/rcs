@@ -131,6 +131,12 @@ accf (struct divvy *divvy, char const *fmt, ...)
 }
 
 void
+accumulate_nbytes (struct divvy *divvy, char const *start, size_t count)
+{
+  obstack_grow (&divvy->space, start, count);
+}
+
+void
 accumulate_byte (struct divvy *divvy, int c)
 {
   obstack_1grow (&divvy->space, c);

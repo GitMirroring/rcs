@@ -222,7 +222,7 @@ fin2open (char const *d, size_t dlen,
    that fails and x is nonempty, try "dbasex".  Put these potential
    names in ‘m->tentative’ for ‘finopen’ to wrangle.  */
 {
-#define ACC(start)  accumulate_range (m->space, start, start + start ## len)
+#define ACC(start)  accumulate_nbytes (m->space, start, start ## len)
 #define OK()  m->tentative.string = finish_string (m->space, &m->tentative.size)
 
   /* Try "dRCS/basex".  */
