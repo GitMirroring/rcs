@@ -1,3 +1,9 @@
+2015-02-20  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[v] Spell "substitution" correctly.
+
+	* t380: ...here, in comments and error message.
+
 2015-02-02  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v slog] Jam both ‘LOGNAME’ and ‘USER’ env vars.

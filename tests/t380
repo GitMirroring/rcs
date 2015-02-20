@@ -1,4 +1,4 @@
-# t380 --- rlog reports "keyword substitutation: b"
+# t380 --- rlog reports "keyword substitution: b"
 #
 # Copyright (C) 2011-2015 Thien-Thi Nguyen
 #
@@ -19,13 +19,13 @@
 split_std_out_err no
 
 ##
-# Check that rlog properly reports "keyword substitutation: b".
+# Check that rlog properly reports "keyword substitution: b".
 ##
 
 must 'cp `bundled_commav zblob` $v'
 must 'rlog $v > $wd/rlog.out'
 grep 'keyword substitution: b' $wd/rlog.out \
-    || problem 'rlog did not report "keyword substitutation: b"'
+    || problem 'rlog did not report "keyword substitution: b"'
 
 exit 0
 
