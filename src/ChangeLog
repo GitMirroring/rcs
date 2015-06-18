@@ -1,3 +1,17 @@
+2015-06-18  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[C slog] Move ‘exiting’ to beginning of func decl.
+
+	Apparently, ‘gcc --std=c11’ does not abide the ‘exiting’
+	attribute appearing at the end of the func decl.
+	Reported by Romain Francoise.
+	See also <https://bugs.debian.org/778100>.
+
+	* b-complain.h (generic_fatal, fatal_syntax, fatal_sys)
+	* b-fb.h (Ierror, Oerror)
+	* base.h (unexpected_EOF, thank_you_and_goodnight):
+	Move ‘exiting’ attribute to beginning of func decl.
+
 2015-02-19  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Add abstraction: accumulate_nbytes
