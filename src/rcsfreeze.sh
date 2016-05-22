@@ -1,7 +1,7 @@
 #! /bin/sh
 # rcsfreeze - assign a symbolic revision number to a configuration of RCS files
 #
-# Copyright (C) 2010-2015 Thien-Thi Nguyen
+# Copyright (C) 2010-2016 Thien-Thi Nguyen
 #
 # This file is part of GNU RCS.
 #
