@@ -51,6 +51,15 @@ for p in $programs ; do
     grep -F 'Report bugs to' $hout || say_what $hcmd
 done
 
+##
+# Check that each program fails when given ‘--no-such-option’.
+##
+
+for p in $programs ; do
+    $p --no-such-option \
+        && problem "‘$p --no-such-option’ did not fail"
+done
+
 exit 0
 
 # t150 ends here

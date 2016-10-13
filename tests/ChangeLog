@@ -1,5 +1,11 @@
 2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add check for invalid option handling.
+
+	* t150: ...here, with nonsense option ‘--no-such-option’.
+
+2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v int] Make versioning infrastructure handle ‘rcs -V’.
 
 	* common-v (ver): Don't normalize the version
