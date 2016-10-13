@@ -1299,7 +1299,7 @@ Write to stdout instead of overwriting @var{receiving-sibling}.
 @item -q
 @xref{Misc common options}.  Suppress conflict warnings.
 
-@item -L@var{label}
+@item -L @var{label}
 (up to three times) Specify the conflict labels for
 @var{receiving-sibling}, @var{parent} and @var{other-sibling},
 respectively.

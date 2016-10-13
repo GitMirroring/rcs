@@ -1,3 +1,9 @@
+2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[doc] Fix bug: Add space between merge option ‘-L’ and its arg.
+
+	* doc/rcs.texi (merge): ...here.
+
 2015-02-02  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[slog] Consult USER before LOGNAME if latter is configure-time readonly.

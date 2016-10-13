@@ -114,7 +114,7 @@ Options:
   -e            Use `diff3 -e' style.
   -p            Write to stdout instead of overwriting RECEIVING-SIBLING.
   -q            Quiet mode; suppress conflict warnings.
-  -LLABEL       (up to three times) Specify the conflict labels for
+  -L LABEL      (up to three times) Specify the conflict labels for
                 RECEIVING-SIBLING, PARENT and OTHER-SIBLING, respectively.
   -V            Obsolete; do not use.
 */

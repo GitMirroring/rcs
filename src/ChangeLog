@@ -1,5 +1,11 @@
 2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[doc] Fix bug: Add space between merge option ‘-L’ and its arg.
+
+	* merge.c (:help comment): ...here.
+
+2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Simplify computation of obstack mask alignment.
 
 	* b-divvy.c (make_space): For ‘width’, replace assignment
