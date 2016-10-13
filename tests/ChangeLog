@@ -1,5 +1,12 @@
 2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add test for merge(1) w/ invalid options, arguments.
+
+	* t181: New file.
+	* Makefile.am (TESTS): Add t181.
+
+2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add checks for ‘rcs no-such-command’ and ‘rcs --help COMMAND’.
 
 	* t150: Source $srcdir/common-v;
