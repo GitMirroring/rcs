@@ -1,5 +1,15 @@
 2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add checks for ‘rcs no-such-command’ and ‘rcs --help COMMAND’.
+
+	* t150: Source $srcdir/common-v;
+	if prior to 5.9.0, exit early;
+	check that ‘rcs no-such-command’ fails;
+	check that ‘rcs --help COMMAND’ produces
+	identical output as ‘COMMAND --help’.
+
+2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add check for invalid option handling.
 
 	* t150: ...here, with nonsense option ‘--no-such-option’.
