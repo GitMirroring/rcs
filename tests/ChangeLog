@@ -1,3 +1,10 @@
+2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[v int] Add versioning infrastructure.
+
+	* common-v: New file.
+	* Makefile.am (EXTRA_DIST): Add common-v.
+
 2015-02-20  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v] Spell "substitution" correctly.
