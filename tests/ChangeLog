@@ -1,5 +1,12 @@
 2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v int] Make versioning infrastructure handle ‘rcs -V’.
+
+	* common-v (ver): Don't normalize the version
+	for RCS 5.7 and earlier; instead, use ‘rcs -V’.
+
+2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add test for ‘rcs --commands’ and ‘rcs --aliases’.
 
 	* t151: New file.
