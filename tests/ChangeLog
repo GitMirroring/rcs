@@ -1,5 +1,12 @@
 2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add test for ‘rcs --commands’ and ‘rcs --aliases’.
+
+	* t151: New file.
+	* Makefile.am (TESTS): Add t151.
+
+2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v int] Add versioning infrastructure.
 
 	* common-v: New file.
