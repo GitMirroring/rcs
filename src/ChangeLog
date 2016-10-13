@@ -1,3 +1,10 @@
+2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Simplify computation of obstack mask alignment.
+
+	* b-divvy.c (make_space): For ‘width’, replace assignment
+	plus conditional reassignment w/ single ‘?:’ expression.
+
 2015-06-18  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[C slog] Move ‘exiting’ to beginning of func decl.

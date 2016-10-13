@@ -46,10 +46,10 @@ make_space (char const name[])
   /* Set alignment to avoid segfault (on some hosts).
      The downside is wasted space on less-sensitive hosts.  */
   {
-    size_t widest = sizeof (off_t);
+    size_t widest = (sizeof (void *) > sizeof (off_t))
+      ? sizeof (void *)
+      : sizeof (off_t);
 
-    if (widest < sizeof (void *))
-      widest = sizeof (void *);
     obstack_alignment_mask (&divvy->space) = widest - 1;
   }
 
