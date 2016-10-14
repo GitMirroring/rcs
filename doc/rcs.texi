@@ -195,7 +195,7 @@ rlog's @option{-N} option.  Paul D.@tie{}Smith of Data General
 suggested improvements in option and error processing.  Adam Hammer
 of Purdue QAed.
 
-Thien-Thi Nguyen is responsibile for RCS 5.8.  He modernized the code
+Thien-Thi Nguyen is responsible for RCS 5.8.  He modernized the code
 base, build system, and manual pages, fixing some bugs on the way.  He
 added standard @option{--help}, @option{--version} processing, and wrote
 the documentation you are reading (gladly taking inspiration from the
