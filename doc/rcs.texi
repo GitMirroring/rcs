@@ -1170,7 +1170,7 @@ Force overwrite of working file.
 @xref{Misc common options}.
 
 @item -p[@var{rev}]
-Write to stdout instead of the working file.
+Write to standard output instead of the working file.
 
 @item -r[@var{rev}]
 Normal checkout.
@@ -1294,7 +1294,7 @@ Use @command{diff3} @option{-A}, @option{-E} (default), or @option{-e},
 respectively.
 
 @item -p
-Write to stdout instead of overwriting @var{receiving-sibling}.
+Write to standard output instead of overwriting @var{receiving-sibling}.
 
 @item -q
 @xref{Misc common options}.  Suppress conflict warnings.
@@ -1557,7 +1557,7 @@ The @code{-A} style generates the most verbose output.
 @xref{Invoking diff3,,,diff,The GNU Diffutils Manual}.
 
 @item -p[@var{rev}]
-Write to stdout instead of overwriting the working file.
+Write to standard output instead of overwriting the working file.
 
 @item -q[@var{rev}]
 @xref{Misc common options}.

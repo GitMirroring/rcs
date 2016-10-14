@@ -1,3 +1,9 @@
+2016-10-14  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[doc] Say "standard output" instead of "stdout".
+
+	* doc/rcs.texi (co, merge, rcsmerge): ...here.
+
 2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[doc] Fix bug: Add space between merge option ‘-L’ and its arg.
