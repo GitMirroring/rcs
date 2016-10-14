@@ -1,3 +1,13 @@
+2016-10-14  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[v] Add checks for ident(1) w/ various options, arguments.
+
+	* t390: Source $srcdir/common-v.
+	(flail): New func.
+	<Misc. command-line handling>:
+	Rewrite existing test to use ‘flail’;
+	add more tests; add tests for 5.9.0 and later.
+
 2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v] Add test for merge(1) w/ invalid options, arguments.
