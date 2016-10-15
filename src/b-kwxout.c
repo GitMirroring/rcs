@@ -248,7 +248,7 @@ keyreplace (struct pool_found *marker, struct expctx *ctx)
             GETCHAR (c, infile);
           while (c != KDELIM);
         }
-      afputc ('\n', out);
+      newline (out);
       awrite (cp, cs, out);
       sp1 = date2str (date, datebuf);
       if (VERSION (5) <= RCSv)
@@ -271,7 +271,7 @@ keyreplace (struct pool_found *marker, struct expctx *ctx)
           continue;
       for (;;)
         {
-          afputc ('\n', out);
+          newline (out);
           awrite (cp, cw, out);
           if (!ls)
             break;

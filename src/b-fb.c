@@ -137,6 +137,13 @@ afputc (int c, register FILE *f)
 }
 
 void
+newline (FILE *f)
+/* Write a newline character (U+0A) to ‘f’; abort on error.  */
+{
+  aputc ('\n', f);
+}
+
+void
 aputs (char const *s, FILE *iop)
 /* Put string ‘s’ on file ‘iop’, abort on error.  */
 {

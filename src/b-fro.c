@@ -486,7 +486,7 @@ atat_display (FILE *to, struct atat const *atat, bool ensure_newline_p)
       }
 
     if ('\n' != lc)
-      aputc ('\n', to);
+      newline (to);
   }
 }
 

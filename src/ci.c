@@ -1068,7 +1068,7 @@ ci_main (const char *cmd, int argc, char **argv)
                       while (ftello (frew) < hwm)
                         /* White out any earlier mistake with '\n's.
                            This is unlikely.  */
-                        afputc ('\n', frew);
+                        newline (frew);
                   }
               }
             else

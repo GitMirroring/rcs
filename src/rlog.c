@@ -206,7 +206,7 @@ putadelta (register struct delta const *node,
   if (node->commitid)
     aprintf (out, "%s commitid: %s", editscript ? ";" : "", node->commitid);
 
-  afputc ('\n', out);
+  newline (out);
   if ((log = node->log)
       && log->beg + 1 < ATAT_END (log))
     atat_display (out, log, true);
@@ -972,7 +972,7 @@ rlog_main (const char *cmd, int argc, char **argv)
             aprintf (out, ";\tselected revisions: %d", revno);
           }
 
-        afputc ('\n', out);
+        newline (out);
         if (descflag)
           {
             struct atat *desc = GROK (desc);

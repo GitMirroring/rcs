@@ -301,7 +301,7 @@ putdesc (struct cbuf *cb, bool textflag, char *textfile)
           *cb = cleanlogmsg (p, s);
         }
       putstring (frew, false, *cb, true);
-      aputc ('\n', frew);
+      newline (frew);
     }
 }
 
@@ -513,7 +513,7 @@ putstring (register FILE *out, bool delim, struct cbuf s, bool log)
       aputc (*sp++, out);
     }
   if (s.size && log)
-    aputc ('\n', out);
+    newline (out);
   aputc (SDELIM, out);
 }
 
@@ -533,7 +533,7 @@ putdftext (struct delta const *delta, struct fro *finfile,
 
   /* Put log.  */
   putstring (fout, true, delta->pretty_log, true);
-  aputc ('\n', fout);
+  newline (fout);
   /* Put text.  */
   aprintf (fout, "%s\n%c", TINYKS (text), SDELIM);
 

@@ -1,3 +1,16 @@
+2016-10-15  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Add abstraction: newline
+
+	* b-fb.c (newline): New func.
+	* b-fb.h (newline): New func decl.
+	* b-fro.c (atat_display): Use ‘newline’.
+	* b-kwxout.c (keyreplace): Likewise.
+	* ci.c (ci_main): Likewise.
+	* rcs.c (scanlogtext): Likewise.
+	* rcsgen.c (putdesc, putstring, putdftext): Likewise.
+	* rlog.c (putadelta, rlog_main): Likewise.
+
 2016-10-13  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[doc] Fix bug: Add space between merge option ‘-L’ and its arg.

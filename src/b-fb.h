@@ -32,6 +32,7 @@ extern void Ozclose (FILE **p);
 extern void aflush (FILE *f);
 extern void oflush (void);
 extern void afputc (int c, FILE *f);
+extern void newline (FILE *f);
 extern void aputs (char const *s, FILE *iop);
 extern void aprintf (FILE *iop, char const *fmt, ...)
   printf_string (2, 3);

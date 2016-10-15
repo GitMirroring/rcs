@@ -356,7 +356,7 @@ scanlogtext (struct adminstuff *dc,
         {
           afputc (SDELIM, to);
           putstring (to, false, nextdelta->pretty_log, true);
-          afputc ('\n', to);
+          newline (to);
         }
       else if (to)
         atat_put (to, log);
