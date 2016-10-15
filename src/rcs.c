@@ -354,8 +354,7 @@ scanlogtext (struct adminstuff *dc,
         }
       else if (nextdelta->pretty_log.string && nextdelta->selector)
         {
-          afputc (SDELIM, to);
-          putstring (to, false, nextdelta->pretty_log, true);
+          putstring (to, true, nextdelta->pretty_log, true);
           newline (to);
         }
       else if (to)

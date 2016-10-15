@@ -1,5 +1,12 @@
 2016-10-15  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Simplify ‘aputc’ + ‘putstring’ sequence.
+
+	* rcs.c (scanlogtext): Remove ‘aputc’ call; change
+	‘putstring’ arg DELIM to make it handle the ‘SDELIM’ output.
+
+2016-10-15  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Add abstraction: newline
 
 	* b-fb.c (newline): New func.
