@@ -1,5 +1,12 @@
 2016-10-15  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Add abstraction: put_SDELIM
+
+	* rcsgen.c (put_SDELIM): New static func.
+	(putstring, putdftext): Use ‘put_SDELIM’.
+
+2016-10-15  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Simplify ‘aputc’ + ‘putstring’ sequence.
 
 	* rcs.c (scanlogtext): Remove ‘aputc’ call; change

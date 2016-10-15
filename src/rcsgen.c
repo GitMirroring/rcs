@@ -494,6 +494,12 @@ putdtext (struct delta const *delta, char const *srcname,
   return true;
 }
 
+static void
+put_SDELIM (FILE *out)
+{
+  aputc (SDELIM, out);
+}
+
 void
 putstring (register FILE *out, bool delim, struct cbuf s, bool log)
 /* Output to ‘out’ one ‘SDELIM’ if ‘delim’, then the string ‘s’ with
@@ -504,17 +510,17 @@ putstring (register FILE *out, bool delim, struct cbuf s, bool log)
   register size_t ss;
 
   if (delim)
-    aputc (SDELIM, out);
+    put_SDELIM (out);
   sp = s.string;
   for (ss = s.size; ss; --ss)
     {
       if (*sp == SDELIM)
-        aputc (SDELIM, out);
+        put_SDELIM (out);
       aputc (*sp++, out);
     }
   if (s.size && log)
     newline (out);
-  aputc (SDELIM, out);
+  put_SDELIM (out);
 }
 
 void
@@ -546,7 +552,7 @@ putdftext (struct delta const *delta, struct fro *finfile,
           GETCHAR_OR (c, fin, goto done);
           if (c == SDELIM)
             /* Double up ‘SDELIM’.  */
-            aputc (SDELIM, fout);
+            put_SDELIM (fout);
           aputc (c, fout);
         }
     done:
@@ -568,7 +574,7 @@ putdftext (struct delta const *delta, struct fro *finfile,
                                 unexpected_EOF ();
                               });
                   if (c == SDELIM)
-                    aputc (SDELIM, fout);
+                    put_SDELIM (fout);
                   aputc (c, fout);
                 }
               while (c != '\n');
