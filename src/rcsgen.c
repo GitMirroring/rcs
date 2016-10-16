@@ -507,15 +507,22 @@ putstring (register FILE *out, struct cbuf s, bool log)
    nonempty.  Finally, output a terminating ‘SDELIM’.  */
 {
   register char const *sp;
-  register size_t ss;
+  char const *delim;
+  register size_t ss, span;
 
   put_SDELIM (out);
-  sp = s.string;
-  for (ss = s.size; ss; --ss)
+  for (sp = s.string, ss = s.size;
+       ss;
+       sp += span, ss -= span)
     {
-      if (*sp == SDELIM)
+      delim = memchr (sp, SDELIM, ss);
+      span = delim
+        ? delim - sp + 1U
+        : ss;
+
+      awrite (sp, span, out);
+      if (delim)
         put_SDELIM (out);
-      aputc (*sp++, out);
     }
   if (s.size && log)
     newline (out);

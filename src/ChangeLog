@@ -1,5 +1,12 @@
 2016-10-16  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Make ‘putstring’ more efficient.
+
+	* rcsgen.c (putstring): Don't loop byte by byte w/ ‘aputc’;
+	instead, loop over ‘SDELIM’-delimited byte ranges w/ ‘awrite’.
+
+2016-10-16  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Simplify ‘putstring’.
 
 	* rcsgen.c (putstring): No longer take 2nd arg DELIM;
