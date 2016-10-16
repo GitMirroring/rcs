@@ -1,3 +1,10 @@
+2016-10-16  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Prepare to simplify ‘putstring’.
+
+	* rcsgen.c (putdesc): Don't output ‘SDELIM’ here;
+	instead, arrange for ‘putstring’ to do it.
+
 2016-10-15  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Add abstraction: put_SDELIM

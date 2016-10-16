@@ -269,7 +269,7 @@ putdesc (struct cbuf *cb, bool textflag, char *textfile)
     {
       FLOW (to) = NULL;
       /* Get new description.  */
-      aprintf (frew, "\n\n%s\n%c", TINYKS (desc), SDELIM);
+      aprintf (frew, "\n\n%s\n", TINYKS (desc));
       if (!textfile)
         *cb = getsstdin ("t-", "description",
                          "NOTE: This is NOT the log message!\n");
@@ -300,7 +300,7 @@ putdesc (struct cbuf *cb, bool textflag, char *textfile)
             }
           *cb = cleanlogmsg (p, s);
         }
-      putstring (frew, false, *cb, true);
+      putstring (frew, true, *cb, true);
       newline (frew);
     }
 }
