@@ -300,7 +300,7 @@ putdesc (struct cbuf *cb, bool textflag, char *textfile)
             }
           *cb = cleanlogmsg (p, s);
         }
-      putstring (frew, true, *cb, true);
+      putstring (frew, *cb, true);
       newline (frew);
     }
 }
@@ -423,7 +423,7 @@ putadmin (void)
   if (REPO (log_lead).size)
     {
       aprintf (fout, "%s\t", TINYKS (comment));
-      putstring (fout, true, REPO (log_lead), false); SEMI_LF ();
+      putstring (fout, REPO (log_lead), false); SEMI_LF ();
     }
   if (kws != kwsub_kv)
     aprintf (fout, "%s\t%c%s%c%s",
@@ -501,16 +501,15 @@ put_SDELIM (FILE *out)
 }
 
 void
-putstring (register FILE *out, bool delim, struct cbuf s, bool log)
-/* Output to ‘out’ one ‘SDELIM’ if ‘delim’, then the string ‘s’ with
-   ‘SDELIM’s doubled.  If ‘log’ is set then ‘s’ is a log string; append
-   a newline if ‘s’ is nonempty.  */
+putstring (register FILE *out, struct cbuf s, bool log)
+/* Output to ‘out’ one ‘SDELIM’, then string ‘s’ with ‘SDELIM’s doubled.
+   If ‘log’ is set then ‘s’ is a log string; append a newline if ‘s’ is
+   nonempty.  Finally, output a terminating ‘SDELIM’.  */
 {
   register char const *sp;
   register size_t ss;
 
-  if (delim)
-    put_SDELIM (out);
+  put_SDELIM (out);
   sp = s.string;
   for (ss = s.size; ss; --ss)
     {
@@ -538,7 +537,7 @@ putdftext (struct delta const *delta, struct fro *finfile,
   aprintf (fout, "\n\n%s\n%s\n", delta->num, TINYKS (log));
 
   /* Put log.  */
-  putstring (fout, true, delta->pretty_log, true);
+  putstring (fout, delta->pretty_log, true);
   newline (fout);
   /* Put text.  */
   aprintf (fout, "%s\n%c", TINYKS (text), SDELIM);

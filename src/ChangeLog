@@ -1,5 +1,15 @@
 2016-10-16  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Simplify ‘putstring’.
+
+	* rcsgen.c (putstring): No longer take 2nd arg DELIM;
+	output initial ‘SDELIM’ unconditionally.
+	(putdesc, putadmin, putdftext): Update ‘putstring’ calls.
+	* base.h (putstring): Update func decl accordingly.
+	* rcs.c (scanlogtext): Update ‘putstring’ call.
+
+2016-10-16  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Prepare to simplify ‘putstring’.
 
 	* rcsgen.c (putdesc): Don't output ‘SDELIM’ here;

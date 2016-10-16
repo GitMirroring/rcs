@@ -792,7 +792,7 @@ void putadmin (void);
 void puttree (struct delta const *root, FILE *fout);
 bool putdtext (struct delta const *delta, char const *srcname,
                FILE *fout, bool diffmt);
-void putstring (FILE *out, bool delim, struct cbuf s, bool log);
+void putstring (FILE *out, struct cbuf s, bool log);
 void putdftext (struct delta const *delta, struct fro *finfile,
                 FILE *foutfile, bool diffmt);
 

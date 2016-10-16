@@ -354,7 +354,7 @@ scanlogtext (struct adminstuff *dc,
         }
       else if (nextdelta->pretty_log.string && nextdelta->selector)
         {
-          putstring (to, true, nextdelta->pretty_log, true);
+          putstring (to, nextdelta->pretty_log, true);
           newline (to);
         }
       else if (to)
