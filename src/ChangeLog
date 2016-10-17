@@ -1,3 +1,10 @@
+2016-10-17  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Add abstraction: afilename
+
+	* b-kwxout.c (afilename): New static func.
+	(keyreplace): Use ‘afilename’.
+
 2016-10-16  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Make ‘putstring’ more efficient.

@@ -66,6 +66,19 @@ escape_string (register FILE *out, register char const *s)
 }
 
 static void
+afilename (bool base, FILE *out)
+/* Output to ‘out’ either the full comma-v filename (‘base’ false)
+   or only its basename (‘base’ true).  In the process, escape
+   chars that would break ‘ci -k’.  */
+{
+  char const *filename = base
+    ? basefilename (REPO (filename))
+    : getfullRCSname ();
+
+  escape_string (out, filename);
+}
+
+static void
 keyreplace (struct pool_found *marker, struct expctx *ctx)
 /* Output the keyword value(s) corresponding to ‘marker’.
    Attributes are derived from ‘delta’.  */
@@ -105,9 +118,7 @@ keyreplace (struct pool_found *marker, struct expctx *ctx)
           break;
         case Id:
         case Header:
-          escape_string (out,
-                         marker->i == Id || RCSv < VERSION (4)
-                         ? basefilename (REPO (filename)) : getfullRCSname ());
+          afilename (marker->i == Id || RCSv < VERSION (4), out);
           aprintf (out, " %s %s %s %s",
                    delta->num,
                    date2str (date, datebuf),
@@ -132,7 +143,7 @@ keyreplace (struct pool_found *marker, struct expctx *ctx)
           break;
         case Log:
         case RCSfile:
-          escape_string (out, basefilename (REPO (filename)));
+          afilename (true, out);
           break;
         case Name:
           if (delta->name)
@@ -142,7 +153,7 @@ keyreplace (struct pool_found *marker, struct expctx *ctx)
           aputs (delta->num, out);
           break;
         case Source:
-          escape_string (out, getfullRCSname ());
+          afilename (false, out);
           break;
         case State:
           aputs (delta->state, out);
