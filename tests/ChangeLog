@@ -1,5 +1,11 @@
 2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add case for rcsclean test.
+
+	* t790: Invoke w/ ‘-V4 -V3’; check stderr output, too.
+
+2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add test for rlog warning for lock held on non-existent revision.
 
 	* t302: New file.

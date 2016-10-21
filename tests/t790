@@ -29,6 +29,14 @@ must 'rcsclean -kk'
 must 'rcsclean -kk -kk'
 must 'rcsclean -V4'
 
+# Also check warning.
+cmd='rcsclean -V4 -V3'
+must "$cmd 1>rout 2>rerr"
+noiselessness_rules rout "$cmd"
+silence_means_death rerr "$cmd"
+grep 'redefinition.*-V' rerr 1>/dev/null \
+     || problem "incorrect diagnostic"
+
 cd ..
 exit 0
 
