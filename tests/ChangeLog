@@ -1,5 +1,11 @@
 2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add check for warning for ‘rcs -V’.
+
+	* t150: ...here, for RCS 5.9.0 and later.
+
+2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add case for rcsclean test.
 
 	* t790: Invoke w/ ‘-V4 -V3’; check stderr output, too.

@@ -1,4 +1,4 @@
-# t150 --- availability to shell, --version / --help
+# t150 --- availability to shell, --version / --help / -V
 #
 # Copyright (C) 2010-2016 Thien-Thi Nguyen
 #
@@ -79,6 +79,19 @@ for p in $programs ; do
     hout=$wd/help-$p
     must '$hcmd | diff $hout -'
 done
+
+##
+# For RCS 5.9.0 and later, check that ‘rcs -V’ produces a warning.
+##
+
+rout=$wd/rout
+rerr=$wd/rerr
+cmd='rcs -V'
+must '$cmd 1>$rout 2>$rerr'
+silence_means_death $rout "$cmd"
+silence_means_death $rerr "$cmd"
+grep obsolete $rerr 1>/dev/null \
+     || problem 'invalid diagnostic'
 
 exit 0
 
