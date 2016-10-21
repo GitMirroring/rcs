@@ -112,28 +112,36 @@ exit 0
   t803 ; sym deref w/ common prefix (fixed in 5.8.2)
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t810 ; ‘ci -l -d -T’ => RCS file mtime set to epoch (fixed in 5.8.1)
+  t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * 5.8.1
   t301 ; ‘integrity’ syntax underspecified (fixed in 5.8.2)
   t803 ; sym deref w/ common prefix (fixed in 5.8.2)
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
+  t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * 5.8.2
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
+  t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * 5.9.0
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
+  t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * 5.9.1
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
+  t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * 5.9.2
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
+  t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * 5.9.3
   ;; t805 under OSX (see "bletcherous hack" above)
+  t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * 5.9.4
+  t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * end matter
 *** Local variables:
