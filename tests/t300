@@ -64,6 +64,15 @@ barf 'bad keyword in header' \
 barf 'missing author value in header' \
     'sed 10s/.ttn// `bundled_commav zblob` > $v'
 
+barf 'invalid substitution mode' \
+    'sed 6s/b/BAD/ `bundled_commav zblob` > $v'
+
+barf 'head names a non-existent revision' \
+    'sed 1s/1/2/g `bundled_commav one` > $v'
+
+barf 'spurious edits w/o corresponding index' \
+    'sed "20s/1.7/1.6/;22,26d" `bundled_commav b.d/1612,v` > $v'
+
 zinvasion ()
 {
     # $1 -- RCS file

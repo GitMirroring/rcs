@@ -1,5 +1,14 @@
 2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add cases to "rlog on invalid RCS file" test.
+
+	* t300: Add three test cases:
+	invalid substitution mode,
+	head names a non-existent revision,
+	spurious edits w/o corresponding index.
+
+2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[grok] Fix bug: Detect/diagnose missing string correctly.
 
 	* Makefile.am (XFAIL_TESTS): Remove t806.
