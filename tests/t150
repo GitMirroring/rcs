@@ -93,6 +93,32 @@ silence_means_death $rerr "$cmd"
 grep obsolete $rerr 1>/dev/null \
      || problem 'invalid diagnostic'
 
+##
+# For RCS 5.9.0 and later, check that ‘rlog -V2’ and ‘rlog -V5X’
+# (on a valid RCS file) produce range and type errors, respectively.
+##
+
+cp -f `bundled_commav empty` $v
+set +e
+
+flail ()
+{
+    # $1 -- arg for ‘rlog -V’
+    # $2 -- pattern to grep for
+    cmd="rlog -V$1"
+    pattern="$2"
+
+    $cmd $v 1>$rout 2>$rerr \
+        && problem "‘$cmd’ did not fail"
+    silence_means_death $rerr "$cmd"
+    noiselessness_rules $rout "$cmd"
+    grep "$pattern" $rerr 1>/dev/null \
+        || problem 'invalid diagnostic'
+}
+
+flail 2  out.of.range
+flail 5X isn.t.a.number
+
 exit 0
 
 # t150 ends here

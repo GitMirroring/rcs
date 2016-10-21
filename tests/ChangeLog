@@ -1,5 +1,13 @@
 2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add checks for ‘rlog -V...’ errors.
+
+	* t150 (flail): New func.
+	<top-level>: Copy ‘empty’ comma-v to $v; do ‘set +e’;
+	use ‘flail’ to check ‘rlog -V2’ and ‘rlog -V5X’.
+
+2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add check for warning for ‘rcs -V’.
 
 	* t150: ...here, for RCS 5.9.0 and later.
