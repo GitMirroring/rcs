@@ -1,5 +1,12 @@
 2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add test for rlog warning for lock held on non-existent revision.
+
+	* t302: New file.
+	* Makefile.am (TESTS): Add t302.
+
+2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add cases to "rlog on invalid RCS file" test.
 
 	* t300: Add three test cases:
