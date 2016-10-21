@@ -1,5 +1,11 @@
 2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Declare ‘ignoble’ as ‘exiting’.
+
+	* b-grok.c (ignoble): ...here.
+
+2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[grok] Fix bug: Detect/diagnose missing string correctly.
 
 	Regression introduced 2010-06-12, "Build atat object incrementally".

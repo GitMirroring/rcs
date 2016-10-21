@@ -94,6 +94,7 @@ pop_context (struct grok *g)
 
 #endif
 
+exiting
 static void
 ignoble (struct grok *g, char const *fmt, ...)
 {
