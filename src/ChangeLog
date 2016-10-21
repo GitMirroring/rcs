@@ -1,3 +1,14 @@
+2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[grok] Fix bug: Detect/diagnose missing string correctly.
+
+	Regression introduced 2010-06-12, "Build atat object incrementally".
+
+	* b-grok.c (maybe_read_atat): After skipping whitespace,
+	if the next char is not ‘SDELIM’, don't bother constructing
+	a length-zero atat and return ‘false’.
+	(must_read_atat): Change diagnostic to be similar to RCS 5.7.
+
 2016-10-17  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Add abstraction: afilename

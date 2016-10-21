@@ -335,7 +335,7 @@ atat_ineedexp_few (struct atat *atat, size_t i)
 static bool
 maybe_read_atat (struct grok *g, struct atat **res)
 {
-  struct atat *atat;
+  struct atat *atat = NULL;
   off_t beg;
   size_t lno_start;
   bool newlinep = false;
@@ -344,6 +344,12 @@ maybe_read_atat (struct grok *g, struct atat **res)
 
   CBEG ("atat");
   skip_whitespace (g);
+
+  /* Don't bother constructing an empty (length zero) atat
+     if there is nothing to do.  */
+  if (SDELIM != g->c)
+    goto done;
+
   lno_start = g->lno;
   beg = POS (-1);
   start_atat (g->systolic, true);
@@ -407,6 +413,7 @@ maybe_read_atat (struct grok *g, struct atat **res)
                                   + count * sizeof (off_t)));
     }
 
+ done:
   CEND ();
   return BOOLEAN (atat);
 }
@@ -415,7 +422,7 @@ static void
 must_read_atat (struct grok *g, struct atat **res, char const *role)
 {
   if (! maybe_read_atat (g, res))
-    BUMMER ("missing %s", role);
+    BUMMER ("missing string after %s", role);
 }
 
 #define MUST_ATAT(g,res,kw)  must_read_atat (g, res, TINYKS (kw))

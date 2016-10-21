@@ -1,3 +1,9 @@
+2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[grok] Fix bug: Detect/diagnose missing string correctly.
+
+	* Makefile.am (XFAIL_TESTS): Remove t806.
+
 2016-10-20  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v] Add test for missing string after ‘desc’, ‘log’, ‘text’.

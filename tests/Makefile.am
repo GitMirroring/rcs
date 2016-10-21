@@ -90,8 +90,6 @@ TESTS = \
  t900 \
  t999
 
-XFAIL_TESTS += t806
-
 EXTRA_DIST = $(TESTS) \
  common common-d common-i common-kn common-v \
  compgate \
