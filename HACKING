@@ -36,6 +36,10 @@ It lives in the repo but is not included in the distribution.
 *** copyright policy
 ***** update every year, unconditionally
 ***** (if (< 2 (- END BEGIN)) RANGE INDIVIDUAL)
+***** don't forget embedded (non-header) notices
+******* [[file:src/gnu-h-v.c][src/gnu-h-v.c]]
+******* [[file:src/rcsfreeze.sh][src/rcsfreeze.sh]]
+******* [[file:tests/btdt.c][tests/btdt.c]]
 
 * repo branch discipline
 *** no ‘master’ -- do not panic!

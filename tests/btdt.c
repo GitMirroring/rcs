@@ -165,7 +165,7 @@ main (int argc, char *argv[VLA_ELEMS (argc)])
   if (STR_SAME ("--version", argv[1]))
     {
       printf ("btdt (%s) %s\n", PACKAGE_NAME, PACKAGE_VERSION);
-      printf ("Copyright (C) 2010-2015 Thien-Thi Nguyen\n");
+      printf ("Copyright (C) 2010-2016 Thien-Thi Nguyen\n");
       printf ("License GPLv3+; GNU GPL version 3 or later"
               " <http://gnu.org/licenses/gpl.html>\n\n");
       argv[1] = "--help";
