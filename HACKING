@@ -130,6 +130,7 @@ It lives in the repo but is not included in the distribution.
     ;  getlogin_r
     ;  getopt-gnu
     ;    getopt-posix
+    ;    getprogname
     ;    gettext-h
     ;    gettimeofday
     ;  git-version-gen
@@ -142,11 +143,12 @@ It lives in the repo but is not included in the distribution.
     ;    isnanf-nolibm
     ;    isnanl-nolibm
     ;  largefile
+    ;    limits-h
     ;    lock
     ;    lstat
     ;    malloc-posix
     ;    math
-    ;    memchr
+    ;  memchr
     ;  mempcpy
     ;    memrchr
     ;  mkstemp
