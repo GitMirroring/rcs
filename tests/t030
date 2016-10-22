@@ -30,6 +30,11 @@ doubt=$wd/g.diff
 
 $hey echo '                                       -*- org -*-'
 
+# Sanity check (and coverage booster :-D).
+cmd='./btdt getoldkeys'
+eval $cmd \
+    && problem "‘$cmd’ did not fail"
+
 try ()
 {
     # $1 -- filename

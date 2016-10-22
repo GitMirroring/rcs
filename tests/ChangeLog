@@ -1,3 +1,9 @@
+2016-10-22  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[v] Add sanity check for ‘btdt getoldkeys’.
+
+	* t030: ...here, prior to other tests.
+
 2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v] Add checks for ‘rlog -V...’ errors.
