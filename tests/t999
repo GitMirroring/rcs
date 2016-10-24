@@ -437,6 +437,9 @@ date: $date;  author: w;  state: seriously-spurious;  lines: +14 -1
 EOF
 test $? = 0 || failed 'rlog'
 
+# Exercise RCSINIT processing.
+RCSINIT="-wnobody $RCSINIT"
+
 rlog a.c a.c >/dev/null
 test $? = 0 || failed 'rlog with working file repeated'
 

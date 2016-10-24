@@ -1,3 +1,10 @@
+2016-10-24  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[v] Exercise env var ‘RCSINIT’ processing.
+
+	* t999: ...here, prior to last rlog(1) command, w/ a
+	value that includes multiple options, requiring a space.
+
 2016-10-22  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v] Add sanity check for ‘btdt getoldkeys’.
