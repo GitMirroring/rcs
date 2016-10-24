@@ -148,6 +148,12 @@ accumulate_range (struct divvy *divvy, char const *beg, char const *end)
   obstack_grow (&divvy->space, beg, end - beg);
 }
 
+void
+accs (struct divvy *divvy, char const *string)
+{
+  obstack_grow (&divvy->space, string, strlen (string));
+}
+
 char *
 finish_string (struct divvy *divvy, size_t *result_len)
 {

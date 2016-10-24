@@ -1,3 +1,10 @@
+2016-10-24  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Make ‘accs’ into a function.
+
+	* b-divvy.c (accs): New func.
+	* b-divvy.h (accs): Replace macro w/ func decl.
+
 2016-10-21  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Declare ‘ignoble’ as ‘exiting’.

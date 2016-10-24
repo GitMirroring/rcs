@@ -43,6 +43,7 @@ extern void accumulate_nbytes (struct divvy *divvy,
 extern void accumulate_byte (struct divvy *divvy, int c);
 extern void accumulate_range (struct divvy *divvy,
                               char const *beg, char const *end);
+extern void accs (struct divvy *divvy, char const *string);
 extern char *finish_string (struct divvy *divvy, size_t *result_len);
 extern void *pointer_array (struct divvy *divvy, size_t count);
 extern void close_space (struct divvy *divvy);
@@ -55,7 +56,6 @@ extern void close_space (struct divvy *divvy);
 #define ZLLOC(n,type)          (zlloc (PLEXUS, #type, sizeof (type) * n))
 #define FALLOC(type)           (alloc (SINGLE, #type, sizeof (type)))
 #define FZLLOC(type)           (zlloc (SINGLE, #type, sizeof (type)))
-#define accs(divvy,string)     accf (divvy, "%s", string)
 
 #define SHACCR(b,e)      accumulate_range (PLEXUS, b, e)
 #define SHSTR(szp)       finish_string (PLEXUS, szp)
