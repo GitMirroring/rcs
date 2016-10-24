@@ -29,29 +29,23 @@
 #include "b-kwxout.h"
 
 static void
-escape_string (register FILE *out, register char const *s)
-/* Output to ‘out’ the string ‘s’,
-   escaping chars that would break ‘ci -k’.  */
+afilename (bool base, FILE *out)
+/* Output to ‘out’ either the full comma-v filename (‘base’ false)
+   or only its basename (‘base’ true).  In the process, escape
+   chars that would break ‘ci -k’.  */
 {
-  register char c;
+  char const *filename = base
+    ? basefilename (REPO (filename))
+    : getfullRCSname ();
+  char c;
 
-  for (;;)
-    switch ((c = *s++))
+  while ((c = *filename++))
+    switch (c)
       {
-      case 0:
-        return;
-      case '\t':
-        aputs ("\\t", out);
-        break;
-      case '\n':
-        aputs ("\\n", out);
-        break;
-      case ' ':
-        aputs ("\\040", out);
-        break;
-      case KDELIM:
-        aputs ("\\044", out);
-        break;
+      case '\t':   aputs ("\\t",   out); break;
+      case '\n':   aputs ("\\n",   out); break;
+      case ' ':    aputs ("\\040", out); break;
+      case KDELIM: aputs ("\\044", out); break;
       case '\\':
         if (VERSION (5) <= BE (version))
           {
@@ -63,19 +57,6 @@ escape_string (register FILE *out, register char const *s)
         aputc (c, out);
         break;
       }
-}
-
-static void
-afilename (bool base, FILE *out)
-/* Output to ‘out’ either the full comma-v filename (‘base’ false)
-   or only its basename (‘base’ true).  In the process, escape
-   chars that would break ‘ci -k’.  */
-{
-  char const *filename = base
-    ? basefilename (REPO (filename))
-    : getfullRCSname ();
-
-  escape_string (out, filename);
 }
 
 static void

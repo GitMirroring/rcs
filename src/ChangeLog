@@ -1,5 +1,12 @@
 2016-10-24  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Incorporate ‘escape_string’ into unique caller.
+
+	* b-kwxout.c (escape_string): Delete func.
+	(afilename): Do escaping here.
+
+2016-10-24  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Make ‘accs’ into a function.
 
 	* b-divvy.c (accs): New func.
