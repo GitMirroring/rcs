@@ -1,5 +1,12 @@
 2016-10-24  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Incorporate ‘normalize_arg’ into unique caller.
+
+	* merger.c (normalize_arg): Delete func.
+	(merge): Do argument normalization here.
+
+2016-10-24  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Incorporate ‘escape_string’ into unique caller.
 
 	* b-kwxout.c (escape_string): Delete func.

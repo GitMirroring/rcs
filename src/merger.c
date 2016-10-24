@@ -29,19 +29,6 @@
 #include "b-fro.h"
 #include "b-merger.h"
 
-static char const *
-normalize_arg (char const *s)
-/* If ‘s’ looks like an option, prepend ./ to it.  Return the result.  */
-{
-  if (*s == '-')
-    {
-      accf (PLEXUS, ".%c", SLASH);
-      return str_save (s);
-    }
-  else
-    return s;
-}
-
 int
 merge (bool tostdout, char const *edarg, struct symdef three_manifestations[3])
 /* Do ‘merge [-p] EDARG -L l0 -L l1 -L l2 a0 a1 a2’, where ‘tostdout’
@@ -57,7 +44,18 @@ merge (bool tostdout, char const *edarg, struct symdef three_manifestations[3])
   int s;
 
   for (i = 3; 0 <= --i;)
-    a[i] = normalize_arg (FNAME (i));
+    {
+      char const *filename = FNAME (i);
+
+      /* If a filename begins with hyphen, prepend ‘./’.  */
+      if ('-' == filename[0])
+        {
+          accf (PLEXUS, ".%c", SLASH);
+          a[i] = str_save (filename);
+        }
+      else
+        a[i] = filename;
+    }
 
   if (!edarg)
     edarg = "-E";
