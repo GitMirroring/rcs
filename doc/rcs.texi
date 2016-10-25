@@ -1664,6 +1664,21 @@ or by the user if @var{who} is omitted.
 
 @item -z@var{zone}
 @xref{Date option}.
+This option also changes the output format of the date to use
+hyphens instead of slashes.
+For example:
+
+@example
+$ rlog t,v  # @r{without -z}
+...
+date: 2010/10/02 04:35:26;  [...]
+...
+
+$ rlog -z+0200 t,v
+...
+date: 2010-10-02 06:35:26+02;  [...]
+...
+@end example
 @end table
 
 @ineffectual @samp{-q}, @samp{-T}

@@ -1,3 +1,10 @@
+2016-10-25  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[doc] Mention hyphens w/ ‘rlog -zZONE’.
+
+	* doc/rcs.texi (rlog): ...as opposed
+	to slashes, here, in the options table.
+
 2016-10-16  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[build int] Use gnulib module ‘memchr’.
