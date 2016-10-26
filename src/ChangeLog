@@ -1,3 +1,14 @@
+2016-10-25  Paul Eggert  <eggert@cs.ucla.edu>
+
+	[int] Fix stack crash and port to non-VLA
+
+	Crash reported by Michael Watters in:
+	http://lists.gnu.org/archive/html/bug-rcs/2016-10/msg00000.html
+	* b-fro.c: Include xalloc.h.
+	(string_from_atat): Use xnmalloc rather than a variable-length array.
+	VLAs (a) can crash if too big, and (b) are not supported by some C
+	compilers.  C11 no longer requires support for VLAs.
+
 2016-10-24  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Incorporate ‘normalize_arg’ into unique caller.

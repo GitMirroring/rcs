@@ -33,6 +33,7 @@
 #endif
 #include <unistd.h>
 #include "unistd-safer.h"
+#include "xalloc.h"
 #include "b-complain.h"
 #include "b-divvy.h"
 #include "b-fb.h"
@@ -381,7 +382,7 @@ string_from_atat (struct divvy *space, struct atat const *atat)
 {
   struct fro *f = atat->from;
   size_t count = atat->count;
-  struct range r[count];
+  struct range *r = xnmalloc (count, sizeof *r);
   struct cbuf cb;
   size_t i;
 
@@ -426,6 +427,7 @@ string_from_atat (struct divvy *space, struct atat const *atat)
       break;
     }
   cb.string = finish_string (space, &cb.size);
+  free (r);
   return cb;
 }
 
