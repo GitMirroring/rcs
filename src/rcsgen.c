@@ -461,16 +461,23 @@ void
 puttree (struct delta const *root, register FILE *fout)
 /* Output the delta tree with base ‘root’ in preorder to ‘fout’.  */
 {
-  if (!root)
-    return;
+  while (root)
+    {
+      if (root->selector)
+        putdelta (root, fout);
 
-  if (root->selector)
-    putdelta (root, fout);
-
-  puttree (root->ilk, fout);
-
-  for (struct wlink *ls = root->branches; ls; ls = ls->next)
-    puttree (ls->entry, fout);
+      struct wlink *ls = root->branches;
+      if (! ls)
+        root = root->ilk;
+      else
+        {
+          /* FIXME: This recurses deeply in the worst case.  */
+          puttree (root->ilk, fout);
+          for (; ls->next; ls = ls->next)
+            puttree (ls->entry, fout);
+          root = ls->entry;
+        }
+    }
 }
 
 bool

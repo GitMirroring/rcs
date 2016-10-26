@@ -1,3 +1,27 @@
+2016-10-26  Paul Eggert  <eggert@cs.ucla.edu>
+
+	[int] Fix stack crash for long branches
+
+	This does not fix all recursive calls, just enough to fix
+	likely cases, including the bug report by Haoming Chu at:
+	http://lists.gnu.org/archive/html/bug-rcs/2016-10/msg00002.html
+	* rlog.c (putadelta): Do not check ‘node->selector’; now the
+	caller’s responsibility.  Remove arg TRUNK; now inferred from
+	other args.  All callers changed.
+	(putadelta, putrunk): Omit ‘register’ as the compiler should
+	figure this stuff out nowadays.
+	* rcsgen.c (putree):
+	* rlog.c (putree, exttree, recentdate, extdate):
+	Avoid recursion in the common case where !root->branches.
+	* rlog.c (putree): Avoid recursion when outputting the last tree
+	in the forest.
+	(putabranch): Do not check whether arg is null; now the
+	caller’s responsibility.  Avoid recursion in the common case
+	where !root->selector.
+	(putforest): Return last tree in the forest.
+	(extractdelta): Return bool, not char.
+	(extdate): Return size_t, not int.  All callers changed.
+
 2016-10-25  Paul Eggert  <eggert@cs.ucla.edu>
 
 	[int] Fix stack crash and port to non-VLA
