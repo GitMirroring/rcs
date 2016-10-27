@@ -1,3 +1,12 @@
+2016-10-27  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[v] Add test for rlog ‘-d’ and ‘-z’.
+
+	* t314: New file.
+	* Makefile.am (TESTS, XFAIL_TESTS): Add t314.
+	* known-failures.in (5.7, 5.8, 5.8.1, 5.8.2)
+	(5.9.0, 5.9.1, 5.9.2, 5.9.3, 5.9.4): Add t314.
+
 2016-10-24  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v] Exercise env var ‘RCSINIT’ processing.

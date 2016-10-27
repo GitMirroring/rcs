@@ -51,6 +51,7 @@ TESTS = \
  t311 \
  t312 \
  t313 \
+ t314 \
  t320 \
  t370 \
  t380 \
@@ -90,6 +91,8 @@ TESTS = \
  t810 \
  t900 \
  t999
+
+XFAIL_TESTS += t314
 
 EXTRA_DIST = $(TESTS) \
  common common-d common-i common-kn common-v \

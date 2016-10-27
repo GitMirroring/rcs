@@ -99,6 +99,7 @@ exit 0
   t300 ; trailing junk incorrectly ignored
   t311 ; cannot handle [0-9]+ for state, author
   t313 ; rlog omits trailing newline for midline description
+  t314 ; rlog w/ various date-selection, timezone-output options
   t608 ; ‘rcs -m:’ barfs on empty log message (made optional in 5.8)
   t800 ; outdate everything leaves non-empty RCS file (fixed in 5.8)
   t801 ; ‘ci -dYYYY-DOW’ => "invalid date/time format" (fixed in 5.8)
@@ -106,6 +107,7 @@ exit 0
 
 * 5.8
   t301 ; ‘integrity’ syntax underspecified (fixed in 5.8.2)
+  t314 ; rlog w/ various date-selection, timezone-output options
   t320 ; ‘rlog -zLT’ => uninitialized ‘struct tm’ (fixed in 5.8.1)
        ; NB: test fails reliably only for x86-64 -- YMMV!
   t370 ; ‘rlog -dD1<D2’ => debugging output to stderr (fixed in 5.8.1)
@@ -116,31 +118,38 @@ exit 0
 
 * 5.8.1
   t301 ; ‘integrity’ syntax underspecified (fixed in 5.8.2)
+  t314 ; rlog w/ various date-selection, timezone-output options
   t803 ; sym deref w/ common prefix (fixed in 5.8.2)
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * 5.8.2
+  t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * 5.9.0
+  t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * 5.9.1
+  t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * 5.9.2
+  t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * 5.9.3
+  t314 ; rlog w/ various date-selection, timezone-output options
   ;; t805 under OSX (see "bletcherous hack" above)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * 5.9.4
+  t314 ; rlog w/ various date-selection, timezone-output options
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
 
 * end matter
