@@ -1,5 +1,11 @@
 2016-10-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	Fix bug: Handle time-zone specified sans numeric offset.
+
+	* Makefile.am (XFAIL_TESTS): Remove t314.
+
+2016-10-27  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add test for rlog ‘-d’ and ‘-z’.
 
 	* t314: New file.
