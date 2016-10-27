@@ -33,7 +33,6 @@
 #endif
 #include <unistd.h>
 #include "unistd-safer.h"
-#include "xalloc.h"
 #include "b-complain.h"
 #include "b-divvy.h"
 #include "b-fb.h"
@@ -382,23 +381,20 @@ string_from_atat (struct divvy *space, struct atat const *atat)
 {
   struct fro *f = atat->from;
   size_t count = atat->count;
-  struct range *r = xnmalloc (count, sizeof *r);
   struct cbuf cb;
   size_t i;
 
-  for (i = 0; i < count; i++)
-    {
-      r[i].beg = 1 + (i ? atat->holes[i - 1] : atat->beg);
-      r[i].end = atat->holes[i];
-    }
+#define RBEG(i)  (1 + (i ? atat->holes[i - 1] : atat->beg))
+
   switch (f->rm)
     {
     case RM_MMAP:
     case RM_MEM:
       for (i = 0; i < count; i++)
         {
-          char const *beg = f->base + r[i].beg;
-          off_t len = r[i].end - r[i].beg;
+          off_t rbeg = RBEG (i);
+          char const *beg = f->base + rbeg;
+          off_t len = atat->holes[i] - rbeg;
 
           while (SSIZE_MAX < len)
             {
@@ -416,10 +412,10 @@ string_from_atat (struct divvy *space, struct atat const *atat)
 
         for (i = 0; i < count; i++)
           {
-            off_t pos = r[i].beg;
+            off_t pos = RBEG (i);
 
             fseeko (stream, pos, SEEK_SET);
-            while (pos++ < r[i].end)
+            while (pos++ < atat->holes[i])
               accumulate_byte (space, getc (f->stream));
           }
         fseeko (stream, was, SEEK_SET);
@@ -427,8 +423,9 @@ string_from_atat (struct divvy *space, struct atat const *atat)
       break;
     }
   cb.string = finish_string (space, &cb.size);
-  free (r);
   return cb;
+
+#undef RBEG
 }
 
 void

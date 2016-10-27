@@ -1,5 +1,17 @@
 2016-10-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Avoid unnecessary allocation in ‘string_from_atat’.
+
+	This is a continuation of 2016-10-25,
+	"Fix stack crash and port to non-VLA".
+
+	* b-fro.c: Don't #include "xalloc.h".
+	(string_from_atat RBEG): New local macro.
+	(string_from_atat): Don't bother constructing an array
+	of ranges; instead, use ‘RBEG’ and ‘atat->holes’ directly.
+
+2016-10-27  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	Fix bug: Handle time-zone specified sans numeric offset.
 
 	* partime.c (parzone): When only the name is given,
