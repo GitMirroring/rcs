@@ -1,5 +1,12 @@
 2016-10-29  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add test for ‘rcs -i -kSUBST’.
+
+	* t500: New file.
+	* Makefile.am (TESTS): Add t500.
+
+2016-10-29  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add check for rcsdiff handling of "slightly binary" files.
 
 	* t160: ...here, after all other checks.
