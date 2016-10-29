@@ -1,5 +1,11 @@
 2016-10-29  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add check for rcsdiff handling of "slightly binary" files.
+
+	* t160: ...here, after all other checks.
+
+2016-10-29  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v int] Precompute nul-in-ed-script RCS file.
 
 	* fake/nul-in-ed-script.GNUmakefile: New file.

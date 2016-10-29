@@ -251,6 +251,16 @@ else
     $hey echo '(skipped)'
 fi
 
+##
+# * For "slightly binary" files (not -kb but with embedded NUL),
+#   check for exit value 2.
+##
+
+$hey echo '* slightly binary'
+must 'cp -f `bundled_commav nul-in-ed-script` $v'
+must 'co -u $w'
+ev 2 -r1.1
+
 exit 0
 
 # t160 ends here
