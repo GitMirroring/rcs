@@ -1,3 +1,12 @@
+2016-10-29  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	rlog: Fix bug: Handle ed script with embedded NUL.
+
+	Regression introduced 2010-05-24, "Rewrite parsing".
+
+	* rlog.c (count_a_d): Don't use ‘memchr’
+	to scan for newline; instead, use ‘memchr’.
+
 2016-10-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Avoid unnecessary allocation in ‘string_from_atat’.

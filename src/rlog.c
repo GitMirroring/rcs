@@ -132,9 +132,10 @@ static void
 count_a_d (long *a, long *d, struct atat *edits)
 {
   struct cbuf s = string_from_atat (SINGLE, edits);
+  char const *end = s.string + s.size;
   long *totals = zlloc (SINGLE, __func__, 2 * sizeof (long));
 
-  for (char const *p = s.string; p < s.string + s.size; p++)
+  for (char const *p = s.string; p < end; p++)
     {
       bool addp = ('a' == *p++);
       long count;
@@ -147,9 +148,13 @@ count_a_d (long *a, long *d, struct atat *edits)
       if (addp)
         /* Ignore the actual lines.  */
         while (count--)
-          if (! (p = strchr (++p, '\n')))
-            /* No final newline; skip out.  */
-            goto done;
+          {
+            size_t remaining = end - p;
+
+            if (! (p = memchr (++p, '\n', remaining)))
+              /* No final newline; skip out.  */
+              goto done;
+          }
     }
  done:
   *a = totals[1];

@@ -1,5 +1,11 @@
 2016-10-29  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	rlog: Fix bug: Handle ed script with embedded NUL.
+
+	* Makefile.am (XFAIL_TESTS): Remove t807.
+
+2016-10-29  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add test for rlog +/- summation in presence of NUL.
 
 	* t807: New file.
