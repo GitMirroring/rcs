@@ -88,9 +88,12 @@ TESTS = \
  t804 \
  t805 \
  t806 \
+ t807 \
  t810 \
  t900 \
  t999
+
+XFAIL_TESTS += t807
 
 EXTRA_DIST = $(TESTS) \
  common common-d common-i common-kn common-v \

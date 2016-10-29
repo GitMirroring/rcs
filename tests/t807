@@ -1,0 +1,60 @@
+# t807 --- rlog +/- summation w/ NUL in ed script
+#
+# Copyright (C) 2016 Thien-Thi Nguyen
+#
+# This program is free software: you can redistribute it and/or
+# modify it under the terms of the GNU General Public License as
+# published by the Free Software Foundation, either version 3 of
+# the License, or (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty
+# of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+# See the GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+. $srcdir/common
+split_std_out_err no
+$hey set -x
+
+##
+# Check that rlog counts additions/deletions accurately
+# in the presence of NUL in the ed script (‘text’ string).
+##
+
+set -e
+
+# Initial commit:
+# |^@         (actually: single NUL on its own line)
+# |two
+# |three
+printf \\0\\ntwo\\nthree\\n > $w
+rcs -i -t- $w $v
+ci -l -mA $w $v
+
+# Second commit, comprising a change in two lines (1 and 3):
+# |one
+# |two
+# |THREE
+#
+# This essentially sets up x,v to contain frag:
+# |text
+# |@d1 1
+# |a1 1
+# |^@         (actually: single NUL on its own line)
+# |d3 1
+# |a3 1
+# |three
+# |@
+printf one\\ntwo\\nTHREE\\n > $w
+ci -u -mB $w $v
+set +e
+
+must 'rlog $v > $wd/rout'
+must "grep -F 'lines: +2 -2' $wd/rout"
+
+exit 0
+
+# t807 ends here
