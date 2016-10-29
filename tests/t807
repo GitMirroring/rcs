@@ -19,38 +19,12 @@
 split_std_out_err no
 $hey set -x
 
+must 'cp `bundled_commav nul-in-ed-script` $v'
+
 ##
 # Check that rlog counts additions/deletions accurately
 # in the presence of NUL in the ed script (‘text’ string).
 ##
-
-set -e
-
-# Initial commit:
-# |^@         (actually: single NUL on its own line)
-# |two
-# |three
-printf \\0\\ntwo\\nthree\\n > $w
-rcs -i -t- $w $v
-ci -l -mA $w $v
-
-# Second commit, comprising a change in two lines (1 and 3):
-# |one
-# |two
-# |THREE
-#
-# This essentially sets up x,v to contain frag:
-# |text
-# |@d1 1
-# |a1 1
-# |^@         (actually: single NUL on its own line)
-# |d3 1
-# |a3 1
-# |three
-# |@
-printf one\\ntwo\\nTHREE\\n > $w
-ci -u -mB $w $v
-set +e
 
 must 'rlog $v > $wd/rout'
 must "grep -F 'lines: +2 -2' $wd/rout"
