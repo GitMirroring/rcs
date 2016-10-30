@@ -1,5 +1,13 @@
 2016-10-30  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v cov] Add some '@' chars in ‘log’, ‘text’ strings.
+
+	* fake/two (4.21): Add '@' in ‘text’ string.
+	(4.20): Add '@' in ‘log’ string.
+	* t160: Update accordingly.
+
+2016-10-30  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add some checks for unrecognized date/time handling.
 
 	* t314 (flail): New func.

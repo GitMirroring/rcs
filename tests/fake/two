@@ -25,14 +25,14 @@ log
 @ANOTHER
 @
 text
-@nonempty
-morejunk
+@non@@empty
+more@@junk
 @
 
 
 4.20
 log
-@HELLO
+@HELLO@@THERE
 @
 text
 @d2 1

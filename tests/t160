@@ -242,8 +242,8 @@ if diff --help | grep -e '--unified' ; then
 --- t160.d/two	2010/10/02 16:41:32	4.20
 +++ t160.d/two	2010/10/02 16:41:32	4.21
 @@ -1 +1,2 @@
- nonempty
-+morejunk
+ non@empty
++more@junk
 EOF
     diff $wd/rcsdiff.out $wd/expected > $wd/diff.out
     noiselessness_rules $wd/diff.out 'rcsdiff produced the wrong output'
