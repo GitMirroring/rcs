@@ -58,6 +58,28 @@ try ()
 
 }
 
+flail ()
+{
+    # $1 -- options
+    # $2 -- fragment of expected error output (diagnostic)
+    options="$1"
+    diagnostic="$2"
+
+    eval rlog $options $v 2>$wd/rout \
+        && problem "‘rlog $options’ did not fail"
+    grep "$diagnostic" $wd/rout \
+        || problem "could not find diagnostic frag: $diagnostic"
+}
+
+##
+# Check invalid ‘-d’ and ‘-z’ option on an empty RCS file.
+##
+
+get empty
+
+flail '-zNOSUCH' 'not a known time zone'
+flail '-dNOSUCH' 'unknown date/time'
+
 ##
 # Check various ‘-d’ and ‘-z’ options on a one-revision RCS file.
 ##
