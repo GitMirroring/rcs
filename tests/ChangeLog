@@ -1,5 +1,11 @@
 2016-10-30  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v cov] Add another ‘rcs -s’ test case.
+
+	* t607: Add case for multichar invalid identifier.
+
+2016-10-30  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v cov] Add some '@' chars in ‘log’, ‘text’ strings.
 
 	* fake/two (4.21): Add '@' in ‘text’ string.
