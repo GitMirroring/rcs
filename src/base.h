@@ -844,6 +844,7 @@ void gnurcs_init (struct program const *program);
 void gnurcs_goodbye (void);
 void bad_option (char const *option);
 void redefined (int c);
+void chk_set_rev (const char **rev, char *arg);
 struct cbuf minus_p (char const *xrev, char const *rev);
 void parse_revpairs (char option, char *arg, void *data,
                      void (*put) (char const *b, char const *e,

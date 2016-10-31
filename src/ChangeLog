@@ -1,3 +1,13 @@
+2016-10-31  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Add abstraction: chk_set_rev
+
+	* rcsutil.c (chk_set_rev): New func.
+	* base.h (chk_set_rev): New func decl.
+	* ci.c (ci_main): Use ‘chk_set_rev’.
+	* co.c (co_main): Likewise.
+	* rcsclean.c (rcsclean_main): Likewise.
+
 2016-10-29  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	rlog: Fix bug: Handle ed script with embedded NUL.

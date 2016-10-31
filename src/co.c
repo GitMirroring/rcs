@@ -432,12 +432,7 @@ co_main (const char *cmd, int argc, char **argv)
 
         case 'r':
         revno:
-          if (*a)
-            {
-              if (rev)
-                PWARN ("redefinition of %s", ks_revno);
-              rev = a;
-            }
+          chk_set_rev (&rev, a);
           break;
 
         case 'f':

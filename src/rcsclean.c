@@ -157,12 +157,7 @@ rcsclean_main (const char *cmd, int argc, char **argv)
           /* fall into */
         case 'r':
         handle_revision:
-          if (*a)
-            {
-              if (rev)
-                PWARN ("redefinition of %s", ks_revno);
-              rev = a;
-            }
+          chk_set_rev (&rev, a);
           break;
 
         case 'T':

@@ -131,6 +131,18 @@ redefined (int c)
   PWARN ("redefinition of -%c option", c);
 }
 
+void
+chk_set_rev (const char **rev, char *arg)
+{
+  if (! *arg)
+    return;
+
+  if (*rev)
+    PWARN ("redefinition of %s", ks_revno);
+
+  *rev = arg;
+}
+
 struct cbuf
 minus_p (char const *xrev, char const *rev)
 {
