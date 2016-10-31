@@ -52,8 +52,14 @@
 #endif  /* defined USE_NORMAL_EXIT */
 
 static void
-exit_diff_trouble (void)
+exit_diff_trouble (char const *fmt, ...)
 {
+  va_list args;
+
+  /* Avoid ‘perror’ since it may misuse buffers.  */
+  va_start (args, fmt);
+  vcomplain (fmt, args);
+  va_end (args);
   _Exit (DIFF_TROUBLE);
 }
 
@@ -340,20 +346,14 @@ runv (int infd, char const *outname, char const **args)
             && STDIN_FILENO != infd
             && STDIN_FILENO != (close (STDIN_FILENO),
                                 fcntl (infd, F_DUPFD, STDIN_FILENO)))
-          {
-            /* Avoid ‘perror’ since it may misuse buffers.  */
-            complain ("%s: I/O redirection failed\n", args[1]);
-            exit_diff_trouble ();
-          }
+          exit_diff_trouble ("%s: I/O redirection failed\n",
+                             args[1]);
 
         if (outname)
           if (PROB (fdreopen (STDOUT_FILENO, outname,
                               O_CREAT | O_TRUNC | O_WRONLY)))
-            {
-              /* Avoid ‘perror’ since it may misuse buffers.  */
-              complain ("%s: %s: cannot create\n", args[1], outname);
-              exit_diff_trouble ();
-            }
+            exit_diff_trouble ("%s: %s: cannot create\n",
+                               args[1], outname);
         EXECV (args[1], (char **) (args + 1));
         notfound = args[1];
 #ifdef RCS_SHELL
@@ -364,9 +364,7 @@ runv (int infd, char const *outname, char const **args)
           }
 #endif
 
-        /* Avoid ‘perror’ since it may misuse buffers.  */
-        complain ("%s: not found\n", notfound);
-        exit_diff_trouble ();
+        exit_diff_trouble ("%s: not found\n", notfound);
       }
     if (PROB (pid))
       fatal_sys ("fork");

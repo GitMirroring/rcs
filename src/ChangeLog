@@ -1,5 +1,14 @@
 2016-10-31  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Expand ‘exit_diff_trouble’ to handle ‘complain’ calls.
+
+	* rcsutil.c (exit_diff_trouble): Take FMT and varargs;
+	call ‘vcomplain’ w/ them immediately before ‘_Exit’.
+	(runv): Fold ‘complain’ calls preceding calls to
+	‘exit_diff_trouble’ into args to ‘exit_diff_trouble’.
+
+2016-10-31  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Add abstraction: chk_set_rev
 
 	* rcsutil.c (chk_set_rev): New func.
