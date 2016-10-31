@@ -40,6 +40,12 @@ norm 'single-entry'          `bundled_commav one`
 norm 'two-entry'             `bundled_commav two`
 norm '2-entry with branches' `bundled_commav two`
 
+must "sed '25s/ANOTHER/@/;26d' $v > $v-T"
+norm '2-entry w/ empty log'   $v-T
+elm='empty log message'
+grep -F "$elm" $rout \
+    || problem "missing \"$elm\" output"
+
 ##
 # Check rlog on a CVS-created ,v (with ‘commitid’ keywords).
 ##

@@ -1,3 +1,9 @@
+2016-10-31  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[v cov] Add test case for rlog "empty log message" output.
+
+	* t310: ...here, immediately prior to ‘commitid’ test case.
+
 2016-10-30  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v cov] Add another ‘rcs -s’ test case.
