@@ -1,3 +1,10 @@
+2016-11-30  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[boot int] Precisely delete files backed-up by ‘gnulib-tool --copy-file’.
+
+	* autogen.sh (actually): Do ‘rm -f’ here...
+	<top-level>: ...instead of here.
+
 2016-10-25  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[doc] Mention hyphens w/ ‘rlog -zZONE’.

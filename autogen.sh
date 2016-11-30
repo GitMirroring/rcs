@@ -29,7 +29,12 @@ autoreconf --install --symlink --force
 # Another way is to use gnulib's config/srclist-update.
 actually ()
 {
-    gnulib-tool --copy-file $1 $2
+    src=$1
+    dst=$2
+
+    test "$dst" || dst=$src
+    gnulib-tool --copy-file $src $dst
+    rm -f ${dst}~
 }
 actually doc/INSTALL.UTF-8 INSTALL
 actually build-aux/config.guess
@@ -39,8 +44,5 @@ actually build-aux/mdate-sh
 actually build-aux/texinfo.tex
 actually build-aux/depcomp
 actually doc/fdl.texi
-
-# We aren't really interested in the backup files.
-rm -f INSTALL~ build-aux/*~
 
 # autogen.sh ends here
