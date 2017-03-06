@@ -19,11 +19,11 @@ It lives in the repo but is not included in the distribution.
 ***** format: while hacking, ttn-style; on release, scrunch to GNU
 ***** changes titled with suffix "; nfc." can be excluded
 *** tests/t???
-    :ELISP:
-    (pushnew '("rcs[^/]*/tests/t[0-9][0-9][0-9]$" . shell-script-mode)
-             auto-mode-alist
-             :test 'equal)
-    :END:
+    #+BEGIN_SRC emacs-lisp
+      (pushnew '("rcs[^/]*/tests/t[0-9][0-9][0-9]$" . shell-script-mode)
+               auto-mode-alist
+               :test 'equal)
+    #+END_SRC
 *** man/b-* and man/*.?in
     :ELISP:
     (pushnew '("rcs[^/]*/man/\\(b-.+\\|.+[.][0-9]in\\)$" . nroff-mode)
