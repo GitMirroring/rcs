@@ -72,7 +72,7 @@ keyreplace (struct pool_found *marker, struct expctx *ctx)
   int c;
   register size_t cs, cw, ls;
   char const *sp1;
-  char datebuf[datesize + zonelenmax];
+  char datebuf[FULLDATESIZE];
   int RCSv;
   int exp;
   bool include_locker = BE (inclusive_of_Locker_in_Id_val);

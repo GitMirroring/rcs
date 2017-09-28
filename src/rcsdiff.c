@@ -96,7 +96,7 @@ static char const *
 setup_label (char const *num, char const date[datesize])
 {
   size_t len;
-  char datestr[datesize + zonelenmax];
+  char datestr[FULLDATESIZE];
 
   date2str (date, datestr);
   accf (PLEXUS, "--label=%s\t%s", MANI (filename), datestr);

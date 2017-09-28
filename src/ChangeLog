@@ -1,3 +1,17 @@
+2017-09-28  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Add abstraction: FULLDATESIZE
+
+	* base.h (zonelenmax): Delete #define, folding value into...
+	(FULLDATESIZE): ...this new #define.
+	(date2str): Use ‘FULLDATESIZE’.
+	* b-kwxout.c (keyreplace): Likewise.
+	* ci.c (getlogmsg, ci_main): Likewise.
+	* rcsdiff.c (setup_label): Likewise.
+	* rcsrev.c (cantfindbranch, genbranch, genrevs): Likewise.
+	* rcstime.c (date2time, date2str): Likewise.
+	* rlog.c (putadelta): Likewise.
+
 2016-10-31  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Expand ‘exit_diff_trouble’ to handle ‘complain’ calls.

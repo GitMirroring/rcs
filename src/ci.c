@@ -549,7 +549,7 @@ getlogmsg (struct reason *reason, struct bud *bud)
 
   if (bud->keep)
     {
-      char datebuf[datesize + zonelenmax];
+      char datebuf[FULLDATESIZE];
 
       /* Generate standard log message.  */
       date2str (getcurdate (bud), datebuf);
@@ -612,8 +612,8 @@ ci_main (const char *cmd, int argc, char **argv)
   struct reason reason;
   char altdate[datesize];
   char olddate[datesize];
-  char newdatebuf[datesize + zonelenmax];
-  char targetdatebuf[datesize + zonelenmax];
+  char newdatebuf[FULLDATESIZE];
+  char targetdatebuf[FULLDATESIZE];
   char *a, **newargv, *textfile;
   char const *author, *krev, *rev, *state;
   char const *diffname, *expname;

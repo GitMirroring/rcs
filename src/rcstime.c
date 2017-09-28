@@ -67,7 +67,7 @@ time_t
 date2time (char const source[datesize])
 /* Convert an RCS internal format date to ‘time_t’.  */
 {
-  char s[datesize + zonelenmax];
+  char s[FULLDATESIZE];
 
   return str2time_checked (date2str (source, s), (time_t) 0, 0);
 }
@@ -89,7 +89,7 @@ zone_set (char const *s)
 }
 
 char const *
-date2str (char const date[datesize], char datebuf[datesize + zonelenmax])
+date2str (char const date[datesize], char datebuf[FULLDATESIZE])
 /* Format a user-readable form of the RCS format ‘date’
    into the buffer ‘datebuf’.  Return ‘datebuf’.  */
 {

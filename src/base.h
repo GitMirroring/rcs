@@ -340,8 +340,10 @@ enum markers
 /* This is used by ci and rlog.  */
 #define EMPTYLOG "*** empty log message ***"
 
-/* Maxiumum length of time zone string, e.g. "+12:34:56".  */
-#define zonelenmax  9
+/* Buffer size for time/date funcs.
+   9 is max len of time zone string, e.g. "+12:34:56"
+*/
+#define FULLDATESIZE        (datesize + 9)
 
 struct maybe;
 
@@ -828,7 +830,7 @@ void str2date (char const *source, char target[datesize]);
 time_t date2time (char const source[datesize]);
 void zone_set (char const *s);
 char const *date2str (char const date[datesize],
-                      char datebuf[datesize + zonelenmax]);
+                      char datebuf[FULLDATESIZE]);
 
 /* rcsutil */
 exiting

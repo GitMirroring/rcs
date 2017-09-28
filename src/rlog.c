@@ -169,7 +169,7 @@ putadelta (struct delta const *node, struct delta const *editscript,
    stored; it equals ‘node’ if this node is not in trunk.  */
 {
   FILE *out = stdout;
-  char datebuf[datesize + zonelenmax];
+  char datebuf[FULLDATESIZE];
   bool pre5 = BE (version) < VERSION (5);
   struct atat *log;
 

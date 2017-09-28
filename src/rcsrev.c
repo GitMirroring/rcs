@@ -228,7 +228,7 @@ static void
 cantfindbranch (char const *revno, char const date[datesize],
                 char const *author, char const *state)
 {
-  char datebuf[datesize + zonelenmax];
+  char datebuf[FULLDATESIZE];
 
   RERR ("No revision on branch %s has%s%s%s%s%s%s.",
         revno,
@@ -329,7 +329,7 @@ genbranch (struct delta const *bpoint, char const *revno,
   register struct delta *d, *trail;
   register struct wlink const *bhead;
   int result;
-  char datebuf[datesize + zonelenmax];
+  char datebuf[FULLDATESIZE];
 
   field = 3;
   bhead = bpoint->branches;
@@ -456,7 +456,7 @@ genrevs (char const *revno, char const *date, char const *author,
   register struct delta *d;
   int result;
   char const *branchnum;
-  char datebuf[datesize + zonelenmax];
+  char datebuf[FULLDATESIZE];
 
   if (!(d = REPO (tip)))
     {
