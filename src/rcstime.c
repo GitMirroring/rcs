@@ -28,7 +28,7 @@
 #include "maketime.h"
 
 void
-time2date (time_t unixtime, char date[datesize])
+time2date (time_t unixtime, char date[DATESIZE])
 /* Convert Unix time to RCS format.  For compatibility with older versions of
    RCS, dates from 1900 through 1999 are stored without the leading "19".  */
 {
@@ -50,7 +50,7 @@ str2time_checked (char const *source, time_t default_time, long default_zone)
 }
 
 void
-str2date (char const *source, char target[datesize])
+str2date (char const *source, char target[DATESIZE])
 /* Parse a free-format date in ‘source’, convert it into
    RCS internal format, and store the result into ‘target’.  */
 {
@@ -64,7 +64,7 @@ str2date (char const *source, char target[datesize])
 }
 
 time_t
-date2time (char const source[datesize])
+date2time (char const source[DATESIZE])
 /* Convert an RCS internal format date to ‘time_t’.  */
 {
   char s[FULLDATESIZE];
@@ -89,7 +89,7 @@ zone_set (char const *s)
 }
 
 char const *
-date2str (char const date[datesize], char datebuf[FULLDATESIZE])
+date2str (char const date[DATESIZE], char datebuf[FULLDATESIZE])
 /* Format a user-readable form of the RCS format ‘date’
    into the buffer ‘datebuf’.  Return ‘datebuf’.  */
 {

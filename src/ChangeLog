@@ -1,5 +1,23 @@
 2017-09-28  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Rename ‘datesize’ to ‘DATESIZE’; consolidate.
+
+	* base.h (yearlength): Delete #define, incorporating value into...
+	(datesize): Delete #define.
+	(DATESIZE): ...new #define.
+	(FULLDATESIZE): Use ‘DATESIZE’.
+	(time2date, str2date, date2time, date2str): Likewise.
+	* ci.c (struct bud): Likewise, for member ‘getcurdate_buffer’.
+	(ci_main): Likewise.
+	* co.c (co_main): Likewise.
+	* rcsdiff.c (setup_label, rcsdiff_main): Likewise.
+	* rcsrev.c (cantfindbranch): Likewise.
+	* rcstime.c (time2date, str2date, date2time, date2str): Likewise.
+	* rlog.c (struct daterange): Likewise, for members ‘beg’, ‘end’.
+	(recentdate, getdatepair): Likewise.
+
+2017-09-28  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Use ‘strncpy’ less.
 
 	* rlog.c (getdatepair): Use ‘memcpy’ directly.

@@ -406,7 +406,7 @@ co_main (const char *cmd, int argc, char **argv)
   int expmode, r, workstatstat;
   bool tostdout, Ttimeflag;
   bool selfsame = false;
-  char finaldate[datesize];
+  char finaldate[DATESIZE];
 #if OPEN_O_BINARY
   int stdout_mode = 0;
 #endif

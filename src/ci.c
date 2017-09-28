@@ -59,7 +59,7 @@ struct bud                              /* new growth */
   struct wlink br;                      /* branch to be inserted */
   bool keep;
   struct delta *target;
-  char getcurdate_buffer[datesize];
+  char getcurdate_buffer[DATESIZE];
 };
 
 static void
@@ -610,8 +610,8 @@ ci_main (const char *cmd, int argc, char **argv)
 {
   int exitstatus = EXIT_SUCCESS;
   struct reason reason;
-  char altdate[datesize];
-  char olddate[datesize];
+  char altdate[DATESIZE];
+  char olddate[DATESIZE];
   char newdatebuf[FULLDATESIZE];
   char targetdatebuf[FULLDATESIZE];
   char *a, **newargv, *textfile;

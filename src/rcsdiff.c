@@ -93,7 +93,7 @@ cleanup (int *exitstatus, struct work *work)
 }
 
 static char const *
-setup_label (char const *num, char const date[datesize])
+setup_label (char const *num, char const date[DATESIZE])
 {
   size_t len;
   char datestr[FULLDATESIZE];
@@ -122,7 +122,7 @@ rcsdiff_main (const char *cmd, int argc, char **argv)
   char const *expandarg, *lexpandarg, *suffixarg, *versionarg, *zonearg;
   int file_labels;
   char const **diff_label1, **diff_label2;
-  char date2[datesize];
+  char date2[DATESIZE];
   char const *cov[7 + COMMAND_LINE_VARYING];
   char const **diffv, **diffp, **diffpend;      /* argv for subsidiary diff */
   char const **pp, *diffvstr = NULL;

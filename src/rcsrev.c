@@ -225,7 +225,7 @@ cmpdate (char const *d1, char const *d2)
 }
 
 static void
-cantfindbranch (char const *revno, char const date[datesize],
+cantfindbranch (char const *revno, char const date[DATESIZE],
                 char const *author, char const *state)
 {
   char datebuf[FULLDATESIZE];

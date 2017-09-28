@@ -170,10 +170,6 @@ enum kwsub
 #define STRICT_LOCKING  true
 #endif
 
-/* This is good through AD 9,999,999,999,999,999.  */
-#define yearlength                           16
-/* Size of output of ‘time2date’.  */
-#define datesize                             (yearlength + 16)
 /* Delimiter for keywords.  */
 #define KDELIM                               '$'
 /* Separates keywords from values.  */
@@ -340,10 +336,13 @@ enum markers
 /* This is used by ci and rlog.  */
 #define EMPTYLOG "*** empty log message ***"
 
-/* Buffer size for time/date funcs.
-   9 is max len of time zone string, e.g. "+12:34:56"
-*/
-#define FULLDATESIZE        (datesize + 9)
+/* Buffer sizes for time/date funcs.
+   The first 16 is for the year, good through AD 9,999,999,999,999,999.
+   [I can't wait for RCS to outlive the universe.  :-D  --ttn]
+   The second is basically ‘(1+ (length ".MM.DD.HH.MM.SS"))’.
+   9 is max len of time zone string, e.g. "+12:34:56".  */
+#define DATESIZE            (16 + 16)
+#define FULLDATESIZE        (DATESIZE + 9)
 
 struct maybe;
 
@@ -825,11 +824,11 @@ char const *namedrev (char const *name, struct delta *delta);
 char const *tiprev (void);
 
 /* rcstime */
-void time2date (time_t unixtime, char date[datesize]);
-void str2date (char const *source, char target[datesize]);
-time_t date2time (char const source[datesize]);
+void time2date (time_t unixtime, char date[DATESIZE]);
+void str2date (char const *source, char target[DATESIZE]);
+time_t date2time (char const source[DATESIZE]);
 void zone_set (char const *s);
-char const *date2str (char const date[datesize],
+char const *date2str (char const date[DATESIZE],
                       char datebuf[FULLDATESIZE]);
 
 /* rcsutil */

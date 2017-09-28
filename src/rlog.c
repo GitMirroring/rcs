@@ -42,8 +42,8 @@ struct revrange
 
 struct daterange
 {
-  char beg[datesize];
-  char end[datesize];
+  char beg[DATESIZE];
+  char end[DATESIZE];
   bool oep;                             /* open end? */
 };
 
@@ -452,8 +452,8 @@ recentdate (struct delta const *root, struct daterange *r)
           && !DATE_LT (root->date, r->beg)
           && !DATE_GT (root->date, r->end))
         {
-          strncpy (r->beg, root->date, datesize);
-          r->beg[datesize - 1] = '\0';
+          strncpy (r->beg, root->date, DATESIZE);
+          r->beg[DATESIZE - 1] = '\0';
         }
 
       struct wlink *ls = root->branches;
@@ -574,7 +574,7 @@ getdatepair (char *argv, struct date_selection *datesel)
           str2date (rawdate, switchflag ? r->end : r->beg);
           if (c == ';' || c == '\0')    /* DATE */
             {
-              memcpy (r->end, r->beg, datesize);
+              memcpy (r->end, r->beg, DATESIZE);
               PUSH (r, datesel->by);
               goto end;
             }
