@@ -1,5 +1,14 @@
 2017-09-28  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Use ‘strncpy’ less.
+
+	* rlog.c (getdatepair): Use ‘memcpy’ directly.
+	(ZERODATE): New #define.
+	(KSTRCPY): Delete macro.
+	(rlog_main): Use ‘memcpy’, ‘ZERODATE’.
+
+2017-09-28  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Add abstraction: FULLDATESIZE
 
 	* base.h (zonelenmax): Delete #define, folding value into...

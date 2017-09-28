@@ -574,7 +574,7 @@ getdatepair (char *argv, struct date_selection *datesel)
           str2date (rawdate, switchflag ? r->end : r->beg);
           if (c == ';' || c == '\0')    /* DATE */
             {
-              strncpy (r->end, r->beg, datesize);
+              memcpy (r->end, r->beg, datesize);
               PUSH (r, datesel->by);
               goto end;
             }
@@ -628,7 +628,7 @@ checkrevpair (char const *num1, char const *num2)
   return true;
 }
 
-#define KSTRCPY(to,kstr)  strncpy (to, kstr, sizeof kstr)
+#define ZERODATE  "0.0.0.0.0.0"
 
 static bool
 getnumericrev (bool branchflag, struct criteria *criteria)
@@ -986,7 +986,7 @@ rlog_main (const char *cmd, int argc, char **argv)
 
                 /* Couldn't this have been done before?  --ttn  */
                 *r = *incomplete;
-                KSTRCPY (r->beg, "0.0.0.0.0.0");
+                memcpy (r->beg, ZERODATE, sizeof ZERODATE);
                 ls->entry = r;
                 recentdate (tip, r);
               }
