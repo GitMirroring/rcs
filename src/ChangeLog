@@ -1,5 +1,11 @@
 2017-10-28  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[build] Use gnulib module ‘utimens’.
+
+	* Makefile.am (LDADD): Append $(LIB_CLOCK_GETTIME).
+
+2017-10-28  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Improve readability of some ‘?:’ expressions.
 
 	This is mostly done by adding whitespace to either: (a) move

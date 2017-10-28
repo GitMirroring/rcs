@@ -23,6 +23,7 @@ check_PROGRAMS = btdt
 # Automake creates btdt-btdt.o instead of simply btdt.o.
 AM_CPPFLAGS = -I$(top_srcdir)/src -I$(top_srcdir)/lib
 btdt_LDADD = ../src/libparts.a ../lib/libgnu.a
+btdt_LDADD += $(LIB_CLOCK_GETTIME)
 
 ## This is segregated in case we want to conditionalize, later.
 btdt_LDADD += $(LIBTHREAD)

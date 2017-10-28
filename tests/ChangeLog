@@ -1,3 +1,9 @@
+2017-10-28  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[build] Use gnulib module ‘utimens’.
+
+	* Makefile.am (btdt_LDADD): Append $(LIB_CLOCK_GETTIME).
+
 2016-10-31  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v cov] Add test case for rlog "empty log message" output.

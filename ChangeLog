@@ -1,5 +1,11 @@
 2017-10-28  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[build] Use gnulib module ‘utimens’.
+
+	* m4/gnulib-cache.m4 (gl_MODULES): Add ‘utimens’.
+
+2017-10-28  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[build] Use gnulib module ‘stat-time’.
 
 	* m4/gnulib-cache.m4 (gl_MODULES): Add ‘stat-time’.
