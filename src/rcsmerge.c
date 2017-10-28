@@ -197,7 +197,9 @@ rcsmerge_main (const char *cmd, int argc, char **argv)
         }
     }
   tempunlink ();
-  exitstatus = FLOW (erroneousp) ? DIFF_TROUBLE : status;
+  exitstatus = FLOW (erroneousp)
+    ? DIFF_TROUBLE
+    : status;
   gnurcs_goodbye ();
   return exitstatus;
 }

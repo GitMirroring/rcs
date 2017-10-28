@@ -174,7 +174,8 @@ putadelta (struct delta const *node, struct delta const *editscript,
   struct atat *log;
 
   aprintf (out, "----------------------------\nrevision %s%s",
-           node->num, pre5 ? "        " : "");
+           node->num,
+           pre5 ? "        " : "");
   if (node->lockedby)
     aprintf (out, pre5 + "\tlocked by: %s;", node->lockedby);
 
@@ -204,7 +205,9 @@ putadelta (struct delta const *node, struct delta const *editscript,
     }
 
   if (node->commitid)
-    aprintf (out, "%s commitid: %s", editscript ? ";" : "", node->commitid);
+    aprintf (out, "%s commitid: %s",
+             editscript ? ";" : "",
+             node->commitid);
 
   newline (out);
   if ((log = node->log)
@@ -944,7 +947,8 @@ rlog_main (const char *cmd, int argc, char **argv)
         aprintf (out, headFormat, repo_filename, MANI (filename),
                  tip ? " " : "",
                  tip ? tip->num : "",
-                 defbr ? " " : "", defbr ? defbr : "",
+                 defbr ? " " : "",
+                 defbr ? defbr : "",
                  strictly_locking ? " strict" : "");
         format_locks (out, symbolFormat);
         if (strictly_locking && pre5)

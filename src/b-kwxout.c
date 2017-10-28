@@ -104,8 +104,9 @@ keyreplace (struct pool_found *marker, struct expctx *ctx)
                    delta->num,
                    date2str (date, datebuf),
                    delta->author,
-                   RCSv == VERSION (3) && delta->lockedby ? "Locked"
-                   : delta->state);
+                   (RCSv == VERSION (3) && delta->lockedby
+                    ? "Locked"
+                    : delta->state));
           if (delta->lockedby)
             {
               if (VERSION (5) <= RCSv)

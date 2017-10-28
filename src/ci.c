@@ -479,13 +479,15 @@ fixwork (mode_t newworkmode, time_t mtime, struct work *work)
   struct stat *st = &work->st;
 
   return
-    1 < st->st_nlink
-    || (newworkmode & S_IWUSR && !stat_mine_p (st))
-    || PROB (setmtime (mani_filename, mtime))
-    ? -1 : st->st_mode == newworkmode ? 0
-    : !PROB (change_mode (work->fro->fd, newworkmode)) ? 0
-    : chmod (mani_filename, newworkmode)
-    ;
+    (1 < st->st_nlink
+     || (newworkmode & S_IWUSR && !stat_mine_p (st))
+     || PROB (setmtime (mani_filename, mtime)))
+    ? -1
+    : (st->st_mode == newworkmode
+       ? 0
+       : (!PROB (change_mode (work->fro->fd, newworkmode))
+          ? 0
+          : chmod (mani_filename, newworkmode)));
 }
 
 static int

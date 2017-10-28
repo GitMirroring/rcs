@@ -133,7 +133,9 @@ buildrevision (struct wlink const *deltas, struct delta *target,
     {
       /* Only latest revision to generate.  */
       openfcopy (outfile);
-      scandeltatext (es, &ls, target, expandflag ? expand : copy, true);
+      scandeltatext (es, &ls, target,
+                     expandflag ? expand : copy,
+                     true);
     }
   else
     {
@@ -151,8 +153,12 @@ buildrevision (struct wlink const *deltas, struct delta *target,
           /* First, get to beginning of file.  */
           finishedit (es, NULL, outfile, false);
         }
-      scandeltatext (es, &ls, target, expandflag ? edit_expand : edit, true);
-      finishedit (es, expandflag ? target : NULL, outfile, true);
+      scandeltatext (es, &ls, target,
+                     expandflag ? edit_expand : edit,
+                     true);
+      finishedit (es,
+                  expandflag ? target : NULL,
+                  outfile, true);
     }
   unmake_editstuff (es);
   if (outfile)
@@ -400,11 +406,15 @@ putadmin (void)
         fatal_sys (REPO (filename));
     }
 
-  aprintf (fout, "%s\t%s%s", TINYKS (head), tip ? tip->num : "", semi_lf);
+  aprintf (fout, "%s\t%s%s", TINYKS (head),
+           tip ? tip->num : "",
+           semi_lf);
   if (defbr && VERSION (4) <= BE (version))
     aprintf (fout, "%s\t%s%s", TINYKS (branch), defbr, semi_lf);
   aputs (TINYKS (access), fout);
-  for (struct link *ls = r ? GROK (access) : NULL; ls; ls = ls->next)
+  for (struct link *ls = r ? GROK (access) : NULL;
+       ls;
+       ls = ls->next)
     aprintf (fout, "\n\t%s", (char const *) ls->entry);
   SEMI_LF ();
   aprintf (fout, "%s", TINYKS (symbols));
@@ -441,7 +451,8 @@ putdelta (register struct delta const *node, register FILE *fout)
 
   aprintf (fout, "\n%s\n%s\t%s;\t%s %s;\t%s %s%s%s",
            node->num, TINYKS (date), node->date, TINYKS (author), node->author,
-           TINYKS (state), node->state ? node->state : "",
+           TINYKS (state),
+           node->state ? node->state : "",
            semi_lf, TINYKS (branches));
   for (struct wlink *ls = node->branches; ls; ls = ls->next)
     {
@@ -451,7 +462,8 @@ putdelta (register struct delta const *node, register FILE *fout)
     }
   SEMI_LF ();
 
-  aprintf (fout, "%s\t%s", TINYKS (next), node->ilk ? node->ilk->num : "");
+  aprintf (fout, "%s\t%s", TINYKS (next),
+           node->ilk ? node->ilk->num : "");
   SEMI_LF ();
   if (node->commitid)
     aprintf (fout, "%s\t%s%s", TINYKS (commitid), node->commitid, semi_lf);

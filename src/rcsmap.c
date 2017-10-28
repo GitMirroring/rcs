@@ -104,7 +104,8 @@ checkidentifier (char const *id, int delimiter, register bool dotok)
       while ((c = *id) && c != ' ' && c != '\t' && c != '\n'
              && c != delim)
         id++;
-      PFATAL ("invalid %s `%.*s'", dotok ? "identifier" : "symbol",
+      PFATAL ("invalid %s `%.*s'",
+              dotok ? "identifier" : "symbol",
               (int) (id - temp), temp);
     }
   return id;

@@ -1,3 +1,26 @@
+2017-10-28  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Improve readability of some ‘?:’ expressions.
+
+	This is mostly done by adding whitespace to either: (a) move
+	the entire expression, in an argument context, onto its own
+	line; or (b) ensure the ‘?’ and ‘:’ are at "code bol".  In
+	some cases grouping parens are added to help distinguish
+	nested ‘?:’ expressions.
+
+	* b-kwxout.c (keyreplace): ...here.
+	* ci.c (fixwork): Likewise.
+	* co.c (co_main): Likewise.
+	* maketime.c (tm2time): Likewise.
+	* partime.c (parse_ranged): Likewise.
+	* rcsgen.c (buildrevision, putadmin, putdelta): Likewise.
+	* rcsmap.c (checkidentifier): Likewise.
+	* rcsmerge.c (rcsmerge_main): Likewise.
+	* rcsrev.c (cmpnumfld, absent, genbranch): Likewise.
+	* rcstime.c (date2str): Likewise.
+	* rcsutil.c (cgetenv, movefd): Likewise.
+	* rlog.c (putadelta, rlog_main): Likewise.
+
 2017-09-28  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Rename ‘datesize’ to ‘DATESIZE’; consolidate.

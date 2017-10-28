@@ -561,8 +561,9 @@ co_main (const char *cmd, int argc, char **argv)
         ffree ();
 
         if (pairnames
-            (argc, argv, lockflag ? rcswriteopen : rcsreadopen, true,
-             false) <= 0)
+            (argc, argv,
+             lockflag ? rcswriteopen : rcsreadopen,
+             true, false) <= 0)
           continue;
 
         /* ‘REPO (filename)’ contains the name of the RCS file, and
@@ -656,7 +657,9 @@ co_main (const char *cmd, int argc, char **argv)
             /* Check reservations.  */
             changelock = lockflag < 0
               ? rmlock (jstuff.d)
-              : lockflag == 0 ? 0 : addlock_maybe (jstuff.d, selfsame, true);
+              : (lockflag == 0
+                 ? 0
+                 : addlock_maybe (jstuff.d, selfsame, true));
 
             if (changelock < 0
                 || (changelock && !checkaccesslist ())
@@ -729,8 +732,9 @@ co_main (const char *cmd, int argc, char **argv)
             mode_t m = WORKMODE (repo_stat->st_mode,
                                  !(kws == kwsub_v
                                    || (lockflag <= 0 && BE (strictly_locking))));
-            time_t t = mtimeflag
-              && newdate ? date2time (newdate) : (time_t) - 1;
+            time_t t = mtimeflag && newdate
+              ? date2time (newdate)
+              : (time_t) - 1;
             aflush (neworkptr);
             IGNOREINTS ();
             r = chnamemod (&neworkptr, neworkname, mani_filename, 1, m, t);

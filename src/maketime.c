@@ -275,7 +275,9 @@ tm2time (struct tm *tm, bool localzone, int yweek)
 
   /* Make a first guess.  */
   gt = MAKETIMESTUFF (t_cache)[localzone];
-  gtm = gt ? &MAKETIMESTUFF (tm_cache)[localzone] : time2tm (gt, localzone);
+  gtm = gt
+    ? &MAKETIMESTUFF (tm_cache)[localzone]
+    : time2tm (gt, localzone);
 
   /* Repeatedly use the error from the guess to improve the guess.  */
   while ((d = difftm (tm, gtm)) != 0)

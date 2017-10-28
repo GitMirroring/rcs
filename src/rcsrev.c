@@ -182,7 +182,9 @@ cmpnumfld (char const *num1, char const *num2, int fld)
   for (d2 = 0; isdigit (*(s2 + d2)); d2++)
     continue;
 
-  return d1 < d2 ? -1 : d1 == d2 ? memcmp (s1, s2, d1) : 1;
+  return d1 < d2 ? -1 : d1 == d2
+    ? memcmp (s1, s2, d1)
+    : 1;
 }
 
 static char const *
@@ -243,7 +245,8 @@ cantfindbranch (char const *revno, char const date[DATESIZE],
 static void
 absent (char const *revno, int field)
 {
-  RERR ("%s %s absent", ODDP (field) ? "revision" : "branch",
+  RERR ("%s %s absent",
+        ODDP (field) ? "revision" : "branch",
         TAKE (field, revno));
 }
 
@@ -432,7 +435,8 @@ genbranch (struct delta const *bpoint, char const *revno,
           if (state && STR_DIFF (state, trail->state))
             {
               RERR ("Revision %s has state %s.",
-                    trail->num, trail->state ? trail->state : "<empty>");
+                    trail->num,
+                    trail->state ? trail->state : "<empty>");
               return NULL;
             }
         }

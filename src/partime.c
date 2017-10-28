@@ -232,7 +232,9 @@ parse_ranged (char const *s, int digits, int lo, int hi, int *res)
    the first character after the prefix, or 0 if it couldn't be parsed.  */
 {
   s = parse_fixed (s, digits, res);
-  return s && lo <= *res && *res <= hi ? s : NULL;
+  return s && lo <= *res && *res <= hi
+    ? s
+    : NULL;
 }
 
 static char const *

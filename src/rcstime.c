@@ -138,7 +138,9 @@ date2str (char const date[DATESIZE], char datebuf[FULLDATESIZE])
 
           z = local_tm (&u, &z_stash);
           d = difftm (z, &t);
-          zone = (time_t) - 1 < 0 || d < -d ? d : -(long) -d;
+          zone = (time_t) - 1 < 0 || d < -d
+            ? d
+            : -(long) -d;
         }
       else
         {

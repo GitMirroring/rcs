@@ -259,7 +259,9 @@ cgetenv (char const *name)
 {
   register char *p;
 
-  return (p = getenv (name)) ? str_save (p) : p;
+  return (p = getenv (name))
+    ? str_save (p)
+    : p;
 }
 
 void
@@ -286,7 +288,9 @@ movefd (int old, int new)
   if (PROB (old) || old == new)
     return old;
   new = fcntl (old, F_DUPFD, new);
-  return !PROB (close (old)) ? new : -1;
+  return !PROB (close (old))
+    ? new
+    : -1;
 }
 
 static int
