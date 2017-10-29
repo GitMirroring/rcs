@@ -36,6 +36,7 @@
 #endif
 #include <fcntl.h>
 #include <ctype.h>
+#include "utimens.h"
 #include "same-inode.h"
 #include "unistd-safer.h"
 #include "xalloc.h"
@@ -981,16 +982,25 @@ chnamemod (FILE ** fromp, char const *from, char const *to,
 
 int
 setmtime (char const *file, time_t mtime)
-/* Set ‘file’ last modified time to ‘mtime’ (return utime(2) rv),
+/* Set ‘file’ last modified time to ‘mtime’ (return ‘utimens’ rv),
    but do nothing (return 0) if ‘mtime’ is -1.  */
 {
-  struct utimbuf amtime;
+  struct timespec amtime[2];
 
   if (mtime == -1)
     return 0;
-  amtime.actime = BE (now);
-  amtime.modtime = mtime;
-  return utime (file, &amtime);
+
+  /* TODO: Pick one:
+     - Populate ‘amtime[0].tv_nsec’ as well.
+     - Document justification for leaving it 0.  */
+  amtime[0].tv_sec  = BE (now);
+  amtime[0].tv_nsec = 0;
+
+  /* FIXME: Populate ‘amtime[1].tv_nsec’ as well (bug#52288).  */
+  amtime[1].tv_sec  = mtime;
+  amtime[1].tv_nsec = 0;
+
+  return utimens (file, amtime);
 }
 
 int
