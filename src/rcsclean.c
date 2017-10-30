@@ -281,7 +281,7 @@ rcsclean_main (const char *cmd, int argc, char **argv)
               fro_trundling (true, from);
             if (PROB (donerewrite (true, Ttimeflag
                                    ? repo_stat->st_mtime
-                                   : (time_t) - 1)))
+                                   : TIME_UNSPECIFIED)))
               continue;
           }
 

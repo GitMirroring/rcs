@@ -1534,7 +1534,7 @@ rcs_main (const char *cmd, int argc, char **argv)
           }
         if (PROB (donerewrite (changed, keepRCStime
                                ? repo_stat->st_mtime
-                               : (time_t) - 1)))
+                               : TIME_UNSPECIFIED)))
           break;
 
         diagnose ("done");

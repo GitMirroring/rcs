@@ -983,11 +983,11 @@ chnamemod (FILE ** fromp, char const *from, char const *to,
 int
 setmtime (char const *file, time_t mtime)
 /* Set ‘file’ last modified time to ‘mtime’ (return ‘utimens’ rv),
-   but do nothing (return 0) if ‘mtime’ is -1.  */
+   but do nothing (return 0) if ‘mtime’ is ‘TIME_UNSPECIFIED’.  */
 {
   struct timespec amtime[2];
 
-  if (mtime == -1)
+  if (TIME_UNSPECIFIED_P (mtime))
     return 0;
 
   /* TODO: Pick one:

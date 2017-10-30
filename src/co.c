@@ -702,7 +702,7 @@ co_main (const char *cmd, int argc, char **argv)
 
             if (PROB (donerewrite (changelock, Ttimeflag
                                    ? repo_stat->st_mtime
-                                   : (time_t) - 1)))
+                                   : TIME_UNSPECIFIED)))
               continue;
 
             if (changelock)
@@ -734,7 +734,7 @@ co_main (const char *cmd, int argc, char **argv)
                                    || (lockflag <= 0 && BE (strictly_locking))));
             time_t t = mtimeflag && newdate
               ? date2time (newdate)
-              : (time_t) - 1;
+              : TIME_UNSPECIFIED;
             aflush (neworkptr);
             IGNOREINTS ();
             r = chnamemod (&neworkptr, neworkname, mani_filename, 1, m, t);

@@ -1125,12 +1125,12 @@ ci_main (const char *cmd, int argc, char **argv)
           }
 
         /* Deduce ‘time_t’ of new revision if it is needed later.  */
-        wtime = (time_t) - 1;
+        wtime = TIME_UNSPECIFIED;
         if (mtimeflag | Ttimeflag)
           wtime = date2time (workdelta->date);
 
         if (PROB (donerewrite (changedRCS, !Ttimeflag
-                               ? (time_t) - 1
+                               ? TIME_UNSPECIFIED
                                : ((from && wtime < repo_stat->st_mtime)
                                   ? repo_stat->st_mtime
                                   : wtime))))
@@ -1147,7 +1147,7 @@ ci_main (const char *cmd, int argc, char **argv)
             newworkmode = WORKMODE (repo_stat->st_mode,
                                     !(kws == kwsub_v
                                       || lockthis < BE (strictly_locking)));
-            mtime = mtimeflag ? wtime : (time_t) - 1;
+            mtime = mtimeflag ? wtime : TIME_UNSPECIFIED;
 
             /* Expand if it might change or if we can't fix mode, time.  */
             if (changework || PROB (r = fixwork (newworkmode, mtime, &work)))

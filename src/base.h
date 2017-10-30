@@ -866,6 +866,9 @@ int getRCSINIT (int argc, char **argv, char ***newargv);
 
 /* Idioms.  */
 
+#define TIME_UNSPECIFIED       ((time_t) -1)
+#define TIME_UNSPECIFIED_P(x)  ((x) == TIME_UNSPECIFIED)
+
 #define MEMORY_UNLIMITED  -1
 
 #define BOG_DIFF   (TYAG_TEMPUNLINK | TYAG_DIFF)

@@ -1,3 +1,16 @@
+2017-10-30  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Add abstractions: TIME_UNSPECIFIED, TIME_UNSPECIFIED_P
+
+	* base.h (TIME_UNSPECIFIED): New #define.
+	(TIME_UNSPECIFIED_P): New macro.
+	* ci.c (ci_main): Use ‘TIME_UNSPECIFIED’.
+	* co.c (co_main): Likewise.
+	* rcs.c (rcs_main): Likewise.
+	* rcsclean.c (rcsclean_main): Likewise.
+	* rcstime.c (date2str): Likewise.
+	* rcsedit.c (setmtime): Use ‘TIME_UNSPECIFIED_P’.
+
 2017-10-29  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Use ‘utimens’ instead of ‘utime’.
