@@ -63,10 +63,12 @@ See INSTALL for general instructions on configuring and building RCS.
 Use ‘configure --help’ to see a list of options for customizing the
 installation directories (.e.g, --prefix).
 
-* Another option is ‘--with-mailer=PROG’.  This specifies that PROG (an
-  absolute filename if not findable on PATH) should be used to send mail to
-  the original locker when a lock is broken.  PROG will be called with one
-  argument, the recipient, and its standard input will be:
+* --with-mailer=PROGRAM
+
+  This specifies that PROGRAM (an absolute filename if not findable on PATH)
+  should be used to send mail to the original locker when a lock is broken.
+  PROGRAM will be called with one argument, the recipient, and its standard
+  input will be:
 
     Subject: Broken lock on <FILENAME>
 
@@ -75,14 +77,17 @@ installation directories (.e.g, --prefix).
   That is, the first line is the subject, followed by an empty line, followed
   by the message body.  Omitting this option disables sending mail.
 
-* For speed, RCS uses the ‘mmap’ system call if available.  Unfortunately,
-  many mmap implementations are broken.  For instance, mmap does not work
-  properly in HP-UX 8 or 9, or in Solaris 2.4, without kernel patches.  We
-  don't know details about the bugs, so we can't test for them automatically.
-  You can build RCS without mmap by specifying ‘--disable-mmap’ to the
-  configure script.
+* --disable-mmap
 
-* By default, RCS supports running its commands setuid, using ‘seteuid’.
+  For speed, RCS uses mmap(2) if available.  Unfortunately, many mmap
+  implementations are broken.  For instance, mmap does not work properly
+  in HP-UX 8 or 9, or in Solaris 2.4, without kernel patches.  We don't
+  know details about the bugs, so we can't test for them automatically.
+  This option arranges to build RCS without mmap.
+
+* --disable-suid / --enable-suid=setreuid
+
+  By default, RCS uses seteuid(2) to run its commands setuid.
 
   If your ‘seteuid’ (typically on older BSDs, e.g., SunOS 3.5) does not let
   you switch back and forth between any pair of users as specified in POSIX
@@ -123,7 +128,6 @@ corresponding strings in the notes below before configuring.
   GCC 2.5.8 Intel x86 - CFLAGS
   HP-UX 8.07 and 9.*  - MMAP_SIGNAL
   Solaris 2.4         - MMAP_SIGNAL
-  GCC 3.4.3           - Solaris 10
   SCO Unix V.3.2      - bad_NFS_rename
   Ultrix              - HAVE_SETEUID
 
@@ -145,11 +149,6 @@ Do not configure with ‘--prefix=/’ or ‘--prefix=/usr’ in AIX.
 An AIX boot shell script (/etc/rc.boot4 in AIX 3.2) invokes ‘merge’,
 meaning /etc/merge, and fails if RCS merge is installed in /bin or /usr/bin.
 IBM says that installing new programs into /usr/bin is a customer error (!).
-
-The configure script tries to detect a GCC 3.4.3 bug (w/ optimization ‘-O2’
-on Solaris 10), whereby ‘static VAR’ in the array-size context of a function
-parameter causes a compilation error.  This is saved to cached variable
-‘rcs_cv_arsz_func_parm’ (yes => buggy compiler, no => compiler ok).
 
 
 
@@ -184,10 +183,6 @@ With GNU diffutils, this is simply its user-visible diff3 program.
 But with traditional diff3 it is the name of the undocumented diff3 auxiliary,
 whose name is /usr/lib/diff3 or /usr/5lib/rdiff3prog or something similar.
 
-INSTALL is the command that installs commands, e.g. ‘../install-sh’.
-INSTALL_DATA installs data, and
-INSTALL_PROGRAM installs programs.
-
 SOELIM is the name of your soelim program.
 This is typically the standard one from groff.
 It is used only if you edit man/*.[15]in or make ‘maintainer-clean’.
@@ -197,6 +192,8 @@ so that a portable man page is generated.
 This is typically GNU pic with the ‘-n’ option,
 or traditional pic with ‘-D’.
 It is used only if you edit the documentation or make ‘maintainer-clean’.
+
+Other variables are mentioned in the output of ‘./configure --help’.
 
 
 
@@ -266,6 +263,8 @@ Set bad_NFS_rename to nonzero to work around the problem.
 Warning: the workaround introduces a rare race condition
 that can falsely report I/O errors;
 this is why the workaround is disabled unless you specify otherwise.
+For SCO Unix V.3.2, this should be 1.  Its NFS rename(2) is broken,
+but if configure runs in a non-NFS file system, it thinks rename(2) works.
 
 has_NFS - Set this if the target host might use NFS.
 NFS's ``stateless server'' protocol has well-known problems with
@@ -278,14 +277,8 @@ if your NFS implementation is buggy, get another!
 For example, make sure that your NFS uses UDP checksums, if it uses UDP.
 Modern systems checksum by default; ask your vendor if you're not sure.
 
-bad_NFS_rename - This should be 1 in SCO Unix V.3.2.  Its NFS rename(2) is broken,
-but if configure runs in a non-NFS file system, it thinks rename(2) works.
-
 TZ_must_be_set - set this to 1 on hosts where gmtime(3) yields bogus
 values unless the TZ environment variable is set.
-
-X_DEFAULT - This is normally ",v/" on Unix hosts, and "" on hosts that
-do not allow commas in file names (e.g. DOS).
 
 
 Copyright (C) 2010-2018 Thien-Thi Nguyen
