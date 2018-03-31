@@ -1,3 +1,11 @@
+2018-03-31  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Add abstraction: unspecified_timespec
+
+	* rcsutil.c: #include "timespec.h".
+	(unspecified_timespec): New func.
+	* base.h (unspecified_timespec): New func decl.
+
 2017-10-30  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Add abstractions: TIME_UNSPECIFIED, TIME_UNSPECIFIED_P

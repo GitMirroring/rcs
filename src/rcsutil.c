@@ -21,6 +21,7 @@
 */
 
 #include "base.h"
+#include "timespec.h"
 #include <stdarg.h>
 #include <string.h>
 #include <errno.h>
@@ -545,6 +546,12 @@ getRCSINIT (int argc, char **argv, char ***newargv)
         continue;
     }
   return argc;
+}
+
+struct timespec
+unspecified_timespec (void)
+{
+  return make_timespec (TIME_UNSPECIFIED, 0);
 }
 
 /* rcsutil.c ends here */
