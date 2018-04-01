@@ -38,6 +38,7 @@
 #include <ctype.h>
 #include "utimens.h"
 #include "same-inode.h"
+#include "timespec.h"
 #include "unistd-safer.h"
 #include "xalloc.h"
 #include "b-complain.h"
@@ -993,12 +994,10 @@ setmtime (char const *file, time_t mtime)
   /* TODO: Pick one:
      - Populate ‘amtime[0].tv_nsec’ as well.
      - Document justification for leaving it 0.  */
-  amtime[0].tv_sec  = BE (now);
-  amtime[0].tv_nsec = 0;
+  amtime[0] = make_timespec (BE (now), ZERO_NANOSECONDS);
 
   /* FIXME: Populate ‘amtime[1].tv_nsec’ as well (bug#52288).  */
-  amtime[1].tv_sec  = mtime;
-  amtime[1].tv_nsec = 0;
+  amtime[1] = make_timespec (mtime, ZERO_NANOSECONDS);
 
   return utimens (file, amtime);
 }

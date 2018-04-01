@@ -1,5 +1,12 @@
 2018-04-01  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Use ‘make_timespec’ more.
+
+	* rcsedit.c: #include "timespec.h".
+	(setmtime): Use ‘make_timespec’.
+
+2018-04-01  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Add abstraction: ZERO_NANOSECONDS
 
 	* base.h (ZERO_NANOSECONDS): New #define.
