@@ -1126,9 +1126,9 @@ ci_main (const char *cmd, int argc, char **argv)
           }
 
         /* Deduce timestamp of new revision if it is needed later.  */
-        wtime = TIME_UNSPECIFIED;
-        if (mtimeflag | Ttimeflag)
-          wtime = date2time (workdelta->date);
+        wtime = (mtimeflag | Ttimeflag)
+          ? date2time (workdelta->date)
+          : TIME_UNSPECIFIED;
 
         if (Ttimeflag)
           fs_mtime = file_mtime (from, repo_stat);

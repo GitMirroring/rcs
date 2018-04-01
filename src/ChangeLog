@@ -1,5 +1,11 @@
 2018-04-01  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[C] Use ‘?:’ expression for local var.
+
+	* ci.c (ci_main): ...here, for var ‘wtime’.
+
+2018-04-01  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Use ‘make_timespec’ more.
 
 	* rcsedit.c: #include "timespec.h".
