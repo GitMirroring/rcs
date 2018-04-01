@@ -1532,9 +1532,8 @@ rcs_main (const char *cmd, int argc, char **argv)
             repo_stat->st_nlink = 0;
             keepRCStime = false;
           }
-        if (PROB (donerewrite (changed, keepRCStime
-                               ? repo_stat->st_mtime
-                               : TIME_UNSPECIFIED)))
+        if (PROB (donerewrite (changed,
+                               file_mtime (keepRCStime, repo_stat))))
           break;
 
         diagnose ("done");

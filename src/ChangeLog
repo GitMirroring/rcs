@@ -1,5 +1,16 @@
 2018-03-31  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Add abstraction: file_mtime
+
+	* rcsutil.c (file_mtime): New func.
+	* base.h (file_mtime): New func decl.
+	* ci.c (ci_main): Add local var ‘fs_mtime’; use ‘file_mtime’.
+	* co.c (co_main): Use ‘file_mtime’.
+	* rcs.c (rcs_main): Likewise.
+	* rcsclean.c (rcsclean_main): Likewise.
+
+2018-03-31  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Add abstraction: unspecified_timespec
 
 	* rcsutil.c: #include "timespec.h".

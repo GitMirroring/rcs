@@ -860,6 +860,7 @@ int run (int infd, char const *outname, ...);
 void setRCSversion (char const *str);
 int getRCSINIT (int argc, char **argv, char ***newargv);
 struct timespec unspecified_timespec (void);
+time_t file_mtime (bool enable, struct stat const *st);
 
 /* Indexes into ‘BE (sff)’.  */
 #define SFFI_LOCKDIR  0

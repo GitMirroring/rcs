@@ -554,4 +554,12 @@ unspecified_timespec (void)
   return make_timespec (TIME_UNSPECIFIED, 0);
 }
 
+time_t
+file_mtime (bool enable, struct stat const *st)
+{
+  return enable
+    ? st->st_mtime
+    : TIME_UNSPECIFIED;
+}
+
 /* rcsutil.c ends here */

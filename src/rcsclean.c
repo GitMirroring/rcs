@@ -279,9 +279,7 @@ rcsclean_main (const char *cmd, int argc, char **argv)
             SAME_AFTER (from, delta->text);
             if (deltas->entry != delta)
               fro_trundling (true, from);
-            if (PROB (donerewrite (true, Ttimeflag
-                                   ? repo_stat->st_mtime
-                                   : TIME_UNSPECIFIED)))
+            if (PROB (donerewrite (true, file_mtime (Ttimeflag, repo_stat))))
               continue;
           }
 

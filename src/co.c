@@ -700,9 +700,8 @@ co_main (const char *cmd, int argc, char **argv)
             if (changelock && deltas->entry != jstuff.d)
               fro_trundling (true, from);
 
-            if (PROB (donerewrite (changelock, Ttimeflag
-                                   ? repo_stat->st_mtime
-                                   : TIME_UNSPECIFIED)))
+            if (PROB (donerewrite (changelock,
+                                   file_mtime (Ttimeflag, repo_stat))))
               continue;
 
             if (changelock)

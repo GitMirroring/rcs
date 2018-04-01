@@ -819,6 +819,7 @@ ci_main (const char *cmd, int argc, char **argv)
         char const *mani_filename, *pv;
         struct fro *from;
         struct stat *repo_stat;
+        time_t fs_mtime;
         FILE *frew;
         struct delta *tip;
         int kws;
@@ -1129,10 +1130,15 @@ ci_main (const char *cmd, int argc, char **argv)
         if (mtimeflag | Ttimeflag)
           wtime = date2time (workdelta->date);
 
+        if (Ttimeflag)
+          fs_mtime = file_mtime (from, repo_stat);
+
         if (PROB (donerewrite (changedRCS, !Ttimeflag
                                ? TIME_UNSPECIFIED
-                               : ((from && wtime < repo_stat->st_mtime)
-                                  ? repo_stat->st_mtime
+                               : ((from && wtime < fs_mtime)
+                                  /* File is newer.  */
+                                  ? fs_mtime
+                                  /* Delta is newer.  */
                                   : wtime))))
           continue;
 
