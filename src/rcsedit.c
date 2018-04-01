@@ -1150,10 +1150,10 @@ dorewrite (bool lockflag, int changed)
 }
 
 int
-donerewrite (int changed, time_t newRCStime)
+donerewrite (int changed, time_t mtime)
 /* Finish rewriting an RCS file if ‘changed’ is nonzero.
    Set its mode if ‘changed’ is positive.
-   Set its modification time to ‘newRCStime’ unless it is -1.
+   Set its modification time to ‘mtime’ (maybe, unless "unspecified").
    Return 0 on success, -1 on failure.  */
 {
   int r = 0, e = 0;
@@ -1178,7 +1178,7 @@ donerewrite (int changed, time_t newRCStime)
       IGNOREINTS ();
       r = chnamemod (&FLOW (rewr), newRCSname, repo_filename, changed,
                      repo_stat->st_mode & (mode_t) ~(S_IWUSR | S_IWGRP | S_IWOTH),
-                     newRCStime);
+                     mtime);
       frew = FLOW (rewr);
       e = errno;
       keepdirtemp (newRCSname);
