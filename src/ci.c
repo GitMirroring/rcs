@@ -1153,7 +1153,9 @@ ci_main (const char *cmd, int argc, char **argv)
             newworkmode = WORKMODE (repo_stat->st_mode,
                                     !(kws == kwsub_v
                                       || lockthis < BE (strictly_locking)));
-            mtime = mtimeflag ? wtime : TIME_UNSPECIFIED;
+            mtime = mtimeflag
+              ? wtime
+              : TIME_UNSPECIFIED;
 
             /* Expand if it might change or if we can't fix mode, time.  */
             if (changework || PROB (r = fixwork (newworkmode, mtime, &work)))
