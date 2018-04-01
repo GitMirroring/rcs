@@ -1,5 +1,12 @@
 2018-04-01  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Add abstraction: ZERO_NANOSECONDS
+
+	* base.h (ZERO_NANOSECONDS): New #define.
+	* rcsutil.c (unspecified_timespec): Use ‘ZERO_NANOSECONDS’.
+
+2018-04-01  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Rename ‘donerewrite’ second arg.
 
 	* rcsedit.c (donerewrite): Rename second arg to ‘mtime’.

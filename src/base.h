@@ -871,6 +871,9 @@ time_t file_mtime (bool enable, struct stat const *st);
 #define TIME_UNSPECIFIED       ((time_t) -1)
 #define TIME_UNSPECIFIED_P(x)  ((x) == TIME_UNSPECIFIED)
 
+/* This is for ‘ns’ (2nd) arg to ‘make_timespec’.  */
+#define ZERO_NANOSECONDS  0
+
 #define MEMORY_UNLIMITED  -1
 
 #define BOG_DIFF   (TYAG_TEMPUNLINK | TYAG_DIFF)

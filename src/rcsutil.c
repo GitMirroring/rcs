@@ -551,7 +551,7 @@ getRCSINIT (int argc, char **argv, char ***newargv)
 struct timespec
 unspecified_timespec (void)
 {
-  return make_timespec (TIME_UNSPECIFIED, 0);
+  return make_timespec (TIME_UNSPECIFIED, ZERO_NANOSECONDS);
 }
 
 time_t
