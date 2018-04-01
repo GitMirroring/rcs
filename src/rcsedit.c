@@ -906,7 +906,7 @@ chnamemod (FILE ** fromp, char const *from, char const *to,
 /* Rename a file (with stream pointer ‘*fromp’) from ‘from’ to ‘to’.
    ‘from’ already exists.
    If ‘0 < set_mode’, change the mode to ‘mode’, before renaming if possible.
-   If ‘mtime’ is not -1, change its mtime to ‘mtime’ before renaming.
+   If ‘mtime’ is not "unspecified", change its mtime to ‘mtime’ before renaming.
    Close and clear ‘*fromp’ before renaming it.
    Unlink ‘to’ if it already exists.
    Return -1 on error (setting ‘errno’), 0 otherwise.   */
@@ -983,7 +983,7 @@ chnamemod (FILE ** fromp, char const *from, char const *to,
 int
 setmtime (char const *file, time_t mtime)
 /* Set ‘file’ last modified time to ‘mtime’ (return ‘utimens’ rv),
-   but do nothing (return 0) if ‘mtime’ is ‘TIME_UNSPECIFIED’.  */
+   but do nothing (return 0) if ‘mtime’ is "unspecified".  */
 {
   struct timespec amtime[2];
 
