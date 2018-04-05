@@ -350,6 +350,7 @@ It lives in the repo but is not included in the distribution.
 #+LINK: lcov     http://hydra.nixos.org/build/%s/download/1/coverage/rcs-UNKNOWN/src/index.html
 #+LINK: rh       https://bugzilla.redhat.com/show_bug.cgi?id=
 #+LINK: dbts     http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=
+#+LINK: svbug    https://savannah.gnu.org/bugs/index.php?
 
 
 Copyright (C) 2010-2018 Thien-Thi Nguyen
