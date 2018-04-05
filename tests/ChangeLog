@@ -1,5 +1,14 @@
 2018-04-05  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Avoid "test FILE1 -nt FILE2".
+
+	* t810: Use "btdt mtimecmp" instead of "test -nt".
+	Thanks to both sergio and Xose Vazquez Perez
+	for indirectly signalling this problem.  See 2018-04-05,
+	"Add support for "btdt mtimecmp FILE1 FILE2"" for details.
+
+2018-04-05  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add support for "btdt mtimecmp FILE1 FILE2".
 
 	Older versions of "test FILE1 -nt FILE2" return
