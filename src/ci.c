@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include "same-inode.h"
+#include "timespec.h"
 #include "ci.help"
 #include "b-complain.h"
 #include "b-divvy.h"
@@ -473,7 +474,7 @@ getcurdate (struct bud *bud)
 }
 
 static int
-fixwork (mode_t newworkmode, time_t mtime, struct work *work)
+fixwork (mode_t newworkmode, const struct timespec mtime, struct work *work)
 {
   char const *mani_filename = MANI (filename);
   struct stat *st = &work->st;
@@ -633,7 +634,7 @@ ci_main (const char *cmd, int argc, char **argv)
   bool dolog, newhead;
   bool usestatdate;             /* Use mod time of file for -d.  */
   mode_t newworkmode;           /* mode for working file */
-  time_t mtime, wtime;
+  struct timespec mtime, wtime;
   struct bud bud;
   struct delta *workdelta;
   struct link *symbolic_names = NULL;
@@ -819,7 +820,7 @@ ci_main (const char *cmd, int argc, char **argv)
         char const *mani_filename, *pv;
         struct fro *from;
         struct stat *repo_stat;
-        time_t fs_mtime;
+        struct timespec fs_mtime;
         FILE *frew;
         struct delta *tip;
         int kws;
@@ -1127,15 +1128,16 @@ ci_main (const char *cmd, int argc, char **argv)
 
         /* Deduce timestamp of new revision if it is needed later.  */
         wtime = (mtimeflag | Ttimeflag)
-          ? date2time (workdelta->date)
-          : TIME_UNSPECIFIED;
+          ? make_timespec (date2time (workdelta->date),
+                           ZERO_NANOSECONDS)
+          : unspecified_timespec ();
 
         if (Ttimeflag)
           fs_mtime = file_mtime (from, repo_stat);
 
         if (PROB (donerewrite (changedRCS, !Ttimeflag
-                               ? TIME_UNSPECIFIED
-                               : ((from && wtime < fs_mtime)
+                               ? unspecified_timespec ()
+                               : (PROB (timespec_cmp (wtime, fs_mtime))
                                   /* File is newer.  */
                                   ? fs_mtime
                                   /* Delta is newer.  */
@@ -1155,7 +1157,7 @@ ci_main (const char *cmd, int argc, char **argv)
                                       || lockthis < BE (strictly_locking)));
             mtime = mtimeflag
               ? wtime
-              : TIME_UNSPECIFIED;
+              : unspecified_timespec ();
 
             /* Expand if it might change or if we can't fix mode, time.  */
             if (changework || PROB (r = fixwork (newworkmode, mtime, &work)))

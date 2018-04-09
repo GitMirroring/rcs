@@ -1,5 +1,23 @@
 2018-04-09  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	Fix bug 52288: Make ‘-T’ support subsecond resolution.
+
+	Thanks to both sergio and Xose Vazquez Perez
+	for reporting this problem.  See also:
+	- 2018-04-05, [v] Avoid "test FILE1 -nt FILE2".
+	- 2018-04-05, [v] Add support for "btdt mtimecmp FILE1 FILE2".
+	- <https://savannah.gnu.org/bugs/index.php?52288>
+	- <http://lists.gnu.org/archive/html/bug-rcs/2017-10/msg00002.html>
+	- <http://lists.gnu.org/archive/html/bug-rcs/2016-07/msg00000.html>
+
+	* doc/rcs.texi (Top): Add "Stamp resolution" to menu.
+	(Misc common options): Add xref to "Stamp resolution".
+	(Hacking): Pluralize "aspect";
+	add "Stamp resolution" to menu.
+	(Stamp resolution): New node.
+
+2018-04-09  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[doc] Add cindex entry and xrefs for ‘-T’.
 
 	* doc/rcs.texi (Misc common options): For ‘-T’, add

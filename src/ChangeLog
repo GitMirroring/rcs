@@ -1,3 +1,34 @@
+2018-04-09  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	Fix bug 52288: Make ‘-T’ support subsecond resolution.
+
+	The ‘donerewrite’ arg rename was an omission from
+	2018-04-01, "Rename ‘donerewrite’ second arg".
+
+	* base.h (chnamemod, setmtime): Change type
+	of arg ‘mtime’ to ‘const struct timespec’.
+	(donerewrite): Likewise, renaming second arg from
+	‘newRCStime’ to ‘mtime’.
+	(file_mtime): Change return type to ‘struct timespec’.
+	* ci.c: #include "timespec.h".
+	(fixwork): Change type of arg ‘mtime’ to ‘const struct timespec’.
+	(ci_main): Change type of local vars
+	‘mtime’, ‘wtime’, ‘fs_mtime’ to ‘struct timespec’;
+	use ‘make_timespec’, ‘unspecified_timespec’ for ‘wtime’;
+	use ‘unspecified_timespec’, ‘timespec_cmp’ for ‘donerewrite’
+	second arg; use ‘unspecified_timespec’ for ‘mtime’.
+	* co.c: #include "timespec.h".
+	(co_main): Use ‘make_timespec’ for ‘chnamemod’ 6th arg.
+	* rcsedit.c (chnamemod): Change type of
+	‘mtime’ arg to ‘const struct timespec’.
+	(setmtime): Likewise; adjust arg to TIME_UNSPECIFIED_P
+	accordingly; assign ‘mtime’ directly to ‘amtime[1]’.
+	(donerewrite): Change type of
+	‘mtime’ arg to ‘const struct timespec’.
+	* rcsutil.c: #include "stat-time.h".
+	(file_mtime): Change type of return value to ‘struct timespec’;
+	use ‘get_stat_mtime’, ‘unspecified_timespec’.
+
 2018-04-01  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[C] Use ‘?:’ expression for local var.

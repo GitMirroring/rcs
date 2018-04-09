@@ -125,6 +125,7 @@ Common elements
 
 Hacking
 * File format::
+* Stamp resolution::
 * Still missing::
 * Reporting bugs::
 @end detailmenu
@@ -927,6 +928,8 @@ that is, if some target should be rebuilt if the @repo{} is newer
 than it.  In that case, you can do @samp{rcs -u -T}, for example, to
 unlock a revision in the @repo{} without triggering a recompilation.
 
+@xref{Stamp resolution}, for details on support for subsecond resolution.
+
 @item -V
 Behave like @option{--version}, i.e., display command version
 information and exit successfully.
@@ -1692,11 +1695,12 @@ date: 2010-10-02 06:35:26+02;  [...]
 @chapter Hacking
 
 This chapter, in contrast to the previous (@pxref{Usage}),
-is introspective.  It describes an important aspect of RCS interop
+is introspective.  It describes important aspects of RCS interop
 with other programs, and development ideas and methods.
 
 @menu
 * File format::         What is stored on disk.
+* Stamp resolution::    At times, whole numbers barely satisfy.
 * Still missing::       What RCS lacks, perhaps perpetually.
 * Reporting bugs::      Sending bug reports and feature suggestions.
 @end menu
@@ -1903,6 +1907,55 @@ This list is ordered in increasing numbers.
 @shortcaption{Example RCS File Organization}
 @end float
 @end itemize
+
+
+@c ---------------------------------------------------------------------------
+@node Stamp resolution
+@section Stamp resolution
+@cindex timestamp resolution
+@cindex resolution, timestamp
+
+Regarding RCS, recorded timestamps come into play in two places:
+
+@itemize
+@item The @code{delta} production of the file format grammar
+includes component @code{date} (@pxref{comma-v grammar}).
+The recorded information has second (whole number) resolution.
+
+@cindex file modification time
+@cindex time, file modification
+@item The metadata of a file on the filesystem usually includes
+its @dfn{modification time}.  The resolution of this information
+depends on the capabilities of the filesystem; modern ones
+--- e.g., @uref{https://en.wikipedia.org/wiki/Ext4,ext4} ---
+tend to support subsecond (fractional) resolution.
+@end itemize
+
+Historically, up through version 5.9.4, RCS behaved ``agnostically''
+with respect to the subsecond component of the file modification time,
+relying on the operating system and filesystem to take care of
+things at whatever resolution was available at the time,
+with the single exception of the @samp{-T} option
+(@pxref{Misc common options}).
+In the presence of this option, RCS would:
+
+@itemize
+@item (reading) Ignore the subsecond component.
+@item (writing) Specify 0 as the subsecond component.
+@end itemize
+
+@cindex limitations, subsecond resolution
+@cindex subsecond resolution
+For versions after 5.9.4, if the filesystem supports it,
+RCS reads and writes file modification time with
+subsecond resolution, given the @samp{-T} option.
+
+It's important to keep in mind that by design, the
+delta @code{date} component is limited to second resolution,
+so subsecond resolution is only guaranteed for operations
+where the file modification time originates from a file
+actually existing on the filesystem (i.e., via the
+@code{stat(2)} system call).
 
 
 @c ---------------------------------------------------------------------------

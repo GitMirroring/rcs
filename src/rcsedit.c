@@ -903,7 +903,7 @@ rcswriteopen (struct maybe *m)
 
 int
 chnamemod (FILE ** fromp, char const *from, char const *to,
-           int set_mode, mode_t mode, time_t mtime)
+           int set_mode, mode_t mode, const struct timespec mtime)
 /* Rename a file (with stream pointer ‘*fromp’) from ‘from’ to ‘to’.
    ‘from’ already exists.
    If ‘0 < set_mode’, change the mode to ‘mode’, before renaming if possible.
@@ -982,22 +982,20 @@ chnamemod (FILE ** fromp, char const *from, char const *to,
 }
 
 int
-setmtime (char const *file, time_t mtime)
+setmtime (char const *file, const struct timespec mtime)
 /* Set ‘file’ last modified time to ‘mtime’ (return ‘utimens’ rv),
    but do nothing (return 0) if ‘mtime’ is "unspecified".  */
 {
   struct timespec amtime[2];
 
-  if (TIME_UNSPECIFIED_P (mtime))
+  if (TIME_UNSPECIFIED_P (mtime.tv_sec))
     return 0;
 
   /* TODO: Pick one:
      - Populate ‘amtime[0].tv_nsec’ as well.
      - Document justification for leaving it 0.  */
   amtime[0] = make_timespec (BE (now), ZERO_NANOSECONDS);
-
-  /* FIXME: Populate ‘amtime[1].tv_nsec’ as well (bug#52288).  */
-  amtime[1] = make_timespec (mtime, ZERO_NANOSECONDS);
+  amtime[1] = mtime;
 
   return utimens (file, amtime);
 }
@@ -1149,7 +1147,7 @@ dorewrite (bool lockflag, int changed)
 }
 
 int
-donerewrite (int changed, time_t mtime)
+donerewrite (int changed, const struct timespec mtime)
 /* Finish rewriting an RCS file if ‘changed’ is nonzero.
    Set its mode if ‘changed’ is positive.
    Set its modification time to ‘mtime’ (maybe, unless "unspecified").

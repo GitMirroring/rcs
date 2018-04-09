@@ -747,13 +747,13 @@ void editstring (struct editstuff *es, struct atat const *script,
                  struct delta const *delta);
 struct fro *rcswriteopen (struct maybe *m);
 int chnamemod (FILE **fromp, char const *from, char const *to,
-               int set_mode, mode_t mode, time_t mtime);
-int setmtime (char const *file, time_t mtime);
+               int set_mode, mode_t mode, const struct timespec mtime);
+int setmtime (char const *file, const struct timespec mtime);
 int findlock (bool delete, struct delta **target);
 int addsymbol (char const *num, char const *name, bool rebind);
 bool checkaccesslist (void);
 int dorewrite (bool lockflag, int changed);
-int donerewrite (int changed, time_t newRCStime);
+int donerewrite (int changed, const struct timespec mtime);
 void ORCSclose (void);
 void ORCSerror (void);
 exiting
@@ -860,7 +860,7 @@ int run (int infd, char const *outname, ...);
 void setRCSversion (char const *str);
 int getRCSINIT (int argc, char **argv, char ***newargv);
 struct timespec unspecified_timespec (void);
-time_t file_mtime (bool enable, struct stat const *st);
+struct timespec file_mtime (bool enable, struct stat const *st);
 
 /* Indexes into ‘BE (sff)’.  */
 #define SFFI_LOCKDIR  0

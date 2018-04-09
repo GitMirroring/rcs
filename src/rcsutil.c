@@ -22,6 +22,7 @@
 
 #include "base.h"
 #include "timespec.h"
+#include "stat-time.h"
 #include <stdarg.h>
 #include <string.h>
 #include <errno.h>
@@ -554,12 +555,12 @@ unspecified_timespec (void)
   return make_timespec (TIME_UNSPECIFIED, ZERO_NANOSECONDS);
 }
 
-time_t
+struct timespec
 file_mtime (bool enable, struct stat const *st)
 {
   return enable
-    ? st->st_mtime
-    : TIME_UNSPECIFIED;
+    ? get_stat_mtime (st)
+    : unspecified_timespec ();
 }
 
 /* rcsutil.c ends here */

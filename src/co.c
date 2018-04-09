@@ -25,6 +25,7 @@
 #include <errno.h>
 #include <stdlib.h>
 #include "same-inode.h"
+#include "timespec.h"
 #include "co.help"
 #include "b-complain.h"
 #include "b-divvy.h"
@@ -736,7 +737,8 @@ co_main (const char *cmd, int argc, char **argv)
               : TIME_UNSPECIFIED;
             aflush (neworkptr);
             IGNOREINTS ();
-            r = chnamemod (&neworkptr, neworkname, mani_filename, 1, m, t);
+            r = chnamemod (&neworkptr, neworkname, mani_filename, 1, m,
+                           make_timespec (t, ZERO_NANOSECONDS));
             keepdirtemp (neworkname);
             RESTOREINTS ();
             if (PROB (r))
