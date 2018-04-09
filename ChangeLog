@@ -1,5 +1,12 @@
 2018-04-09  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[doc] Add cindex entry and xrefs for ‘-T’.
+
+	* doc/rcs.texi (Misc common options): For ‘-T’, add
+	@cindex and @pxref commands to ci, co, rcs, rcsclean.
+
+2018-04-09  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[build] Use gnulib module ‘timespec’.
 
 	This addresses the omission from 2018-03-31,

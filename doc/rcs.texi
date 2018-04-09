@@ -910,8 +910,11 @@ and suppress warnings and prompts.
 @item -s@var{state}
 Specify the state to be @var{state}.
 
+@cindex timestamp
 @item -T
-This option controls how commands timestamp the @repo{}.
+This option controls how some commands
+(@pxref{ci}, @pxref{co}, @pxref{rcs}, @pxref{rcsclean})
+timestamp the @repo{}.
 Normally, RCS commands set the @repo{}'s timestamp when modifying it
 in the ``natural'' way (without taking any particular care).
 With @option{-T}, on the other hand, the commands either preserve
