@@ -96,8 +96,7 @@ gnurcs_init (struct program const *program)
   ISR_SCRATCH = isr_init (&BE (quiet));
   init_ephemstuff ();
   BE (maketimestuff) = ZLLOC (1, struct maketimestuff);
-  if (PROB (time (&BE (now))))
-    fatal_sys ("time");
+  gettime (&BE (now));
 
   /* Set ‘BE (mem_limit)’.  */
   {

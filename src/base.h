@@ -506,8 +506,8 @@ struct behavior
   /* The login id of the program user.
      -- getusername  */
 
-  time_t now;
-  /* Cached time from ‘time’.
+  struct timespec now;
+  /* Cached time from ‘gettime’.
      -- now  */
 
   bool fixed_SIGCHLD;

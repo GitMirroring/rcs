@@ -991,10 +991,7 @@ setmtime (char const *file, const struct timespec mtime)
   if (TIME_UNSPECIFIED_P (mtime.tv_sec))
     return 0;
 
-  /* TODO: Pick one:
-     - Populate ‘amtime[0].tv_nsec’ as well.
-     - Document justification for leaving it 0.  */
-  amtime[0] = make_timespec (BE (now), ZERO_NANOSECONDS);
+  amtime[0] = BE (now);
   amtime[1] = mtime;
 
   return utimens (file, amtime);

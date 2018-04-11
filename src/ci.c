@@ -469,7 +469,7 @@ getcurdate (struct bud *bud)
 /* Return a pointer to the current date.  */
 {
   if (!bud->getcurdate_buffer[0])
-    time2date (BE (now), bud->getcurdate_buffer);
+    time2date (BE (now.tv_sec), bud->getcurdate_buffer);
   return bud->getcurdate_buffer;
 }
 

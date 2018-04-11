@@ -1,3 +1,13 @@
+2018-04-11  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	Use subsecond resolution for atime given ‘-T’.
+
+	* base.h (behavior.now): Change type to ‘struct timespec’.
+	* ci.c (getcurdate): Use ‘now.tv_sec’.
+	* rcsedit.c (setmtime): Use ‘BE (now)’ for ‘amtime[0]’.
+	* rcstime.c (str2date): Use ‘now.tv_sec’.
+	* rcsutil.c (gnurcs_init): Use ‘gettime’ to init ‘BE (now)’.
+
 2018-04-09  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	Fix bug 52288: Make ‘-T’ support subsecond resolution.
