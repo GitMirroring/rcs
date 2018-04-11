@@ -1,5 +1,17 @@
 2018-04-11  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	Fix bug 52288 part 2: Retain working file subsecond mtime.
+
+	The first part was incomplete; subsecond resolution mtime
+	was maintained for the RCS file, but not for the working file.
+
+	* ci.c: #include "stat-time.h".
+	(struct bud): Add member ‘work_mtime’.
+	(ci_main): Save full resolution work mtime in ‘bud.work_mtime’;
+	if given ‘-d’, use that value directly for ‘wtime’.
+
+2018-04-11  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	Use subsecond resolution for atime given ‘-T’.
 
 	* base.h (behavior.now): Change type to ‘struct timespec’.

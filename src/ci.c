@@ -27,6 +27,7 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include "same-inode.h"
+#include "stat-time.h"
 #include "timespec.h"
 #include "ci.help"
 #include "b-complain.h"
@@ -61,6 +62,7 @@ struct bud                              /* new growth */
   bool keep;
   struct delta *target;
   char getcurdate_buffer[DATESIZE];
+  struct timespec work_mtime;
 };
 
 static void
@@ -947,6 +949,7 @@ ci_main (const char *cmd, int argc, char **argv)
           bud.d.state = pv;
 
         /* Compute date.  */
+        bud.work_mtime = get_stat_mtime (&work.st);
         if (usestatdate)
           {
             time2date (work.st.st_mtime, altdate);
@@ -1128,8 +1131,10 @@ ci_main (const char *cmd, int argc, char **argv)
 
         /* Deduce timestamp of new revision if it is needed later.  */
         wtime = (mtimeflag | Ttimeflag)
-          ? make_timespec (date2time (workdelta->date),
-                           ZERO_NANOSECONDS)
+          ? (usestatdate
+             ? bud.work_mtime
+             : make_timespec (date2time (workdelta->date),
+                              ZERO_NANOSECONDS))
           : unspecified_timespec ();
 
         if (Ttimeflag)
