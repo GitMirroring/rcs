@@ -1,3 +1,9 @@
+2018-04-11  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[build] Use gnulib module ‘gettime’.
+
+	* m4/gnulib-cache.m4 (gl_MODULES): Add ‘gettime’.
+
 2018-04-09  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	Fix bug 52288: Make ‘-T’ support subsecond resolution.
