@@ -1118,7 +1118,8 @@ ci_main (const char *cmd, int argc, char **argv)
                 /* Check whether the working file changed during checkin,
                    to avoid producing an inconsistent RCS file.  */
                 if (PROB (fstat (wfd, &checkworkstat))
-                    || work.st.st_mtime != checkworkstat.st_mtime
+                    || 0 != timespec_cmp (get_stat_mtime (&checkworkstat),
+                                          bud.work_mtime)
                     || work.st.st_size != checkworkstat.st_size)
                   {
                     MERR ("file changed during checkin");

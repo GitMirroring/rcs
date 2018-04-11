@@ -1,5 +1,12 @@
 2018-04-11  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	Consider subsecond resolution for workfile-changed-during-checkin.
+
+	* ci.c (ci_main): Don't compare .st_mtime members directly;
+	instead, use ‘get_stat_mtime’, ‘timespec_cmp’.
+
+2018-04-11  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	Fix bug 52288 part 2: Retain working file subsecond mtime.
 
 	The first part was incomplete; subsecond resolution mtime
