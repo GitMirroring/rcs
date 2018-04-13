@@ -1,3 +1,46 @@
+2018-04-13  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int C] Add {ALL,ARG}_NONNULL to func decls.
+
+	* b-complain.h (vcomplain, complain, diagnose, syserror)
+	(generic_warn, generic_error, generic_fatal, fatal_syntax)
+	(fatal_sys): ...here, following arglist.
+	* b-divvy.h (make_space, alloc, zlloc, intern, brush_off)
+	(forget, accf, accumulate_byte, accs, finish_string, pointer_array)
+	(close_space): Likewise.
+	* b-esds.h (extend, wextend, prepend, wprepend): Likewise.
+	* b-excwho.h (stat_mine_p, caller_login_p, lock_memq, lock_on)
+	(lock_drop, addlock_maybe): Likewise.
+	* b-fb.h (testIerror, testOerror, fopen_safer, Ozclose, aflush)
+	(afputc, newline, aputs, aprintf): Likewise.
+	* b-feph.h (keepdirtemp): Likewise.
+	* b-fro.h (fro_open, fro_zclose, fro_close, fro_tello)
+	(fro_move, fro_try_getbyte, fro_must_getbyte, fro_trundling)
+	(fro_spew_partial, fro_spew, string_from_atat, atat_put)
+	(atat_display): Likewise.
+	* b-grok.h (empty_repo, grok_all, grok_resynch): Likewise.
+	* b-isr.h (isr_init, access_page, isr_do): Likewise.
+	* b-kwxout.h (expandline): Likewise.
+	* b-peer.h (one_beyond_last_dir_sep, find_peer_prog): Likewise.
+	* base.h (looking_at, , recognize_kwsub, str2expmode)
+	(recognize_keyword, merge, unmake_editstuff, un_link)
+	(snapshotedit, copystring, enterstring, rcswriteopen)
+	(chnamemod, setmtime, findlock, addsymbol, initdiffcmd)
+	(getdiffcmd, rcsfcmp, basefilename, rcssuffix, rcsreadopen)
+	(pairnames, buildrevision, cleanlogmsg, yesorno, putdesc)
+	(getsstdin, format_assocs, format_locks, puttree, putdtext)
+	(putstring, putdftext, checkid, checksym, checksid, checkssym)
+	(take, cmpnumfld, cmpdate, compartial, genrevs, gr_revno)
+	(delta_from_ref, fully_numeric, namedrev, time2date, str2date)
+	(date2time, zone_set, date2str, gnurcs_init, bad_option)
+	(chk_set_rev, minus_p, parse_revpairs, set_empty_log_message)
+	(str_save, cgetenv, awrite, runv, setRCSversion, getRCSINIT)
+	(file_mtime): Likewise.
+	* gnu-h-v.h (nice_getopt, display_version, check_hv): Likewise.
+	* maketime.h (local_tm, difftm, str2time, tm2time)
+	(adjzone): Likewise.
+	* partime.h (partime, parzone): Likewise.
+
 2018-04-11  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	Consider subsecond resolution for workfile-changed-during-checkin.

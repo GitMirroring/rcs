@@ -23,18 +23,27 @@
 extern int change_mode (int fd, mode_t mode);
 exiting
 extern void Ierror (void);
-extern void testIerror (FILE *f);
+extern void testIerror (FILE *f)
+  ALL_NONNULL;
 exiting
 extern void Oerror (void);
-extern void testOerror (FILE *o);
-extern FILE *fopen_safer (char const *filename, char const *type);
-extern void Ozclose (FILE **p);
-extern void aflush (FILE *f);
+extern void testOerror (FILE *o)
+  ALL_NONNULL;
+extern FILE *fopen_safer (char const *filename, char const *type)
+  ALL_NONNULL;
+extern void Ozclose (FILE **p)
+  ALL_NONNULL;
+extern void aflush (FILE *f)
+  ALL_NONNULL;
 extern void oflush (void);
-extern void afputc (int c, FILE *f);
-extern void newline (FILE *f);
-extern void aputs (char const *s, FILE *iop);
+extern void afputc (int c, FILE *f)
+  ALL_NONNULL;
+extern void newline (FILE *f)
+  ALL_NONNULL;
+extern void aputs (char const *s, FILE *iop)
+  ALL_NONNULL;
 extern void aprintf (FILE *iop, char const *fmt, ...)
+  ARG_NONNULL ((1, 2))
   printf_string (2, 3);
 
 /* b-fb.h ends here */

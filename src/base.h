@@ -723,34 +723,50 @@ extern TINY_DECL (state);
 extern TINY_DECL (strict);
 extern TINY_DECL (symbols);
 extern TINY_DECL (text);
-bool looking_at (struct tinysym const *sym, char const *start);
-int recognize_kwsub (struct cbuf const *x);
-int str2expmode (char const *s);
+bool looking_at (struct tinysym const *sym, char const *start)
+  ALL_NONNULL;
+int recognize_kwsub (struct cbuf const *x)
+  ALL_NONNULL;
+int str2expmode (char const *s)
+  ALL_NONNULL;
 char const *kwsub_string (enum kwsub i);
-bool recognize_keyword (char const *string, struct pool_found *found);
+bool recognize_keyword (char const *string, struct pool_found *found)
+  ALL_NONNULL;
 
 /* merger */
 int merge (bool tostdout, char const *edarg,
-           struct symdef three_manifestations[3]);
+           struct symdef three_manifestations[3])
+  ARG_NONNULL ((3));
 
 /* rcsedit */
 struct editstuff *make_editstuff (void);
-void unmake_editstuff (struct editstuff *es);
-int un_link (char const *s);
+void unmake_editstuff (struct editstuff *es)
+  ALL_NONNULL;
+int un_link (char const *s)
+  ALL_NONNULL;
 void openfcopy (FILE *f);
 void finishedit (struct editstuff *es, struct delta const * delta,
                  FILE *outfile, bool done);
-void snapshotedit (struct editstuff *es, FILE *f);
-void copystring (struct editstuff *es, struct atat *atat);
-void enterstring (struct editstuff *es, struct atat *atat);
+void snapshotedit (struct editstuff *es, FILE *f)
+  ALL_NONNULL;
+void copystring (struct editstuff *es, struct atat *atat)
+  ALL_NONNULL;
+void enterstring (struct editstuff *es, struct atat *atat)
+  ALL_NONNULL;
 void editstring (struct editstuff *es, struct atat const *script,
-                 struct delta const *delta);
-struct fro *rcswriteopen (struct maybe *m);
+                 struct delta const *delta)
+  ARG_NONNULL ((1, 2));
+struct fro *rcswriteopen (struct maybe *m)
+  ALL_NONNULL;
 int chnamemod (FILE **fromp, char const *from, char const *to,
-               int set_mode, mode_t mode, const struct timespec mtime);
-int setmtime (char const *file, const struct timespec mtime);
-int findlock (bool delete, struct delta **target);
-int addsymbol (char const *num, char const *name, bool rebind);
+               int set_mode, mode_t mode, const struct timespec mtime)
+  ALL_NONNULL;
+int setmtime (char const *file, const struct timespec mtime)
+  ALL_NONNULL;
+int findlock (bool delete, struct delta **target)
+  ALL_NONNULL;
+int addsymbol (char const *num, char const *name, bool rebind)
+  ALL_NONNULL;
 bool checkaccesslist (void);
 int dorewrite (bool lockflag, int changed);
 int donerewrite (int changed, const struct timespec mtime);
@@ -758,78 +774,114 @@ void ORCSclose (void);
 void ORCSerror (void);
 exiting
 void unexpected_EOF (void);
-void initdiffcmd (struct diffcmd *dc);
+void initdiffcmd (struct diffcmd *dc)
+  ALL_NONNULL;
 int getdiffcmd (struct fro *finfile, bool delimiter,
-                FILE *foutfile, struct diffcmd *dc);
+                FILE *foutfile, struct diffcmd *dc)
+  ARG_NONNULL ((1, 4));
 
 /* rcsfcmp */
 int rcsfcmp (struct fro *xfp, struct stat const *xstatp,
-             char const *uname, struct delta const *delta);
+             char const *uname, struct delta const *delta)
+  ALL_NONNULL;
 
 /* rcsfnms */
-char const *basefilename (char const *p);
-char const *rcssuffix (char const *name);
-struct fro *rcsreadopen (struct maybe *m);
+char const *basefilename (char const *p)
+  ALL_NONNULL;
+char const *rcssuffix (char const *name)
+  ALL_NONNULL;
+struct fro *rcsreadopen (struct maybe *m)
+  ALL_NONNULL;
 int pairnames (int argc, char **argv, open_rcsfile_fn *rcsopen,
-               bool mustread, bool quiet);
+               bool mustread, bool quiet)
+  ALL_NONNULL;
 char const *getfullRCSname (void);
 bool isSLASH (int c);
 
 /* rcsgen */
 char const *buildrevision (struct wlink const *deltas,
                            struct delta *target,
-                           FILE *outfile, bool expandflag);
-struct cbuf cleanlogmsg (char const *m, size_t s);
+                           FILE *outfile, bool expandflag)
+  ARG_NONNULL ((1, 2));
+struct cbuf cleanlogmsg (char const *m, size_t s)
+  ALL_NONNULL;
 bool ttystdin (void);
 int getcstdin (void);
 bool yesorno (bool default_answer, char const *question, ...)
+  ARG_NONNULL ((2))
   printf_string (2, 3);
 void write_desc_maybe (FILE *to);
-void putdesc (struct cbuf *cb, bool textflag, char *textfile);
-struct cbuf getsstdin (char const *option, char const *name, char const *note);
-void format_assocs (FILE *out, char const *fmt);
-void format_locks (FILE *out, char const *fmt);
+void putdesc (struct cbuf *cb, bool textflag, char *textfile)
+  ARG_NONNULL ((1));
+struct cbuf getsstdin (char const *option, char const *name, char const *note)
+  ALL_NONNULL;
+void format_assocs (FILE *out, char const *fmt)
+  ALL_NONNULL;
+void format_locks (FILE *out, char const *fmt)
+  ALL_NONNULL;
 void putadmin (void);
-void puttree (struct delta const *root, FILE *fout);
+void puttree (struct delta const *root, FILE *fout)
+  ARG_NONNULL ((2));
 bool putdtext (struct delta const *delta, char const *srcname,
-               FILE *fout, bool diffmt);
-void putstring (FILE *out, struct cbuf s, bool log);
+               FILE *fout, bool diffmt)
+  ALL_NONNULL;
+void putstring (FILE *out, struct cbuf s, bool log)
+  ALL_NONNULL;
 void putdftext (struct delta const *delta, struct fro *finfile,
-                FILE *foutfile, bool diffmt);
+                FILE *foutfile, bool diffmt)
+  ALL_NONNULL;
 
 /* rcskeep */
 bool getoldkeys (struct fro *fp);
 
 /* rcsmap */
 extern enum tokens const ctab[];
-char const *checkid (char const *id, int delimiter);
-char const *checksym (char const *sym, int delimiter);
-void checksid (char const *id);
-void checkssym (char const *sym);
+char const *checkid (char const *id, int delimiter)
+  ALL_NONNULL;
+char const *checksym (char const *sym, int delimiter)
+  ALL_NONNULL;
+void checksid (char const *id)
+  ALL_NONNULL;
+void checkssym (char const *sym)
+  ALL_NONNULL;
 
 /* rcsrev */
 int countnumflds (char const *s);
-struct cbuf take (size_t count, char const *ref);
+struct cbuf take (size_t count, char const *ref)
+  ALL_NONNULL;
 int cmpnum (char const *num1, char const *num2);
-int cmpnumfld (char const *num1, char const *num2, int fld);
-int cmpdate (char const *d1, char const *d2);
-int compartial (char const *num1, char const *num2, int length);
+int cmpnumfld (char const *num1, char const *num2, int fld)
+  ALL_NONNULL;
+int cmpdate (char const *d1, char const *d2)
+  ALL_NONNULL;
+int compartial (char const *num1, char const *num2, int length)
+  ALL_NONNULL;
 struct delta *genrevs (char const *revno, char const *date,
                        char const *author, char const *state,
-                       struct wlink **store);
-struct delta *gr_revno (char const *revno, struct wlink **store);
-struct delta *delta_from_ref (char const *ref);
-bool fully_numeric (struct cbuf *ans, char const *source, struct fro *fp);
-char const *namedrev (char const *name, struct delta *delta);
+                       struct wlink **store)
+  ARG_NONNULL ((1));
+struct delta *gr_revno (char const *revno, struct wlink **store)
+  ALL_NONNULL;
+struct delta *delta_from_ref (char const *ref)
+  ALL_NONNULL;
+bool fully_numeric (struct cbuf *ans, char const *source, struct fro *fp)
+  ARG_NONNULL ((1));
+char const *namedrev (char const *name, struct delta *delta)
+  ARG_NONNULL ((2));
 char const *tiprev (void);
 
 /* rcstime */
-void time2date (time_t unixtime, char date[DATESIZE]);
-void str2date (char const *source, char target[DATESIZE]);
-time_t date2time (char const source[DATESIZE]);
-void zone_set (char const *s);
+void time2date (time_t unixtime, char date[DATESIZE])
+  ALL_NONNULL;
+void str2date (char const *source, char target[DATESIZE])
+  ALL_NONNULL;
+time_t date2time (char const source[DATESIZE])
+  ALL_NONNULL;
+void zone_set (char const *s)
+  ALL_NONNULL;
 char const *date2str (char const date[DATESIZE],
-                      char datebuf[FULLDATESIZE]);
+                      char datebuf[FULLDATESIZE])
+  ALL_NONNULL;
 
 /* rcsutil */
 exiting
@@ -841,26 +893,39 @@ void thank_you_and_goodnight (int const how);
 #define TYAG_DIFF          (1 << 0)
 #define TYAG_IMMEDIATE           0
 
-void gnurcs_init (struct program const *program);
+void gnurcs_init (struct program const *program)
+  ALL_NONNULL;
 void gnurcs_goodbye (void);
-void bad_option (char const *option);
+void bad_option (char const *option)
+  ALL_NONNULL;
 void redefined (int c);
-void chk_set_rev (const char **rev, char *arg);
-struct cbuf minus_p (char const *xrev, char const *rev);
+void chk_set_rev (const char **rev, char *arg)
+  ALL_NONNULL;
+struct cbuf minus_p (char const *xrev, char const *rev)
+  ALL_NONNULL;
 void parse_revpairs (char option, char *arg, void *data,
                      void (*put) (char const *b, char const *e,
-                                  bool sawsep, void *data));
-void set_empty_log_message (struct cbuf *cb);
+                                  bool sawsep, void *data))
+  ALL_NONNULL;
+void set_empty_log_message (struct cbuf *cb)
+  ALL_NONNULL;
 void ffree (void);
-char *str_save (char const *s);
-char *cgetenv (char const *name);
-void awrite (char const *buf, size_t chars, FILE *f);
-int runv (int infd, char const *outname, char const **args);
+char *str_save (char const *s)
+  ALL_NONNULL;
+char *cgetenv (char const *name)
+  ALL_NONNULL;
+void awrite (char const *buf, size_t chars, FILE *f)
+  ALL_NONNULL;
+int runv (int infd, char const *outname, char const **args)
+  ARG_NONNULL ((3));
 int run (int infd, char const *outname, ...);
-void setRCSversion (char const *str);
-int getRCSINIT (int argc, char **argv, char ***newargv);
+void setRCSversion (char const *str)
+  ALL_NONNULL;
+int getRCSINIT (int argc, char **argv, char ***newargv)
+  ALL_NONNULL;
 struct timespec unspecified_timespec (void);
-struct timespec file_mtime (bool enable, struct stat const *st);
+struct timespec file_mtime (bool enable, struct stat const *st)
+  ALL_NONNULL;
 
 /* Indexes into ‘BE (sff)’.  */
 #define SFFI_LOCKDIR  0

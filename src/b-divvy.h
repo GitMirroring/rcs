@@ -31,22 +31,36 @@ struct divvy
 extern struct divvy *plexus;
 extern struct divvy *single;
 
-extern struct divvy *make_space (char const name[]);
-extern void *alloc (struct divvy *divvy, char const *what, size_t len);
-extern void *zlloc (struct divvy *divvy, char const *what, size_t len);
-extern char *intern (struct divvy *divvy, char const *s, size_t len);
-extern void brush_off (struct divvy *divvy, void *ptr);
-extern void forget (struct divvy *divvy);
-extern void accf (struct divvy *divvy, char const *fmt, ...);
+extern struct divvy *make_space (char const name[])
+  ALL_NONNULL;
+extern void *alloc (struct divvy *divvy, char const *what, size_t len)
+  ALL_NONNULL;
+extern void *zlloc (struct divvy *divvy, char const *what, size_t len)
+  ALL_NONNULL;
+extern char *intern (struct divvy *divvy, char const *s, size_t len)
+  ALL_NONNULL;
+extern void brush_off (struct divvy *divvy, void *ptr)
+  ALL_NONNULL;
+extern void forget (struct divvy *divvy)
+  ALL_NONNULL;
+extern void accf (struct divvy *divvy, char const *fmt, ...)
+  ARG_NONNULL ((1, 2));
 extern void accumulate_nbytes (struct divvy *divvy,
-                               char const *start, size_t count);
-extern void accumulate_byte (struct divvy *divvy, int c);
+                               char const *start, size_t count)
+  ALL_NONNULL;
+extern void accumulate_byte (struct divvy *divvy, int c)
+  ALL_NONNULL;
 extern void accumulate_range (struct divvy *divvy,
-                              char const *beg, char const *end);
-extern void accs (struct divvy *divvy, char const *string);
-extern char *finish_string (struct divvy *divvy, size_t *result_len);
-extern void *pointer_array (struct divvy *divvy, size_t count);
-extern void close_space (struct divvy *divvy);
+                              char const *beg, char const *end)
+  ALL_NONNULL;
+extern void accs (struct divvy *divvy, char const *string)
+  ALL_NONNULL;
+extern char *finish_string (struct divvy *divvy, size_t *result_len)
+  ALL_NONNULL;
+extern void *pointer_array (struct divvy *divvy, size_t count)
+  ALL_NONNULL;
+extern void close_space (struct divvy *divvy)
+  ALL_NONNULL;
 
 /* Idioms.  */
 

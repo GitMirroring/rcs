@@ -67,20 +67,33 @@ struct atat
 };
 
 extern struct fro *fro_open (char const *filename, char const *type,
-                             struct stat *status);
-extern void fro_zclose (struct fro **p);
-extern void fro_close (struct fro *f);
-extern off_t fro_tello (struct fro *f);
-extern void fro_move (struct fro *f, off_t change);
-extern bool fro_try_getbyte (int *c, struct fro *f);
-extern void fro_must_getbyte (int *c, struct fro *f);
-extern void fro_trundling (bool sequentialp, struct fro *f);
-extern void fro_spew_partial (FILE *to, struct fro *f, struct range *r);
-extern void fro_spew (struct fro *f, FILE *to);
-extern struct cbuf string_from_atat (struct divvy *space, struct atat const *atat);
-extern void atat_put (FILE *to, struct atat const *atat);
+                             struct stat *status)
+  ARG_NONNULL ((1, 2));
+extern void fro_zclose (struct fro **p)
+  ALL_NONNULL;
+extern void fro_close (struct fro *f)
+  ALL_NONNULL;
+extern off_t fro_tello (struct fro *f)
+  ALL_NONNULL;
+extern void fro_move (struct fro *f, off_t change)
+  ALL_NONNULL;
+extern bool fro_try_getbyte (int *c, struct fro *f)
+  ALL_NONNULL;
+extern void fro_must_getbyte (int *c, struct fro *f)
+  ALL_NONNULL;
+extern void fro_trundling (bool sequentialp, struct fro *f)
+  ALL_NONNULL;
+extern void fro_spew_partial (FILE *to, struct fro *f, struct range *r)
+  ALL_NONNULL;
+extern void fro_spew (struct fro *f, FILE *to)
+  ALL_NONNULL;
+extern struct cbuf string_from_atat (struct divvy *space, struct atat const *atat)
+  ALL_NONNULL;
+extern void atat_put (FILE *to, struct atat const *atat)
+  ALL_NONNULL;
 extern void atat_display (FILE *to, struct atat const *atat,
-                          bool ensure_newline_p);
+                          bool ensure_newline_p)
+  ALL_NONNULL;
 
 /* Idioms.  */
 

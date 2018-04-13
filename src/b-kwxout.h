@@ -53,6 +53,7 @@ struct expctx
     }                                           \
   while (0)
 
-extern int expandline (struct expctx *ctx);
+extern int expandline (struct expctx *ctx)
+  ALL_NONNULL;
 
 /* b-kwxout.h ends here */

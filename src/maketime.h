@@ -41,11 +41,16 @@ struct maketimestuff
      -- tm2time  */
 };
 
-struct tm *local_tm (const time_t *timep, struct tm *result);
+struct tm *local_tm (const time_t *timep, struct tm *result)
+  ALL_NONNULL;
 struct tm *time2tm (time_t unixtime, bool localzone);
-time_t difftm (struct tm const *a, struct tm const *b);
-time_t str2time (char const *source, time_t default_time, long default_zone);
-time_t tm2time (struct tm *tm, bool localzone, int yweek);
-void adjzone (struct tm *t, long seconds);
+time_t difftm (struct tm const *a, struct tm const *b)
+  ALL_NONNULL;
+time_t str2time (char const *source, time_t default_time, long default_zone)
+  ALL_NONNULL;
+time_t tm2time (struct tm *tm, bool localzone, int yweek)
+  ALL_NONNULL;
+void adjzone (struct tm *t, long seconds)
+  ALL_NONNULL;
 
 /* maketime.h ends here */

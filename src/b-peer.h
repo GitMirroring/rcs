@@ -20,8 +20,10 @@
 
 extern struct symdef peer_super;
 
-const char *one_beyond_last_dir_sep (const char *name);
-char const *find_peer_prog (struct symdef *prog);
+const char *one_beyond_last_dir_sep (const char *name)
+  ALL_NONNULL;
+char const *find_peer_prog (struct symdef *prog)
+  ALL_NONNULL;
 
 /* Idioms.  */
 #define PEER_SUPER()  find_peer_prog (&peer_super)

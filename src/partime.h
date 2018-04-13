@@ -48,7 +48,9 @@ struct partime
   long zone;
 };
 
-char const *partime (char const *s, struct partime *t);
-char const *parzone (char const *s, long *zone);
+char const *partime (char const *s, struct partime *t)
+  ALL_NONNULL;
+char const *parzone (char const *s, long *zone)
+  ALL_NONNULL;
 
 /* partime.h ends here */

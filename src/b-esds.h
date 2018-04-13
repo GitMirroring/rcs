@@ -30,9 +30,20 @@ struct wlink
   struct wlink *next;
 };
 
-extern struct link *extend (struct link *tp, void const *x, struct divvy *to);
-extern struct wlink *wextend (struct wlink *tp, void *x, struct divvy *to);
-extern struct link *prepend (void const *x, struct link *ls, struct divvy *to);
-extern struct wlink *wprepend (void *x, struct wlink *ls, struct divvy *to);
+extern struct link *
+extend (struct link *tp, void const *x, struct divvy *to)
+  ALL_NONNULL;
+
+extern struct wlink *
+wextend (struct wlink *tp, void *x, struct divvy *to)
+  ALL_NONNULL;
+
+extern struct link *
+prepend (void const *x, struct link *ls, struct divvy *to)
+  ALL_NONNULL;
+
+extern struct wlink *
+wprepend (void *x, struct wlink *ls, struct divvy *to)
+  ALL_NONNULL;
 
 /* b-esds.h ends here */

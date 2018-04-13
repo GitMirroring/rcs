@@ -23,7 +23,8 @@
 extern void init_ephemstuff (void);
 extern char const *maketemp (int n);
 extern char const *makedirtemp (bool isworkfile);
-extern void keepdirtemp (char const *name);
+extern void keepdirtemp (char const *name)
+  ALL_NONNULL;
 extern void tempunlink (void);
 extern void dirtempunlink (void);
 

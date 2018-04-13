@@ -34,12 +34,15 @@ enum isr_actions
     ISR_CATCHMMAPINTS,
   };
 
-extern struct isr_scratch *isr_init (bool *be_quiet);
+extern struct isr_scratch *isr_init (bool *be_quiet)
+  ALL_NONNULL;
 extern char access_page (struct isr_scratch *scratch,
                          char const *filename,
-                         char const *p);
+                         char const *p)
+  ALL_NONNULL;
 extern void isr_do (struct isr_scratch *scratch,
-                    enum isr_actions action);
+                    enum isr_actions action)
+  ALL_NONNULL;
 
 /* Idioms.  */
 

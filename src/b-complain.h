@@ -22,24 +22,33 @@
 #include "exitfail.h"
 
 extern void unbuffer_standard_error (void);
-extern void vcomplain (char const *fmt, va_list args);
+extern void vcomplain (char const *fmt, va_list args)
+  ALL_NONNULL;
 extern void complain (char const *fmt, ...)
+  ARG_NONNULL ((1))
   printf_string (1, 2);
 extern void diagnose (char const *fmt, ...)
+  ARG_NONNULL ((1))
   printf_string (1, 2);
-extern void syserror (int e, char const *who);
+extern void syserror (int e, char const *who)
+  ALL_NONNULL;
 extern void generic_warn (char const *who, char const *fmt, ...)
+  ARG_NONNULL ((2))
   printf_string (2, 3);
 extern void generic_error (char const *who, char const *fmt, ...)
+  ARG_NONNULL ((2))
   printf_string (2, 3);
 exiting
 extern void generic_fatal (char const *who, char const *fmt, ...)
+  ARG_NONNULL ((2))
   printf_string (2, 3);
 exiting
 extern void fatal_syntax (size_t lno, char const *fmt, ...)
+  ARG_NONNULL ((2))
   printf_string (2, 3);
 exiting
-extern void fatal_sys (char const *who);
+extern void fatal_sys (char const *who)
+  ALL_NONNULL;
 
 /* Idioms.  Here, prefix P stands for "program" (general operation);
    M for "manifestation"; R for "repository".  */
