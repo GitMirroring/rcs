@@ -1,5 +1,24 @@
 2018-04-13  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Drop support for tracing allocation provenance.
+
+	* b-divvy.c (USED_FOR_DEBUG): Delete #define.
+	(alloc, zlloc): Drop 2nd arg ‘what’.
+	* b-divvy.h (alloc, zlloc): Likewise in func decls.
+	(ZLLOC, FALLOC, FZLLOC): Update macros accordingly.
+	* b-esds.c (STRUCTALLOC): Likewise.
+	* b-fro.c (fro_open): Update call to ‘alloc’.
+	* b-grok.c (STRUCTALLOC): Update macro accordingly.
+	(maybe_read_atat, make_hash_table, empty_repo, full):
+	Update calls to ‘alloc’, ‘zlloc’.
+	* b-isr.c (isr_init): Update call to ‘alloc’.
+	* b-kwxout.c (keyreplace): Likewise.
+	* rcsedit.c (naturalize): Likewise.
+	* rcsfnms.c (getfullRCSname): Likewise.
+	* rlog.c (count_a_d): Update call to ‘zlloc’.
+
+2018-04-13  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int C] Add {ALL,ARG}_NONNULL to func decls.
 
 	* b-complain.h (vcomplain, complain, diagnose, syserror)

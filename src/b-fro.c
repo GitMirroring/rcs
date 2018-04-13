@@ -141,7 +141,7 @@ fro_open (char const *name, char const *type, struct stat *status)
           char *bufptr;
           size_t bufsiz = s;
 
-          f->base = alloc (SINGLE, name, s);
+          f->base = alloc (SINGLE, s);
           bufptr = f->base;
           do
             {

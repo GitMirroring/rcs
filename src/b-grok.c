@@ -64,7 +64,7 @@ struct grok
   struct cbuf bor_no;                   /* branch or revision */
 };
 
-#define STRUCTALLOC(to,type)  alloc (to, #type, sizeof (type))
+#define STRUCTALLOC(to,type)  alloc (to, sizeof (type))
 
 #if CONTEXTUAL
 static void
@@ -381,7 +381,7 @@ maybe_read_atat (struct grok *g, struct atat **res)
       atat->needexp_count = 0;
       if ((many = MANYP (atat, count)))
         atat->needexp.bitset =
-          zlloc (g->to, "needexp.bitset",
+          zlloc (g->to,
                  (1 + count / 64) * sizeof (*atat->needexp.bitset));
       else
         atat->needexp.direct = 0;
@@ -463,10 +463,10 @@ struct hash
 static struct hash *
 make_hash_table (struct divvy *to, size_t sz)
 {
-  struct hash *ht = alloc (to, "hash-table", sizeof (struct hash));
+  struct hash *ht = alloc (to, sizeof (struct hash));
 
   ht->sz = sz;
-  ht->a = zlloc (to, "hash-table buckets", sz * sizeof (struct wlink *));
+  ht->a = zlloc (to, sz * sizeof (struct wlink *));
   return ht;
 }
 
@@ -524,7 +524,7 @@ struct fwref
 struct repo *
 empty_repo (struct divvy *to)
 {
-  struct repo *repo = zlloc (to, "repo", sizeof (struct repo));
+  struct repo *repo = zlloc (to, sizeof (struct repo));
 
   repo->strict = STRICT_LOCKING;
   repo->expand = -1;
@@ -614,7 +614,7 @@ full (struct divvy *to, struct fro *f)
   /* ci(1) might call ‘grok_resynch’, after having possibly deleted a lock
      (with a side-effecting ‘setcdr’) so we save a copy of the definitions.
      FIXME: Don't ‘setcdr’!  (Alternatively, remove need to resynch.)  */
-  repo->lockdefs = alloc (to, "locker definition",
+  repo->lockdefs = alloc (to,
                           count * sizeof (struct lockdef));
   for (tp = repo->locks; count--; tp = tp->next)
     {
@@ -794,8 +794,8 @@ full (struct divvy *to, struct fro *f)
         {
           RWARN ("user `%s' holds a lock for %s `%s'",
                  lock->login, ks_ner, lock->revno);
-          ny = zlloc (to, "dummy ny", sizeof (struct notyet));
-          ny->d = zlloc (to, "dummy delta", sizeof (struct delta));
+          ny = zlloc (to, sizeof (struct notyet));
+          ny->d = zlloc (to, sizeof (struct delta));
           ny->revno = ny->d->num = lock->revno;
           puthash (to, ny, repo->ht);
         }

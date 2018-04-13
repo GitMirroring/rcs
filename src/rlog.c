@@ -133,7 +133,7 @@ count_a_d (long *a, long *d, struct atat *edits)
 {
   struct cbuf s = string_from_atat (SINGLE, edits);
   char const *end = s.string + s.size;
-  long *totals = zlloc (SINGLE, __func__, 2 * sizeof (long));
+  long *totals = zlloc (SINGLE, 2 * sizeof (long));
 
   for (char const *p = s.string; p < end; p++)
     {

@@ -212,7 +212,7 @@ isr_init (bool *be_quiet)
 #if ISR_STACK_SIZE
   stack_t ss =
     {
-      .ss_sp = alloc (PLEXUS, "sigaltstack", ISR_STACK_SIZE),
+      .ss_sp = alloc (PLEXUS, ISR_STACK_SIZE),
       .ss_size = ISR_STACK_SIZE,
       .ss_flags = 0
     };

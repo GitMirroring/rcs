@@ -206,7 +206,7 @@ keyreplace (struct pool_found *marker, struct expctx *ctx)
           ;
 
           /* Copy characters before ‘$Log’ into ‘leader’.  */
-          leader = alloc (SINGLE, "leader", 1 + cs);
+          leader = alloc (SINGLE, 1 + cs);
           cp = leader;
           for (cw = 0; cw < cs; cw++)
             {

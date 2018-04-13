@@ -33,9 +33,9 @@ extern struct divvy *single;
 
 extern struct divvy *make_space (char const name[])
   ALL_NONNULL;
-extern void *alloc (struct divvy *divvy, char const *what, size_t len)
+extern void *alloc (struct divvy *divvy, size_t len)
   ALL_NONNULL;
-extern void *zlloc (struct divvy *divvy, char const *what, size_t len)
+extern void *zlloc (struct divvy *divvy, size_t len)
   ALL_NONNULL;
 extern char *intern (struct divvy *divvy, char const *s, size_t len)
   ALL_NONNULL;
@@ -67,9 +67,9 @@ extern void close_space (struct divvy *divvy)
 #define PLEXUS  plexus
 #define SINGLE  single
 
-#define ZLLOC(n,type)          (zlloc (PLEXUS, #type, sizeof (type) * n))
-#define FALLOC(type)           (alloc (SINGLE, #type, sizeof (type)))
-#define FZLLOC(type)           (zlloc (SINGLE, #type, sizeof (type)))
+#define ZLLOC(n,type)          (zlloc (PLEXUS, sizeof (type) * n))
+#define FALLOC(type)           (alloc (SINGLE, sizeof (type)))
+#define FZLLOC(type)           (zlloc (SINGLE, sizeof (type)))
 
 #define SHACCR(b,e)      accumulate_range (PLEXUS, b, e)
 #define SHSTR(szp)       finish_string (PLEXUS, szp)

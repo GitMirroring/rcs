@@ -61,17 +61,11 @@ make_space (char const name[])
   return divvy;
 }
 
-#ifdef DEBUG
-#define USED_FOR_DEBUG
-#else
-#define USED_FOR_DEBUG  RCS_UNUSED
-#endif
-
 void *
-alloc (struct divvy *divvy, char const *what USED_FOR_DEBUG, size_t len)
+alloc (struct divvy *divvy, size_t len)
 {
 #ifdef DEBUG
-  complain ("%s: %6u  %s\n", divvy->name, len, what);
+  complain ("%s: %6u  what=???\n", divvy->name, len);
 #endif
   divvy->count++;
   /* DWR: The returned memory is uninitialized.
@@ -80,9 +74,9 @@ alloc (struct divvy *divvy, char const *what USED_FOR_DEBUG, size_t len)
 }
 
 void *
-zlloc (struct divvy *divvy, char const *what, size_t len)
+zlloc (struct divvy *divvy, size_t len)
 {
-  return memset (alloc (divvy, what, len), 0, len);
+  return memset (alloc (divvy, len), 0, len);
 }
 
 char *

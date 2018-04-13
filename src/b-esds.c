@@ -22,7 +22,7 @@
 #include "b-divvy.h"
 #include "b-esds.h"
 
-#define STRUCTALLOC(to,type)  alloc (to, #type, sizeof (type))
+#define STRUCTALLOC(to,type)  alloc (to, sizeof (type))
 #define NEWPAIR(to,sub)  STRUCTALLOC (to, struct sub)
 
 #define EXTEND_BODY(sub)                        \

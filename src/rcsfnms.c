@@ -457,7 +457,7 @@ getfullRCSname (void)
             {
               size_t sz = 64;
 
-              while (!(cwd = alloc (PLEXUS, __func__, sz),
+              while (!(cwd = alloc (PLEXUS, sz),
                        getcwd (cwd, sz)))
                 {
                   brush_off (PLEXUS, cwd);

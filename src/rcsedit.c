@@ -670,14 +670,14 @@ naturalize (struct maybe *m, bool *symbolicp)
   struct cbuf *fn = &m->tentative;
   struct divvy *space = m->space;
   size_t len = SIZEABLE_FILENAME_LEN;
-  char *chased = alloc (space, "chased", len);
+  char *chased = alloc (space, len);
   char const *orig = fn->string;
 
   while ((r = readlink (fn->string, chased, len)) != -1)
     if (len == (size_t) r)
       {
         len <<= 1;
-        chased = alloc (space, "chased", len);
+        chased = alloc (space, len);
       }
     else if (!linkcount--)
       {
