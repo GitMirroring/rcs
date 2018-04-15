@@ -14,6 +14,9 @@ It lives in the repo but is not included in the distribution.
 ***** (b) [[svbug:52288]] => [[repo:0af6e82]] through [[repo:d389280]]
 * entropy: [[http://hydra.nixos.org/jobset/gnu/rcs-master][hydra]] ([[http://hydra.nixos.org/project/gnu][gnu]])
 * coding standards
+*** documentation
+***** couple w/ important commits/merges
+***** sync Detailed Node Listing
 *** C99
     Generally, we want C99.  However, to accomodate certain platforms
     that ship w/ old GCC that cannot easily be upgraded to newer GCC
