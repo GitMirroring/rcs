@@ -98,6 +98,7 @@ Exit values: 0 => PASS, 1 => FAIL, 77 => SKIP.
 For rlog tests, use the RCS files in fake/ and direct text manipulation
 (primarily with sed), instead of using ci.
 
+Use `COMMAND` instead of $(COMMAND) for the sake of old shells.
 
 
 Copyright (C) 2010-2018 Thien-Thi Nguyen
