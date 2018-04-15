@@ -1,3 +1,10 @@
+2018-04-15  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[doc] Add warning about using ‘rcs log’ w/ CVS.
+
+	* doc/rcs.texi (comma-v particulars): ...here,
+	along w/ a command to determine ‘cvs log’ requirement.
+
 2018-04-11  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[build] Use gnulib module ‘gettime’.

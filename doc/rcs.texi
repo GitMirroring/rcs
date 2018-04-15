@@ -1816,6 +1816,24 @@ first formfeed (@UCS{0C}).
 A further restriction (for all programs) is that the @code{integrity}
 value must not contain @samp{@@}.
 
+@cindex rlog, use with CVS
+@strong{Warning}: This change means you cannot use @command{rlog}
+(or @command{rcs log}) as a workalike for @command{cvs log} for
+versions of CVS that write other kinds of metadata into the file.
+If you use CVS and have access to the @file{*,v} files it writes,
+you can determine if they require @command{cvs log}
+by the following command:
+
+@example
+if grep -E -q '^(deltatype|permissions|kopt)' *,v
+  then echo 'must use "cvs log"'
+  else echo 'probably safe to use "rcs log" (for now)'
+fi
+@end example
+
+The ``(for now)'' bit is a nod to the most probable trajectory
+for both RCS and CVS: away from interop.
+
 @item
 @cindex whitespace, file format
 Whitespace has no significance except in strings.
