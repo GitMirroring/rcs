@@ -1,5 +1,13 @@
 2018-04-15  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[doc] Reduce height of delta diagram.
+
+	* doc/rcs.texi (comma-v particulars):
+	Remove one row from between each "level" of entity,
+	reducing its overall height from 34 to 30 lines.
+
+2018-04-15  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[doc] Fix bug: Sync detailmenu.
 
 	Omission from 2010-11-14, "Factor ‘-m’ description".
