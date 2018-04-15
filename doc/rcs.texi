@@ -120,6 +120,7 @@ Common elements
 * Date option::
 * Description option::
 * Substitution mode option::
+* Log message option::
 * Misc common options::
 * Environment::
 

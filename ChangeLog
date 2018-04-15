@@ -1,5 +1,15 @@
 2018-04-15  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[doc] Fix bug: Sync detailmenu.
+
+	Omission from 2010-11-14, "Factor ‘-m’ description".
+
+	* doc/rcs.texi (detailmenu):
+	Add "Log message option"
+	to "Common elements" section.
+
+2018-04-15  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[doc] Add warning about using ‘rcs log’ w/ CVS.
 
 	* doc/rcs.texi (comma-v particulars): ...here,
