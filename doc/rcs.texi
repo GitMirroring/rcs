@@ -292,9 +292,11 @@ integer.  The highest-numbered revision on a branch is called the
                next higher branch number:   2
                next higher revision number: 1.2
 
+@group
 9.4.1.42    -- not on trunk; branch point:  9.4
                next higher branch number:   9.4.2
                next higher revision number: 9.4.1.43
+@end group
 
 333.333.333 -- not on trunk; branch point:  333.333
                next higher branch number:   333.333.334
