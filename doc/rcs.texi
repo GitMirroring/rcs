@@ -121,6 +121,7 @@ Common elements
 * Description option::
 * Substitution mode option::
 * Log message option::
+* Working file mtime option: minus-M.
 * Misc common options::
 * Environment::
 
@@ -692,6 +693,7 @@ if it exists, to find the associated @repo{}.
 * Description option::
 * Substitution mode option::
 * Log message option::
+* Working file mtime option: minus-M.
 * Misc common options::
 * Environment::
 @end menu
@@ -883,6 +885,24 @@ If the @var{msg} argument to this option is empty,
 RCS uses the default @samp{*** empty log message ***}.
 This particular message is handled specially
 (i.e., filtered out) by @command{rlog}.
+
+@node minus-M
+@subsection Working file mtime option
+
+@cindex @samp{-M}
+@cindex specifying working file mtime
+@cindex mtime, working file
+
+Two commands that mutate the working file (@pxref{ci}, @pxref{co})
+accept an option of the form @option{-M} or @option{-M@var{rev}}.
+
+This option works with @option{-u} or @option{-l}
+to specify that the working file's modification time should
+be set to the date associated with revision @var{rev}
+(defaults to the branch tip if unspecified).
+
+Like @option{-T}, this can be useful when the working file
+is named in a Makefile target's list of prerequisites.
 
 @node Misc common options
 @subsection Misc common options
@@ -1111,7 +1131,7 @@ Like @option{-r}, but immediately checkout locked (@command{co -l}) afterwards.
 Like @option{-l}, but checkout unlocked (@command{co -u}).
 
 @item -M[@var{rev}]
-Reset working file mtime (relevant for @option{-l}, @option{-u}).
+@xref{minus-M}.
 @end table
 
 @noindent
@@ -1191,7 +1211,7 @@ Like @option{-r}, but also lock.
 Like @option{-l}, but unlock.
 
 @item -M[@var{rev}]
-Reset working file mtime (relevant for @option{-l}, @option{-u}).
+@xref{minus-M}.
 @end table
 
 @noindent
@@ -1368,6 +1388,8 @@ Set non-strict locking.
 
 @item -M
 Don't send mail when breaking someone else's lock.
+
+Do not confuse this with @option{-M@var{rev}} (@pxref{minus-M}).
 
 @item -T
 Preserve the modification time on the @repo{}
