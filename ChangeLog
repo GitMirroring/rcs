@@ -1,5 +1,15 @@
 2018-04-19  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[doc] Use @t for @table items.
+
+	This saves two columns over @code in Info format output.
+
+	* doc/rcs.texi (Concepts, Revision options, Date option)
+	(Substitution mode option, Misc common options, ci, co, ident)
+	(merge, rcs, rcsclean, rcsdiff, rcsmerge, rlog): ...here.
+
+2018-04-19  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[doc] Mention ‘ci -k’ is not like other commands' ‘-k’.
 
 	* doc/rcs.texi (ci): Mention ‘-k’ as "do not confuse".

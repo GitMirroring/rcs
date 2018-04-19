@@ -356,7 +356,7 @@ mode (@pxref{Substitution mode option}).
 The keywords and their values are:
 
 @cindex keywords, table of
-@table @code
+@table @t
 @vindex Author
 @item Author
 The login name of the user who checked in the revision.
@@ -712,7 +712,7 @@ If ommitted, @var{rev} defaults to the latest revision
 on the default branch.
 A revision can be specified in many ways:
 
-@table @asis
+@table @t
 @item @var{br}.@var{n}
 Straightforward dot-notation, where @var{br} specifies the branch.
 
@@ -731,7 +731,7 @@ while for other commands @var{n} would be simply @var{i}.
 This is the symbolic name of a revision, as assigned previously by a
 @command{ci -n} or @command{ci -N} command.
 
-@item @code{$}
+@item $
 The command computes the effective revision by examining the values of
 keyword expansions in the working file.
 @end table
@@ -792,7 +792,7 @@ date/time must be quoted if it contains spaces.
 RCS also accepts some other formats which specify only the date portion
 (omitting the time portion):
 
-@table @code
+@table @t
 @item @var{YYYY}-@var{DDD}
 @var{DDD} is the day of year, 1-366.
 
@@ -826,7 +826,7 @@ to control how keywords (@pxref{Concepts}) are expanded in the working
 file.  In the following table of @var{subst} values, the example keyword
 is @samp{Revision} and its value is @samp{5.13}.
 
-@table @code
+@table @t
 @cindex substitution mode, default
 @cindex keyword-value substitution mode
 @item kv
@@ -910,7 +910,7 @@ is named in a Makefile target's list of prerequisites.
 Other common options are @option{-I}, @option{-q}, @option{-s},
 @option{-T}, @option{-V}, @option{-w}, @option{-x}.
 
-@table @code
+@table @t
 @cindex interactive mode
 @item -I
 This option enables @dfn{interactive mode}.
@@ -1098,7 +1098,7 @@ The @rcscommand{ci} command adds a revision to the @repo{} reflecting
 the current state of the working file.  This operation is also known as
 ``checkin''.
 
-@table @code
+@table @t
 @item -f[@var{rev}]
 Force new entry, even if no content changed.
 
@@ -1148,7 +1148,7 @@ If @var{rev} is omitted, compute it from the last lock
 If there is no lock, use @code{@var{defbr}.(L+1)}.
 @xref{Revision options}.
 
-@table @code
+@table @t
 @item -d[@var{date}]
 @itemx -z@var{zone}
 @xref{Date option}.  If no @var{date} specified,
@@ -1193,7 +1193,7 @@ Use @var{who} as the author.
 The @rcscommand{co} command retrieves a revision from the @repo{},
 writing a new working file.  This operation is also known as ``checkout''.
 
-@table @code
+@table @t
 @item -f[@var{rev}]
 Force overwrite of working file.
 
@@ -1222,7 +1222,7 @@ Multiple flags in @code{-@{fIlMpqru@}} may be given, except for
 @option{-r}, @option{-l}, @option{-u}, which are mutually exclusive.
 @xref{Revision options}.
 
-@table @code
+@table @t
 @item -k@var{subst}
 @xref{Substitution mode option}.
 
@@ -1280,7 +1280,7 @@ If no @var{file} is specified, scan standard input.
 The @rcscommand{ident} command scans its input for keywords
 (@pxref{Concepts}), displaying to standard output what it finds.
 
-@table @code
+@table @t
 @item -q
 Normally, if no patterns are found for a file, @rcscommand{ident}
 emits a warning.  This option suppresses the warning.
@@ -1318,7 +1318,7 @@ the parent and the other sibling, and the differences between the
 parent and the receiving sibling.  It writes the result to the
 receiving sibling.
 
-@table @code
+@table @t
 @item -A
 @itemx -E
 @itemx -e
@@ -1354,7 +1354,7 @@ legacy.
 This @rcscommand{rcs} usage dispatches to @var{command},
 passing along @var{command-arg}@dots{} without interpretation.
 
-@table @code
+@table @t
 @item --commands
 Display a list of available commands, including a one-line
 description, and exit successfully.
@@ -1377,7 +1377,7 @@ For example, to display help for the legacy interface, use:
 This @rcscommand{rcs} usage performs various administrative operations
 on the @repo{}, depending on the options given.
 
-@table @code
+@table @t
 @item -i
 Create and initialize a new @repo{}.
 
@@ -1448,7 +1448,7 @@ Like @option{-n}, but overwrite any previous assignment.
 @item -o@var{range}
 Delete (also known as ``outdate'') revisions in @var{range}:
 
-@table @asis
+@table @t
 @item @var{rev}
 single revision
 
@@ -1492,7 +1492,7 @@ that are being worked on but have not changed.
 If no @var{file} is specified, operate on all the working files in the
 current directory.
 
-@table @code
+@table @t
 @item -r[@var{rev}]
 Specify revision.
 
@@ -1531,7 +1531,7 @@ The @rcscommand{rcsdiff} command runs @rcscommand{diff}
 to compare two revisions in an @repo{}.
 @xref{Invoking diff,,,diff,The GNU Diffutils Manaual}.
 
-@table @code
+@table @t
 @item -r@var{rev}
 (zero, one, or two times) Name a revision.
 If given two revisions (@samp{-r@var{rev1} -r@var{rev2}}),
@@ -1580,7 +1580,7 @@ long options (that start with "--")
 The @rcscommand{rcsmerge} command incorporates the changes between two
 revisions of an @repo{} into the corresponding working file.
 
-@table @code
+@table @t
 @item -A
 @itemx -E
 @itemx -e
@@ -1606,7 +1606,7 @@ One or two revisions must be specified
 If only one is specified, the second revision defaults
 to the latest revision on the default branch.
 
-@table @code
+@table @t
 @item -k@var{subst}
 @xref{Substitution mode option}.
 
@@ -1629,7 +1629,7 @@ to the latest revision on the default branch.
 @noindent
 The @rcscommand{rlog} command displays information about @repo{}s.
 
-@table @code
+@table @t
 @item -L
 Ignore @repo{}s with no locks set.
 
@@ -1652,20 +1652,20 @@ Select the default branch.
 @xref{Date option}.  Select revisions based on timestamp,
 in the range @var{dates}, with spec:
 
-@table @asis
+@table @t
 @item @var{d}
 single revision @var{d} or earlier
 
-@item @code{@var{d1}<@var{d2}}
-@itemx @code{@var{d2}>@var{d1}}
+@item @var{d1}<@var{d2}
+@itemx @var{d2}>@var{d1}
 between @var{d1} and @var{d2}, exclusive
 
-@item @code{<@var{d}}
-@itemx @code{@var{d}>}
+@item <@var{d}
+@itemx @var{d}>
 before @var{d}
 
-@item @code{>@var{d}}
-@itemx @code{@var{d}<}
+@item >@var{d}
+@itemx @var{d}<
 after @var{d}
 @end table
 
