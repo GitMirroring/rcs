@@ -1115,6 +1115,9 @@ Just checkin, don't initialize; error if the @repo{} does not exist.
 @item -k[@var{rev}]
 Compute revision from working file keywords.
 
+Do not confuse this with @option{-k@var{subst}}
+(@pxref{Substitution mode option}).
+
 @item -r
 Release lock and delete working file.
 
