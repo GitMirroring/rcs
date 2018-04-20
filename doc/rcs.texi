@@ -790,17 +790,25 @@ time zone's current month and year.  Note that for the shell, the
 date/time must be quoted if it contains spaces.
 
 RCS also accepts some other formats which specify only the date portion
-(omitting the time portion):
+(omitting the time portion).  In the following table, @var{year} is
+the four-digit year @code{YYYY}, and all examples specify 20 April 2018.
 
-@table @t
-@item @var{YYYY}-@var{DDD}
-@var{DDD} is the day of year, 1-366.
+@multitable @columnfractions .22 .22 .56
+@headitem format
+@tab example
+@tab description
 
-@item @var{YYYY}-w@var{WW}-@var{D}
-@var{WW} is the ISO week number, 0-53 (actually, ISO
-week numbers are 1-53; week 0 is a GNU RCS extension);
-and @var{D} is the ISO day number, 1-7 (Monday through Sunday).
-@end table
+@item @t{@var{year}-@var{doy}}
+@tab @code{2018-110}
+@tab @var{doy} is the day of year @code{DDD}, 1-366.
+
+@item @t{@var{year}-w@var{week}-@var{dow}}
+@tab @code{2018-w16-5}
+@tab @var{week} is the ISO week number @code{WW}, 0-53
+(actually, ISO week numbers are 1-53; week 0 is a GNU RCS extension);
+and @var{dow} is the ISO day number @code{D}, 1-7 (Monday through Sunday).
+Note the literal @code{w} that precedes @var{week}.
+@end multitable
 
 @node Description option
 @subsection Description option

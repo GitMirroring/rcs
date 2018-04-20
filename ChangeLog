@@ -1,5 +1,13 @@
 2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[doc] Rewrite description of date-only time formats.
+
+	* doc/rcs.texi (Date option): Convert table to multitable;
+	add column for example; factor year description into intro
+	blurb; use more descriptive metavar names; mention ‘w’.
+
+2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[doc] Improve RCS file particulars.
 
 	* doc/rcs.texi (comma-v particulars): Say "@code{string} value";
