@@ -1,5 +1,16 @@
 2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[doc] Centralize and expand ‘-sSTATE’ description.
+
+	* doc/rcs.texi (Top) [detailmenu]: Add "State option"
+	to "Common elements" section.
+	(Common elements): Add "State option" to menu.
+	(State option): New node/subsection.
+	(Misc common options): Remove ‘-s’ from intro blurb, list.
+	(ci, co, rcs, rlog): Update ‘-s’ descriptions, xref.
+
+2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[doc] Rewrite description of date-only time formats.
 
 	* doc/rcs.texi (Date option): Convert table to multitable;

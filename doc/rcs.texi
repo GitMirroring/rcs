@@ -121,6 +121,7 @@ Common elements
 * Description option::
 * Substitution mode option::
 * Log message option::
+* State option::
 * Working file mtime option: minus-M.
 * Misc common options::
 * Environment::
@@ -693,6 +694,7 @@ if it exists, to find the associated @repo{}.
 * Description option::
 * Substitution mode option::
 * Log message option::
+* State option::
 * Working file mtime option: minus-M.
 * Misc common options::
 * Environment::
@@ -894,6 +896,26 @@ RCS uses the default @samp{*** empty log message ***}.
 This particular message is handled specially
 (i.e., filtered out) by @command{rlog}.
 
+@node State option
+@subsection State option
+
+@cindex @samp{-s}
+@cindex specifying a state
+@cindex state, specifying
+
+Some commands accept an option of the form @option{-s@var{state}}
+to specify a state (@pxref{ci}, @pxref{co}).
+For @rcscommand{frob} (@pxref{rcs}), you can also specify a revision.
+For @rcscommand{log} (@pxref{rlog}), you can specify a
+comma-separated list of states.
+
+@cindex default state
+RCS uses @code{Exp} (for ``experimental'') as the default state,
+but does not attach any meaning to it or any state you choose.
+Other common states are @code{Rel} (for ``release''),
+@code{Prod} (for ``production''), @code{Stable}, and so on.
+A state should be an @code{id} (``identifier'', @pxref{comma-v grammar}).
+
 @node minus-M
 @subsection Working file mtime option
 
@@ -915,7 +937,7 @@ is named in a Makefile target's list of prerequisites.
 @node Misc common options
 @subsection Misc common options
 
-Other common options are @option{-I}, @option{-q}, @option{-s},
+Other common options are @option{-I}, @option{-q},
 @option{-T}, @option{-V}, @option{-w}, @option{-x}.
 
 @table @t
@@ -936,11 +958,6 @@ standard input anyway.
 This option enables @dfn{quiet mode}.
 Commands work silently (unless there is an error condition),
 and suppress warnings and prompts.
-
-@cindex specifying a state
-@cindex state, specifying
-@item -s@var{state}
-Specify the state to be @var{state}.
 
 @cindex timestamp
 @item -T
@@ -1172,7 +1189,7 @@ For @option{-n}, @var{name} must be new (no previous assignment).
 For @option{-N}, overwrite any previous assignment.
 
 @item -s@var{state}
-@xref{Misc common options}.  Set the state.
+Set the state (@pxref{State option}).
 
 @item -t-@var{text}
 @itemx -t@var{file-name}
@@ -1244,7 +1261,7 @@ Merge using @var{joins}, a list of @code{@var{rev}:@var{rev}} pairs.
 @strong{NB}: This option is obsolete (@pxref{rcsmerge}).
 
 @item -s@var{state}
-@xref{Misc common options}.  Select matching state.
+Select matching state (@pxref{State option}).
 
 @item -S
 Enable "self-same" mode.
@@ -1474,7 +1491,7 @@ beginning of branch to @var{rev}
 @end table
 
 @item -s@var{state}[:@var{rev}]
-@xref{Misc common options}.  Set state.
+Set state (@pxref{State option}).
 
 @item -t-@var{text}
 @itemx -t@var{file-name}
@@ -1690,10 +1707,8 @@ Select revisions in @var{revs}, a comma-separated list of
 range specs, one of: @var{rev}, @code{@var{rev}:},
 @code{:@var{rev}}, @code{@var{rev1}:@var{rev2}}.
 
-@item -s@var{states}
-@xref{Misc common options}.
-@var{states} can also be a comma-separated list of states.
-Select revisions with specified state(s).
+@item -s@var{state}[,@var{state}...]
+Select revisions with specified state(s) (@pxref{State option}).
 
 @item -w[@var{who}]
 Select revisions checked in by @var{who} (comma-separated list of usernames),
