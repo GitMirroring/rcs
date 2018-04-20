@@ -223,10 +223,15 @@ yesorno (bool default_answer, char const *question, ...)
 
   if (!BE (quiet) && ttystdin ())
     {
+      char *ans = default_answer
+        ? "yn"
+        : "ny";
+
       oflush ();
       va_start (args, question);
       vcomplain (question, args);
       va_end (args);
+      complain ("? [%s](%c): ", ans, ans[0]);
       r = c = getcstdin ();
       while (c != '\n' && !feof (stdin))
         c = getcstdin ();

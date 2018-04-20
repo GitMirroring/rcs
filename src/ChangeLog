@@ -1,5 +1,14 @@
 2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Make ‘yesorno’ also output '?', answer choices, default answer.
+
+	* rcsgen.c (yesorno): ...here.
+	* ci.c (getlogmsg): Update call to ‘yesorno’.
+	* co.c (rmworkfile): Likewise.
+	* rcs.c (sendmail, buildtree): Likewise.
+
+2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Make ‘exit_diff_trouble’ also output trailing newline.
 
 	* rcsutil.c (exit_diff_trouble): ...here,

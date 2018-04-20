@@ -581,7 +581,7 @@ getlogmsg (struct reason *reason, struct bud *bud)
   if (reason->delayed.size)
     {
       /*Previous log available.  */
-      if (yesorno (true, "reuse log message of previous file? [yn](y): "))
+      if (yesorno (true, "reuse log message of previous file"))
         return reason->delayed;
     }
 

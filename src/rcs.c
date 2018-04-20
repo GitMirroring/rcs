@@ -457,7 +457,7 @@ sendmail (char const *Delta, char const *who, bool suppress_mail)
   complain ("Revision %s is already locked by %s.\n", Delta, who);
   if (suppress_mail)
     return true;
-  if (!yesorno (false, "Do you want to break the lock? [ny](n): "))
+  if (!yesorno (false, "Do you want to break the lock"))
     return false;
 
   /* Go ahead with breaking.  */
@@ -1074,9 +1074,7 @@ buildtree (struct adminstuff *dc)
     {
       if (!dc->cuttail && !BE (quiet))
         {
-          if (!yesorno
-              (false,
-               "Do you really want to delete all revisions? [ny](n): "))
+          if (!yesorno (false, "Do you really want to delete all revisions"))
             {
               RERR ("No revision deleted");
               Delta = dc->delstrt;

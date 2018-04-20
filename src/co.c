@@ -94,7 +94,7 @@ rmworkfile (struct work *work)
       char const *mani_filename = MANI (filename);
 
       /* File is writable.  */
-      if (!yesorno (false, "writable %s exists%s; remove it? [ny](n): ",
+      if (!yesorno (false, "writable %s exists%s; remove it",
                     mani_filename, (stat_mine_p (&work->st)
                                     ? ""
                                     : ", and you do not own it")))
