@@ -1839,7 +1839,7 @@ by storing opaque (to RCS) data in the file.
 
 As of 5.8, in the name of progress (towards more systematic file
 integrity support), the only area reserved for third-party interop is in
-the (string) value of the @code{integrity} field, specifically after the
+the @code{string} value of the @code{integrity} field, specifically after the
 first formfeed (@UCS{0C}).
 A further restriction (for all programs) is that the @code{integrity}
 value must not contain @samp{@@}.
@@ -1864,12 +1864,28 @@ for both RCS and CVS: away from interop.
 
 @item
 @cindex whitespace, file format
-Whitespace has no significance except in strings.
+@cindex string particulars, file format
+Whitespace has no significance except in @code{string} values.
 However, whitespace cannot appear within an @code{id}, @code{num}, or
 @code{sym}, and an @repo{} must end with newline (@UCS{0A}).
-Strings are enclosed by @samp{@@} (@UCS{40}).
-If a string contains a @samp{@@}, it must be doubled; otherwise, strings
-can contain arbitrary binary data.
+A @code{string} value is enclosed by @samp{@@} (@UCS{40})
+with internal @samp{@@} characters doubled.
+All other bytes (arbitrary binary data) represent themselves.
+For example:
+
+@multitable @columnfractions .4 .6
+@headitem conceptual string
+@tab persistent representation
+
+@item a string of five words
+@tab @t{@@a string of five words@@}
+
+@item another, with one '@@' char
+@tab @t{@@another, with one '@@@@' char@@}
+
+@item with newline@*and unquoted @@
+@tab @t{@@with newline@*and unquoted @@@@@@}
+@end multitable
 
 @item
 @cindex case sensitivity, file format
@@ -1891,7 +1907,15 @@ Dates use the Gregorian calendar; times use UTC.
 @cindex node layout, file format
 @cindex layout of nodes, file format
 The @code{delta} nodes form a tree.
-All nodes whose numbers consist of a single pair (e.g., 2.3, 2.1, 1.3)
+All nodes whose numbers consist of a single pair, e.g.:
+
+@example
+2.3
+2.1
+1.3
+@end example
+
+@noindent
 are on the trunk, and are linked through the @code{next} field in order
 of decreasing numbers.
 The @code{head} field in the @code{admin} node points to the head of
@@ -1901,12 +1925,21 @@ branch (or revision) for most RCS operations.
 If empty, the default branch is the highest branch on the trunk.
 
 All @code{delta} nodes whose numbers consist of 2@var{n} fields (@var{n}
-@geq{} 2) (e.g., 3.1.1.1, 2.1.2.2) are linked as follows.
+@geq{} 2), e.g.:
+
+@example
+3.1.1.1
+2.1.2.2
+@end example
+
+@noindent
+are linked as follows.
 All nodes whose first 2@var{n}@minus{}1 number fields are identical are
 linked through the @code{next} field in order of increasing numbers.
 For each such sequence, the @code{delta} node whose number is identical
 to the first 2@var{n}@minus{}2 number fields of the @code{delta} nodes
 on that sequence is called the @dfn{branchpoint}.
+
 The @code{branches} field of a node contains a list of the numbers of
 the first nodes of all sequences for which it is a branchpoint.
 This list is ordered in increasing numbers.

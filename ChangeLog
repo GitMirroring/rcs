@@ -1,3 +1,12 @@
+2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[doc] Improve RCS file particulars.
+
+	* doc/rcs.texi (comma-v particulars): Say "@code{string} value";
+	add cindex for string particulars; rewrite string description;
+	add table of string examples; move example node numbers into
+	@example blocks; add a paragraph break.
+
 2018-04-19  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[doc] Use @t for @table items.
