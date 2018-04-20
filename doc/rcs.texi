@@ -749,6 +749,7 @@ generally @code{@var{rev1}:@var{rev2}}, i.e., two revisions
 @node Date option
 @subsection Date option
 
+@cindex @samp{-d}
 @cindex specifying a date
 @cindex specifying a time/date
 @cindex date, specifying
@@ -815,6 +816,7 @@ Note the literal @code{w} that precedes @var{week}.
 @node Description option
 @subsection Description option
 
+@cindex @samp{-t}
 @cindex specifying description text
 @cindex description text, specifying
 
@@ -828,6 +830,7 @@ contents of @var{file-name}.
 @node Substitution mode option
 @subsection Substitution mode option
 
+@cindex @samp{-k}
 @cindex specifying substitution mode
 @cindex substitution mode, specifying
 
@@ -887,6 +890,10 @@ without @option{-kv}.
 @node Log message option
 @subsection Log message option
 
+@cindex @samp{-m}
+@cindex specifying log message
+@cindex log message, specifying
+
 Both @command{ci} and @command{rcs} allow a log message
 to be specified with the @option{-m} option.
 @cindex empty log message
@@ -941,6 +948,7 @@ Other common options are @option{-I}, @option{-q},
 @option{-T}, @option{-V}, @option{-w}, @option{-x}.
 
 @table @t
+@cindex @samp{-I}
 @cindex interactive mode
 @item -I
 This option enables @dfn{interactive mode}.
@@ -954,12 +962,16 @@ prompting) that input is needed and you are ready to provide it on
 standard input anyway.
 
 @cindex quiet mode
+@cindex @samp{-q}
 @item -q
 This option enables @dfn{quiet mode}.
 Commands work silently (unless there is an error condition),
 and suppress warnings and prompts.
 
+@cindex @samp{-T}
 @cindex timestamp
+@cindex specifying @repo{} mtime
+@cindex mtime, @repo{}
 @item -T
 This option controls how some commands
 (@pxref{ci}, @pxref{co}, @pxref{rcs}, @pxref{rcsclean})
@@ -978,6 +990,7 @@ unlock a revision in the @repo{} without triggering a recompilation.
 
 @xref{Stamp resolution}, for details on support for subsecond resolution.
 
+@cindex @samp{-V}
 @item -V
 Behave like @option{--version}, i.e., display command version
 information and exit successfully.
@@ -1008,6 +1021,7 @@ were specified (@pxref{Substitution mode option}).
 For version 3, the @code{Header} expansion omits the directories from
 the filename and says only @code{Locked} instead of the state.
 
+@cindex @samp{-w}
 @cindex specifying author
 @cindex author, specifying
 @item -w@var{login}
@@ -1015,6 +1029,7 @@ Some commands accept an option of the form @samp{-w@var{login}}
 to specify the login name of the author of a revision, i.e.,
 ``who'' is responsible.
 
+@cindex @samp{-x}
 @cindex specifying a suffix list
 @cindex suffix list, specifying
 @item -x@var{suff}
@@ -1124,6 +1139,7 @@ the current state of the working file.  This operation is also known as
 ``checkin''.
 
 @table @t
+@cindex @samp{-f}, for @rcscommand{ci}
 @item -f[@var{rev}]
 Force new entry, even if no content changed.
 
@@ -1131,29 +1147,41 @@ Force new entry, even if no content changed.
 @itemx -q[@var{rev}]
 @xref{Misc common options}.
 
+@cindex @samp{-i}, for @rcscommand{ci}
+@cindex checkin, initial
+@cindex initial checkin
 @item -i[@var{rev}]
 Initial checkin; error if the @repo{} already exists.
 
+@cindex @samp{-j}, for @rcscommand{ci}
 @item -j[@var{rev}]
 Just checkin, don't initialize; error if the @repo{} does not exist.
 
+@cindex @samp{-k}, for @rcscommand{ci}
 @item -k[@var{rev}]
 Compute revision from working file keywords.
 
 Do not confuse this with @option{-k@var{subst}}
 (@pxref{Substitution mode option}).
 
+@cindex @samp{-r}, for @rcscommand{ci}
+@cindex release lock
+@cindex lock, release
+@cindex working file, deleting
+@cindex deleting working file
 @item -r
 Release lock and delete working file.
 
 @item -r@var{rev}
 Do normal checkin.
 
+@cindex @samp{-l}, for @rcscommand{ci}
 @cindex implicit checkout, locked
 @cindex locking on implicit checkout
 @item -l[@var{rev}]
 Like @option{-r}, but immediately checkout locked (@command{co -l}) afterwards.
 
+@cindex @samp{-u}, for @rcscommand{ci}
 @cindex implicit checkout, unlocked
 @item -u[@var{rev}]
 Like @option{-l}, but checkout unlocked (@command{co -u}).
@@ -1221,6 +1249,7 @@ The @rcscommand{co} command retrieves a revision from the @repo{},
 writing a new working file.  This operation is also known as ``checkout''.
 
 @table @t
+@cindex @samp{-f}, for @rcscommand{co}
 @item -f[@var{rev}]
 Force overwrite of working file.
 
@@ -1228,15 +1257,19 @@ Force overwrite of working file.
 @itemx -q[@var{rev}]
 @xref{Misc common options}.
 
+@cindex @samp{-p}
 @item -p[@var{rev}]
 Write to standard output instead of the working file.
 
+@cindex @samp{-r}, for @rcscommand{co}
 @item -r[@var{rev}]
 Normal checkout.
 
+@cindex @samp{-l}, for @rcscommand{co}
 @item -l[@var{rev}]
 Like @option{-r}, but also lock.
 
+@cindex @samp{-u}, for @rcscommand{co}
 @item -u[@var{rev}]
 Like @option{-l}, but unlock.
 
@@ -1258,6 +1291,7 @@ Multiple flags in @code{-@{fIlMpqru@}} may be given, except for
 @xref{Date option}.
 Select latest before or on @var{date}.
 
+@cindex @samp{-j}, for @rcscommand{co}
 @item -j@var{joins}
 Merge using @var{joins}, a list of @code{@var{rev}:@var{rev}} pairs.
 @strong{NB}: This option is obsolete (@pxref{rcsmerge}).
@@ -1407,6 +1441,7 @@ This @rcscommand{rcs} usage performs various administrative operations
 on the @repo{}, depending on the options given.
 
 @table @t
+@cindex @samp{-i}, for @rcscommand{frob}
 @item -i
 Create and initialize a new @repo{}.
 
@@ -1610,6 +1645,9 @@ The @rcscommand{rcsmerge} command incorporates the changes between two
 revisions of an @repo{} into the corresponding working file.
 
 @table @t
+@cindex @samp{-A}
+@cindex @samp{-E}
+@cindex @samp{-e}
 @item -A
 @itemx -E
 @itemx -e

@@ -1,5 +1,13 @@
 2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[doc] Sprinkle w/ cindex entries.
+
+	* doc/rcs.texi (Date option, Description option)
+	(Substitution mode option, Misc common options)
+	(ci, co, rcs, rcsmerge): ...here, mostly for options.
+
+2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[doc] Add some xrefs.
 
 	* doc/rcs.texi (ci, co): ...here, all to ‘Misc common opotions’.
