@@ -62,6 +62,7 @@ exit_diff_trouble (char const *fmt, ...)
   va_start (args, fmt);
   vcomplain (fmt, args);
   va_end (args);
+  complain ("\n");
   _Exit (DIFF_TROUBLE);
 }
 
@@ -351,13 +352,13 @@ runv (int infd, char const *outname, char const **args)
             && STDIN_FILENO != infd
             && STDIN_FILENO != (close (STDIN_FILENO),
                                 fcntl (infd, F_DUPFD, STDIN_FILENO)))
-          exit_diff_trouble ("%s: I/O redirection failed\n",
+          exit_diff_trouble ("%s: I/O redirection failed",
                              args[1]);
 
         if (outname)
           if (PROB (fdreopen (STDOUT_FILENO, outname,
                               O_CREAT | O_TRUNC | O_WRONLY)))
-            exit_diff_trouble ("%s: %s: cannot create\n",
+            exit_diff_trouble ("%s: %s: cannot create",
                                args[1], outname);
         EXECV (args[1], (char **) (args + 1));
         notfound = args[1];
@@ -369,7 +370,7 @@ runv (int infd, char const *outname, char const **args)
           }
 #endif
 
-        exit_diff_trouble ("%s: not found\n", notfound);
+        exit_diff_trouble ("%s: not found", notfound);
       }
     if (PROB (pid))
       fatal_sys ("fork");

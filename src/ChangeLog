@@ -1,3 +1,11 @@
+2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Make ‘exit_diff_trouble’ also output trailing newline.
+
+	* rcsutil.c (exit_diff_trouble): ...here,
+	after output of all other formatted args.
+	(runv): Update all callers.
+
 2018-04-13  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Drop support for tracing allocation provenance.
