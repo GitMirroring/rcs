@@ -1199,9 +1199,11 @@ Set the state (@pxref{State option}).
 Set the @repo{}'s modification time to the new revision's
 time if the former precedes the latter and there is a new
 revision; preserve the @repo{}'s modification time otherwise.
+@xref{Misc common options}.
 
 @item -w@var{who}
 Use @var{who} as the author.
+@xref{Misc common options}.
 
 @item -V
 @itemx -V@var{n}
@@ -1285,9 +1287,11 @@ co: RCS/z,v: Revision 1.1 is already locked by ttn.
 @item -T
 Preserve the modification time on the @repo{} even if
 it changes because a lock is added or removed.
+@xref{Misc common options}.
 
 @item -w@var{who}
 Select matching login @var{who}.
+@xref{Misc common options}.
 
 @item -V
 @itemx -V@var{n}
