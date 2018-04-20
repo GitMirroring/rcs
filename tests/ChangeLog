@@ -1,5 +1,12 @@
 2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add test for ‘co -M’.
+
+	* t631: New file.
+	* Makefile.am (TESTS): Add t631.
+
+2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add nonreadable cwd case for rcsclean test.
 
 	* t790: ...here, after all the other cases.
