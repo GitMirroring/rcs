@@ -1,3 +1,9 @@
+2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[v] Add nonreadable cwd case for rcsclean test.
+
+	* t790: ...here, after all the other cases.
+
 2018-04-13  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v port] Use `COMMAND` instead of $(COMMAND).

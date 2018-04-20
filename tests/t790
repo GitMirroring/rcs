@@ -29,13 +29,27 @@ must 'rcsclean -kk'
 must 'rcsclean -kk -kk'
 must 'rcsclean -V4'
 
+##
 # Also check warning.
+##
 cmd='rcsclean -V4 -V3'
 must "$cmd 1>rout 2>rerr"
 noiselessness_rules rout "$cmd"
 silence_means_death rerr "$cmd"
 grep 'redefinition.*-V' rerr 1>/dev/null \
      || problem "incorrect diagnostic"
+
+##
+# Check handling of non-readable cwd.
+##
+must 'chmod u-r .'
+rcsclean 1>ro-cwd-out 2>ro-cwd-err
+res=$?
+must 'chmod u+r .'
+test 0 = $res \
+    && problem "cwd not readable, but rcsclean did not fail"
+noiselessness_rules ro-cwd-out rcsclean
+silence_means_death ro-cwd-err rcsclean
 
 cd ..
 exit 0
