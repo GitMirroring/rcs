@@ -1,5 +1,12 @@
 2018-04-22  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add case to ‘rlog -z’ test.
+
+	* t314: Add case where the time zone has
+	non-zero minute and second components.
+
+2018-04-22  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add two more cases to rcsdiff test.
 
 	* t160 [corrupted ed script]: New section.
