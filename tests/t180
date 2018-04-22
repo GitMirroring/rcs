@@ -162,6 +162,15 @@ try 0 $a $c $a '' '
 |to think of past sessions quick and slow|
 |time films thicker, lumpy, an unrent gauze.|'
 
+##
+# Check that "merge -p -q" produces no conflict warnings.
+##
+
+merge -p -q $a $b $c 1>$mout 2>$merr \
+    && problem '‘merge -p -q’ succeeded'
+silence_means_death $mout 'merge -p -q'
+noiselessness_rules $merr 'merge -p -q'
+
 exit 0
 
 # t180 ends here
