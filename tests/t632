@@ -32,6 +32,9 @@ echo y | co -l -I $w \
 echo n | co -l -I $w \
     && problem 'checkout succeeded'
 
+echo | co -l -I $w \
+    && problem 'checkout succeeded'
+
 ##
 # Exercise signal handling by sending a signal during the query.
 # (This is skipped if GNU coreutils timeout(1) is not available.)

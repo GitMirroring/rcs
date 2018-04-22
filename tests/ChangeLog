@@ -1,5 +1,11 @@
 2018-04-22  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add case for ‘co -l’ w/ writable workfile.
+
+	* t632: Add case where answer is defaulted.
+
+2018-04-22  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add case to ‘rlog -z’ test.
 
 	* t314: Add case where the time zone has
