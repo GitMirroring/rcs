@@ -71,7 +71,6 @@ display_version (struct program const *prog, int flags)
 
 enum hv_option_values
   {
-    hv_unrecognized = 0,
     hv_help,
     hv_version
   };
@@ -91,9 +90,6 @@ check_hv (int argc, char **argv, struct program const *prog)
 
   switch (nice_getopt (argc, argv, ok))
     {
-    case hv_unrecognized:
-      /* Do nothing.  */
-      break;
     case hv_help:
       {
         char usage[128];
