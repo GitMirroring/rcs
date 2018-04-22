@@ -1,5 +1,14 @@
 2018-04-22  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add two more cases to rcsdiff test.
+
+	* t160 [corrupted ed script]: New section.
+	(trycorr): New shell func.
+	[error expanding keywords while applying delta]: New case.
+	[edit script refers to line past end of file]: Likewise.
+
+2018-04-22  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add test for ‘co -l’ w/ writable workfile.
 
 	* t632: New file.

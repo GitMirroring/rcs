@@ -261,6 +261,39 @@ must 'cp -f `bundled_commav nul-in-ed-script` $v'
 must 'co -u $w'
 ev 2 -r1.1
 
+##
+# * Check handling of corrupted ed script.
+##
+
+$hey echo '* corrupted ed script'
+cedo=$wd/corrupted-ed-out
+cede=$wd/corrupted-ed-err
+
+trycorr ()
+{
+    # $1 -- blurb
+    # $2 -- sed script
+    blurb="$1"
+    sedscr="$2"
+
+    $hey echo "*** $blurb"
+    must 'cp -f `bundled_commav two-with-branch` $v'
+    must 'sed "$sedscr" $v > $v.TMP && mv -f $v.TMP $v'
+    must 'co -f $w'
+    rcsdiff -r4.20 $w 1>$cedo 2>$cede \
+        && problem 'rcsdiff succeeded'
+    noiselessness_rules $cedo rcsdiff
+    silence_means_death $cede rcsdiff
+    grep -F "$blurb" $cede \
+         || problem "$cede lacks blurb: $blurb"
+}
+
+trycorr 'error expanding keywords while applying delta' \
+        's/d2 1/a1 1/'
+
+trycorr 'edit script refers to line past end of file' \
+        's/d2/d42/'
+
 exit 0
 
 # t160 ends here
