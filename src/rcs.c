@@ -594,7 +594,7 @@ removerevs (struct adminstuff *dc)
   struct delta *target, *target2, *temp;
   struct wlink *ls;
   int length;
-  int cmp;
+  bool different;
 
 #define GENREV(x)    gr_revno (x, &ls)
 #define SEARCH(x,l)  searchcutpt (dc, x, l, ls)
@@ -604,14 +604,14 @@ removerevs (struct adminstuff *dc)
   target = GENREV (numrev.string);
   if (!target)
     return false;
-  cmp = cmpnum (target->num, numrev.string);
+  different = !NUM_EQ (target->num, numrev.string);
   length = countnumflds (numrev.string);
 
   if (dc->delrev.code == 0)
     {                           /* -o rev or -o branch */
       if (ODDP (length))
         temp = SEARCH (target->num, length + 1);
-      else if (cmp)
+      else if (different)
         {
           RERR ("Revision %s doesn't exist.", numrev.string);
           return false;
@@ -662,14 +662,14 @@ removerevs (struct adminstuff *dc)
       if (length == 2)
         {
           temp = SEARCH (target->num, 1);
-          if (cmp)
+          if (different)
             dc->cuttail = target;
           else
             dc->cuttail = target->ilk;
         }
       else
         {
-          if (cmp)
+          if (different)
             {
               dc->cuthead = target;
               if (!(temp = target->ilk))
@@ -706,12 +706,12 @@ removerevs (struct adminstuff *dc)
     {                           /* delete revisions on branches */
       if (NUM_GT (target->num, target2->num))
         {
-          cmp = cmpnum (target2->num, numrev.string);
+          different = !NUM_EQ (target2->num, numrev.string);
           temp = target;
           target = target2;
           target2 = temp;
         }
-      if (cmp)
+      if (different)
         {
           if (NUM_EQ (target->num, target2->num))
             {
@@ -735,8 +735,8 @@ removerevs (struct adminstuff *dc)
           target2 = temp;
         }
       else
-        cmp = cmpnum (target2->num, numrev.string);
-      if (cmp)
+        different = !NUM_EQ (target2->num, numrev.string);
+      if (different)
         {
           if (NUM_EQ (target->num, target2->num))
             {

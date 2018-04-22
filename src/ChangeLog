@@ -1,5 +1,11 @@
 2018-04-22  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Use more descriptive local var, ‘NUM_EQ’ more.
+
+	* rcs.c (removerevs): ...here, to note revs are ‘different’.
+
+2018-04-22  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Drop unused enum element in --help/--version processing.
 
 	* gnu-h-v.c (hv_option_values): Delete ‘hv_unrecognized’.
