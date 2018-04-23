@@ -41,6 +41,8 @@ flail -e -E
 flail -L
 flail -L A -L B -L C -L D
 
+flail -pqr
+
 flail 1 2 3 4
 
 ##
