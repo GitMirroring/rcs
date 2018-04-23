@@ -1,5 +1,12 @@
 2018-04-23  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add case to ‘rcsclean’ test.
+
+	* t790: ...here, w/ options ‘-T -u’;
+	check that the RCS file mtime is preserved.
+
+2018-04-23  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add case to ‘rcs -n’ test.
 
 	* t600: ...here, with invalid symbolic name.
