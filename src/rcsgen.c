@@ -323,7 +323,7 @@ getsstdin (char const *option, char const *name, char const *note)
   register char *p;
   register bool tty = ttystdin ();
   size_t len, column = 0;
-  bool dot_in_first_column_p = false, discardp = false;
+  bool dot_in_first_column = false, discard = false;
 
 #define prompt  complain
   if (tty)
@@ -336,12 +336,12 @@ getsstdin (char const *option, char const *name, char const *note)
   while (c = getcstdin (), !feof (stdin))
     {
       if (!column)
-        dot_in_first_column_p = ('.' == c);
+        dot_in_first_column = ('.' == c);
       if (c == '\n')
         {
-          if (1 == column && dot_in_first_column_p)
+          if (1 == column && dot_in_first_column)
             {
-              discardp = true;
+              discard = true;
               break;
             }
           else if (tty)
@@ -354,7 +354,7 @@ getsstdin (char const *option, char const *name, char const *note)
     }
   p = finish_string (PLEXUS, &len);
 #undef prompt
-  return cleanlogmsg (p, len - (discardp ? 1 : 0));
+  return cleanlogmsg (p, len - (discard ? 1 : 0));
 }
 
 void

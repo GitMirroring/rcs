@@ -656,12 +656,12 @@ editstring (struct editstuff *es, struct atat const *script,
 }
 
 static int
-naturalize (struct maybe *m, bool *symbolicp)
+naturalize (struct maybe *m, bool *symbolic)
 /* If ‘fn’ is a symbolic link, resolve it to the name that it points to.
    If unsuccessful, set errno and return -1.
    If it points to an existing file, return 1.
    Otherwise, set ‘errno’ to ‘ENOENT’ and return 0.
-   On return ‘*symbolicp’ set means the filename was a symlink, and
+   On return ‘*symbolic’ set means the filename was a symlink, and
    ‘fn’ points to the resolved filename (no change if not a symlink).  */
 {
   int e;
@@ -703,7 +703,7 @@ naturalize (struct maybe *m, bool *symbolicp)
           }
       }
   e = errno;
-  *symbolicp = fn->string != orig;
+  *symbolic = fn->string != orig;
   errno = e;
   switch (e)
     {
@@ -733,12 +733,12 @@ rcswriteopen (struct maybe *m)
   int e, exists, fdesc, fdescSafer, r;
   bool waslocked;
   struct stat statbuf;
-  bool symbolicp = false;
+  bool symbolic = false;
   char *lfn;                            /* lock filename */
   struct sff *sff = BE (sff);
 
   waslocked = 0 <= REPO (fd_lock);
-  exists = naturalize (m, &symbolicp);
+  exists = naturalize (m, &symbolic);
   if (exists < (m->mustread | waslocked))
     /* There's an unusual problem with the RCS file; or the RCS file
        doesn't exist, and we must read or we already have a lock
@@ -750,7 +750,7 @@ rcswriteopen (struct maybe *m)
   lfn = finish_string (m->space, &len);
   sp = basefilename (lfn);
   x = rcssuffix (repofn);
-  if (!x && symbolicp)
+  if (!x && symbolic)
     {
       PERR ("symbolic link to non RCS file `%s'", repofn);
       errno = EINVAL;
@@ -1153,7 +1153,7 @@ donerewrite (int changed, const struct timespec mtime)
   int r = 0, e = 0;
   int lr, le;
 
-  if (changed && !FLOW (erroneousp))
+  if (changed && !FLOW (erroneous))
     {
       struct stat *repo_stat = &REPO (stat);
       char const *repo_filename = REPO (filename);

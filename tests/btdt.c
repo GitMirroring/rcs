@@ -191,7 +191,7 @@ struct yeah
   char const *component;
   char const *usage;
   main_t *whatever;
-  bool scramp;
+  bool scram;
 };
 
 #define YEAH(comp,out)  { #comp, comp ## _usage, comp ## _do_it, out }
@@ -238,7 +238,7 @@ main (int argc, char *argv[VLA_ELEMS (argc)])
           {
             .invoke = me,
             .name  = argv[1],
-            .tyag = (yeah[i].scramp
+            .tyag = (yeah[i].scram
                      ? TYAG_IMMEDIATE
                      : BOG_ZONK)
           };

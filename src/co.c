@@ -68,7 +68,7 @@ cleanup (int *exitstatus, FILE **neworkptr)
 {
   FILE *mstdout = MANI (standard_output);
 
-  if (FLOW (erroneousp))
+  if (FLOW (erroneous))
     *exitstatus = exit_failure;
   fro_zclose (&FLOW (from));
   ORCSclose ();
@@ -384,7 +384,7 @@ buildjoin (char const *initialfile, struct jstuff *js)
   return true;
 
 badmerge:
-  FLOW (erroneousp) = true;
+  FLOW (erroneous) = true;
   return false;
 }
 
@@ -548,7 +548,7 @@ co_main (const char *cmd, int argc, char **argv)
   /* (End of option processing.)  */
 
   /* Now handle all filenames.  */
-  if (FLOW (erroneousp))
+  if (FLOW (erroneous))
     cleanup (&exitstatus, &neworkptr);
   else if (argc < 1)
     PFATAL ("no input file");

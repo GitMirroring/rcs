@@ -29,10 +29,10 @@
 struct tm *
 local_tm (const time_t *timep, struct tm *result)
 {
-  if (! MAKETIMESTUFF (tzset_called_p))
+  if (! MAKETIMESTUFF (tzset_already_called))
     {
       tzset ();
-      MAKETIMESTUFF (tzset_called_p) = true;
+      MAKETIMESTUFF (tzset_already_called) = true;
     }
   return localtime_r (timep, result);
 }

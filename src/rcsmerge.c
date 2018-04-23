@@ -122,7 +122,7 @@ rcsmerge_main (const char *cmd, int argc, char **argv)
     PFATAL ("no base %s given", ks_revno);
 
   /* Now handle all filenames.  */
-  if (!FLOW (erroneousp))
+  if (!FLOW (erroneous))
     {
       if (argc < 1)
         PFATAL ("no input file");
@@ -197,7 +197,7 @@ rcsmerge_main (const char *cmd, int argc, char **argv)
         }
     }
   tempunlink ();
-  exitstatus = FLOW (erroneousp)
+  exitstatus = FLOW (erroneous)
     ? DIFF_TROUBLE
     : status;
   gnurcs_goodbye ();

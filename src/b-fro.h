@@ -81,7 +81,7 @@ extern bool fro_try_getbyte (int *c, struct fro *f)
   ALL_NONNULL;
 extern void fro_must_getbyte (int *c, struct fro *f)
   ALL_NONNULL;
-extern void fro_trundling (bool sequentialp, struct fro *f)
+extern void fro_trundling (bool sequential, struct fro *f)
   ALL_NONNULL;
 extern void fro_spew_partial (FILE *to, struct fro *f, struct range *r)
   ALL_NONNULL;
@@ -92,7 +92,7 @@ extern struct cbuf string_from_atat (struct divvy *space, struct atat const *ata
 extern void atat_put (FILE *to, struct atat const *atat)
   ALL_NONNULL;
 extern void atat_display (FILE *to, struct atat const *atat,
-                          bool ensure_newline_p)
+                          bool ensure_end_nl)
   ALL_NONNULL;
 
 /* Idioms.  */

@@ -25,7 +25,7 @@
 void
 unbuffer_standard_error (void)
 {
-  BE (unbufferedp) = !setvbuf (stderr, NULL, _IONBF, 0);
+  BE (unbuffered) = !setvbuf (stderr, NULL, _IONBF, 0);
 }
 
 void
@@ -39,7 +39,7 @@ vcomplain (char const *fmt, va_list args)
             : stdout);
   vfprintf (stderr, fmt, args);
   if (top)
-    if (!BE (unbufferedp))
+    if (!BE (unbuffered))
       fflush (stderr);
 }
 
@@ -79,7 +79,7 @@ whoami (char const *who)
     complain ("%s: ", who);
 }
 
-#define ERRONEOUS_X()  FLOW (erroneousp) = true
+#define ERRONEOUS_X()  FLOW (erroneous) = true
 
 void
 syserror (int e, char const *who)

@@ -44,7 +44,7 @@ struct daterange
 {
   char beg[DATESIZE];
   char end[DATESIZE];
-  bool oep;                             /* open end? */
+  bool open_end;
 };
 
 struct date_selection
@@ -67,7 +67,7 @@ struct criteria
 static void
 cleanup (int *exitstatus)
 {
-  if (FLOW (erroneousp))
+  if (FLOW (erroneous))
     *exitstatus = exit_failure;
   fro_zclose (&FLOW (from));
 }
@@ -137,15 +137,15 @@ count_a_d (long *a, long *d, struct atat *edits)
 
   for (char const *p = s.string; p < end; p++)
     {
-      bool addp = ('a' == *p++);
+      bool add = ('a' == *p++);
       long count;
 
       /* Skip the line number.  */
       p = strchr (p, ' ');
       count = read_positive_integer (&p);
 
-      totals[addp] += count;
-      if (addp)
+      totals[add] += count;
+      if (add)
         /* Ignore the actual lines.  */
         while (count--)
           {
@@ -485,19 +485,19 @@ extdate (struct delta *root, struct date_selection *datesel)
       if (datesel->in || datesel->by)
         {
           struct daterange const *r;
-          bool oep, sel = false;
+          bool open_end, sel = false;
 
           for (struct link *ls = datesel->in; ls; ls = ls->next)
             {
               r = ls->entry;
-              oep = r->oep;
+              open_end = r->open_end;
               if ((sel = ((!r->beg[0]
-                           || (oep
+                           || (open_end
                                ? DATE_LT (r->beg, root->date)
                                : !DATE_GT (r->beg, root->date)))
                           &&
                           (!r->end[0]
-                           || (oep
+                           || (open_end
                                ? DATE_LT (root->date, r->end)
                                : !DATE_GT (root->date, r->end))))))
                 break;
@@ -554,14 +554,14 @@ getdatepair (char *argv, struct date_selection *datesel)
       if (c == '<')                     /* <DATE */
         {
           c = *++argv;
-          if (!(r->oep = c != '='))
+          if (!(r->open_end = c != '='))
             c = *++argv;
           r->beg[0] = '\0';
         }
       else if (c == '>')                /* >DATE */
         {
           c = *++argv;
-          if (!(r->oep = c != '='))
+          if (!(r->open_end = c != '='))
             c = *++argv;
           r->end[0] = '\0';
           switchflag = true;
@@ -585,7 +585,7 @@ getdatepair (char *argv, struct date_selection *datesel)
             {
               bool eq = argv[1] == '=';
 
-              r->oep = !eq;
+              r->open_end = !eq;
               argv += eq;
               while ((c = *++argv) == ' ' || c == '\t' || c == '\n')
                 continue;
@@ -606,7 +606,7 @@ getdatepair (char *argv, struct date_selection *datesel)
       PUSH (r, datesel->in);
     end:
       if (BE (version) < VERSION (5))
-        r->oep = false;
+        r->open_end = false;
       if (c == '\0')
         return;
       while ((c = *++argv) == ';' || c == ' ' || c == '\t' || c == '\n')
@@ -895,7 +895,7 @@ rlog_main (const char *cmd, int argc, char **argv)
     }
 
   /* Now handle all filenames.  */
-  if (FLOW (erroneousp))
+  if (FLOW (erroneous))
     cleanup (&exitstatus);
   else if (argc < 1)
     PFATAL ("no input file");

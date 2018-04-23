@@ -304,16 +304,16 @@ fro_must_getbyte (int *c, struct fro *f)
 #endif
 
 void
-fro_trundling (bool sequentialp USED_IF_HAVE_MADVISE, struct fro *f)
+fro_trundling (bool sequential USED_IF_HAVE_MADVISE, struct fro *f)
 /* Advise the mmap machinery (if applicable) that access to ‘f’
-   is sequential if ‘sequentialp’, otherwise normal.  */
+   is sequential if ‘sequential’, otherwise normal.  */
 {
   switch (f->rm)
     {
     case RM_MMAP:
 #ifdef HAVE_MADVISE
       madvise (f->base, f->lim - f->base,
-               sequentialp ? MADV_SEQUENTIAL : MADV_NORMAL);
+               sequential ? MADV_SEQUENTIAL : MADV_NORMAL);
 #endif
       break;
     case RM_MEM:
@@ -441,7 +441,7 @@ atat_put (FILE *to, struct atat const *atat)
 }
 
 void
-atat_display (FILE *to, struct atat const *atat, bool ensure_newline_p)
+atat_display (FILE *to, struct atat const *atat, bool ensure_end_nl)
 {
   for (size_t i = 0; i < atat->count; i++)
     {
@@ -456,7 +456,7 @@ atat_display (FILE *to, struct atat const *atat, bool ensure_newline_p)
 
   /* Don't bother with trailing '\n' output if not requested,
      or if the atat is empty.  */
-  if (! ensure_newline_p
+  if (! ensure_end_nl
       || (1 == atat->count
           && atat->beg + 1 == atat->holes[0]))
     return;

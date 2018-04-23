@@ -219,10 +219,10 @@ caller_login_p (char const *login)
 }
 
 struct link *
-lock_memq (struct link *ls, bool loginp, void const *x)
+lock_memq (struct link *ls, bool login, void const *x)
 /* Search ‘ls’, which should be initialized by caller to have its ‘.next’
    pointing to ‘GROK (locks)’, for a lock that matches ‘x’ and return the
-   link whose cadr is the match, else NULL.  If ‘loginp’, ‘x’ is a login
+   link whose cadr is the match, else NULL.  If ‘login’, ‘x’ is a login
    (string), else it is a delta.  */
 {
   struct rcslock const *rl;
@@ -230,7 +230,7 @@ lock_memq (struct link *ls, bool loginp, void const *x)
   for (; ls->next; ls = ls->next)
     {
       rl = ls->next->entry;
-      if (loginp
+      if (login
           ? STR_SAME (x, rl->login)
           : x == rl->delta)
         return ls;

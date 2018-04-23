@@ -99,7 +99,7 @@ main (int argc, char *argv[VLA_ELEMS (argc)])
         LABEL (i) = FNAME (i);
     }
 
-  if (FLOW (erroneousp))
+  if (FLOW (erroneous))
     BOW_OUT ();
   exitstatus = merge (tostdout, edarg, three_manifestations);
   gnurcs_goodbye ();

@@ -202,7 +202,7 @@ accb (struct grok *g)
 }
 
 static bool
-maybe_read_num (struct grok *g, bool must_be_delta_p)
+maybe_read_num (struct grok *g, bool must_be_delta)
 /* Return true and save to ‘to’ if a number was read,
    else false.  */
 {
@@ -213,7 +213,7 @@ maybe_read_num (struct grok *g, bool must_be_delta_p)
   skip_whitespace (g);
   while ('.' == g->c || isdigit (g->c))
     {
-      if (must_be_delta_p)
+      if (must_be_delta)
         dots += ('.' == g->c);
       accb (g);
     }
@@ -231,7 +231,7 @@ maybe_read_num (struct grok *g, bool must_be_delta_p)
           p = finish_string (g->to, &XREP (g).size);
         }
       if (trailing_garbage
-          || (must_be_delta_p
+          || (must_be_delta
               && EVENP (dots)))
         BUMMER ("invalid %s: %s", ks_revno, p);
       XREP (g).string = p;
@@ -288,14 +288,14 @@ must_read_snippet (struct grok *g, char const *role)
 #define MASK_OFFMSB  (1ULL << (sizeof (off_t) * 8 - 1))
 
 static void
-start_atat (struct divvy *to, bool blankp)
+start_atat (struct divvy *to, bool blank)
 {
   struct obstack *o = &to->space;
 
   /* We used to check and ensure ‘off_t’ (8-byte) alignment here,
      but that is now done in ‘make_space’ directly.  */
 
-  if (blankp)
+  if (blank)
     obstack_blank (o, sizeof (struct atat));
 }
 
@@ -339,7 +339,7 @@ maybe_read_atat (struct grok *g, struct atat **res)
   struct atat *atat = NULL;
   off_t beg;
   size_t lno_start;
-  bool newlinep = false;
+  bool newline = false;
 
 #define POS(adjust)  (fro_tello (g->from) + (adjust))
 
@@ -364,7 +364,7 @@ maybe_read_atat (struct grok *g, struct atat **res)
         {
           if (WITH_NEEDEXP && KDELIM == g->c)
             needexp = true;
-          else if ((newlinep = ('\n' == g->c)))
+          else if ((newline = ('\n' == g->c)))
             g->lno++;
           MORE (g);
         }
@@ -401,7 +401,7 @@ maybe_read_atat (struct grok *g, struct atat **res)
 #endif  /* WITH_NEEDEXP */
 
       atat->lno = lno_start;
-      atat->line_count = g->lno - atat->lno + !newlinep;
+      atat->line_count = g->lno - atat->lno + !newline;
       atat->beg = beg;
       atat->from = g->from;
 

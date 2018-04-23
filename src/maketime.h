@@ -21,7 +21,7 @@
 
 struct maketimestuff
 {
-  bool tzset_called_p;
+  bool tzset_already_called;
   /* True if we have already called ‘tzset’.
      -- local_tm  */
 

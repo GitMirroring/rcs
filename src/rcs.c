@@ -71,7 +71,7 @@ struct adminstuff
 
   /* For ‘-sSTATE’ handling.  */
   char const *headstate;
-  bool headstate_changed_p;
+  bool headstate_changed;
   struct link states;
   struct link *tp_state;
 
@@ -95,7 +95,7 @@ struct adminstuff
 static void
 cleanup (int *exitstatus)
 {
-  if (FLOW (erroneousp))
+  if (FLOW (erroneous))
     *exitstatus = exit_failure;
   fro_zclose (&FLOW (from));
   Ozclose (&FLOW (res));
@@ -253,7 +253,7 @@ getstates (struct adminstuff *dc, char *sp)
   if (c == '\0')
     {
       /* Change state of default branch or ‘REPO (tip)’.  */
-      dc->headstate_changed_p = true;
+      dc->headstate_changed = true;
       dc->headstate = temp;
       return;
     }
@@ -1328,7 +1328,7 @@ rcs_main (const char *cmd, int argc, char **argv)
   /* (End processing of options.)  */
 
   /* Now handle all filenames.  */
-  if (FLOW (erroneousp))
+  if (FLOW (erroneous))
     cleanup (&dc.rv);
   else if (argc < 1)
     PFATAL ("no input file");
@@ -1440,7 +1440,7 @@ rcs_main (const char *cmd, int argc, char **argv)
         changed |= domessages (&dc);
 
         /* Update state attribution.  */
-        if (dc.headstate_changed_p)
+        if (dc.headstate_changed)
           {
             /* Change state of default branch or head.  */
             if (!defbr)
@@ -1475,7 +1475,7 @@ rcs_main (const char *cmd, int argc, char **argv)
             keepRCStime = false;
           }
 
-        if (FLOW (erroneousp))
+        if (FLOW (erroneous))
           continue;
 
         putadmin ();

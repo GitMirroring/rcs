@@ -1,3 +1,52 @@
+2018-04-23  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int C] Drop trailing "p" or "_p" from boolean var names.
+
+	M(NEW,OLD) ≡ "Rename member to NEW from OLD".
+	A(NEW,OLD) ≡ "Rename arg to NEW from OLD".
+	L(NEW,OLD) ≡ "Rename local var to NEW from OLD".
+	* base.h (struct behavior): M (unbuffered, unbufferedp).
+	(struct flow): M (erroneous, erroneousp).
+	* b-excwho.h (lock_memq): A (login, loginp).
+	* b-fro.h (fro_trundling): A (sequential, sequentialp).
+	(atat_display): A (ensure_end_nl, ensure_newline_p).
+	* maketime.h (struct maketimestuff):
+	M (tzset_already_called, tzset_called_p).
+	* b-complain.c (unbuffer_standard_error, vcomplain)
+	(ERRONEOUS_X): Update references.
+	* b-excwho.c (lock_memq): A (login, loginp).
+	* b-fro.c (fro_trundling): A (sequential, sequentialp).
+	(atat_display): A (ensure_end_nl, ensure_newline_p).
+	* b-grok.c (maybe_read_num): A (must_be_delta, must_be_delta_p).
+	(start_atat): A (blank, blankp).
+	(maybe_read_atat): L (newline, newlinep).
+	* ci.c (cleanup, ci_main): Update references.
+	* co.c (cleanup, buildjoin, co_main): Likewise.
+	* ident.c (match): L (subversion_style, svn_p).
+	* maketime.c (local_tm): Update references.
+	* merge.c (main): Likewise.
+	* rcs.c (struct adminstuff): M (headstate_changed, headstate_changed_p).
+	(cleanup, getstates, rcs_main): Update references.
+	* rcsclean.c (cleanup, rcsclean_main): Likewise.
+	* rcsdiff.c (struct unique): M (eqval_ok, eqval_p).
+	(minus_y, minus_D, longopt_maybe_p, cleanup)
+	(rcsdiff_main): Update references.
+	* rcsedit.c (naturalize): A (symbolic, symbolicp).
+	(rcswriteopen): L (symbolic, symbolicp).
+	(donerewrite): Update references.
+	* rcsfnms.c (pairnames): Likewise.
+	* rcsgen.c (getsstdin): L (discard, discardp);
+	L (dot_in_first_column, dot_in_first_column_p).
+	* rcskeep.c (sorry, badly_terminated, get0val)
+	(getval): A (save, savep).
+	(keepid, getoldkeys): Update references.
+	* rcsmerge.c (rcsmerge_main): Likewise.
+	* rlog.c (struct daterange): M (open_end, oep).
+	(cleanup): Update references.
+	(count_a_d): L (add, addp).
+	(extdate): L (open_end, oep); update references.
+	(getdatepair, rlog_main): Update references.
+
 2018-04-22  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Use more descriptive local var, ‘NUM_EQ’ more.

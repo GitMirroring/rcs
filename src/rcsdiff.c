@@ -42,7 +42,7 @@
 struct unique
 {
   /* Can this option take a value preceded by '=' (--OPT=VAL)?  */
-  bool eqval_p;
+  bool eqval_ok;
   /* Minimum length of bytes that must match (including "--").  */
   size_t minlen;
   /* The full longopt name (including "--").  */
@@ -52,13 +52,13 @@ typedef struct unique s_unique;
 
 static const s_unique minus_y =
   {
-    .eqval_p = false,
+    .eqval_ok = false,
     .minlen = 4,
     .full = "--side-by-side"
   };
 static const s_unique minus_D =
   {
-    .eqval_p = true,
+    .eqval_ok = true,
     .minlen = 4,
     .full = "--ifdef"
   };
@@ -72,7 +72,7 @@ struct work
 static inline bool
 longopt_maybe_p (const char *arg, const s_unique *u)
 {
-  const char *equal = u->eqval_p
+  const char *equal = u->eqval_ok
     ? strchr (arg, '=')
     : NULL;
   size_t len = equal
@@ -86,7 +86,7 @@ longopt_maybe_p (const char *arg, const s_unique *u)
 static void
 cleanup (int *exitstatus, struct work *work)
 {
-  if (FLOW (erroneousp))
+  if (FLOW (erroneous))
     *exitstatus = DIFF_TROUBLE;
   fro_zclose (&FLOW (from));
   fro_zclose (&work->fro);
@@ -300,7 +300,7 @@ rcsdiff_main (const char *cmd, int argc, char **argv)
     cov[COMMAND_LINE_VARYING - 1] = "-M";
 
   /* Now handle all filenames.  */
-  if (FLOW (erroneousp))
+  if (FLOW (erroneous))
     cleanup (&exitstatus, &work);
   else if (argc < 1)
     PFATAL ("no input file");

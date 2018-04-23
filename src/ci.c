@@ -68,7 +68,7 @@ struct bud                              /* new growth */
 static void
 cleanup (int *exitstatus, struct work *work)
 {
-  if (FLOW (erroneousp))
+  if (FLOW (erroneous))
     *exitstatus = exit_failure;
   fro_zclose (&FLOW (from));
   fro_zclose (&work->fro);
@@ -810,7 +810,7 @@ ci_main (const char *cmd, int argc, char **argv)
   /* (End processing of options.)  */
 
   /* Handle all filenames.  */
-  if (FLOW (erroneousp))
+  if (FLOW (erroneous))
     cleanup (&exitstatus, &work);
   else if (argc < 1)
     PFATAL ("no input file");

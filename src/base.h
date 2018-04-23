@@ -420,7 +420,7 @@ struct behavior
   /* The directory portion of ‘PROGRAM (invoke)’.
      -- find_peer_prog  */
 
-  bool unbufferedp;
+  bool unbuffered;
   /* Although standard error should be unbuffered by default,
      don't rely on it.
      -- unbuffer_standard_error  */
@@ -674,7 +674,7 @@ struct flow
   /* The result file name.
      -- openfcopy swapeditfiles  */
 
-  bool erroneousp;
+  bool erroneous;
   /* True means some (parsing/merging) error was encountered.
      The program should clean up temporary files and exit.
      -- buildjoin syserror generic_error generic_fatal  */

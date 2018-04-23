@@ -35,7 +35,7 @@ match (register FILE *fp)
   char line[BUFSIZ];
   register int c;
   register char *tp;
-  bool svn_p = false;
+  bool subversion_style = false;
 
   /* For Subversion-style fixed-width keyword format accept the extra
      colon and allow for a hash immediately before the end ‘KDELIM’
@@ -65,7 +65,7 @@ match (register FILE *fp)
   *tp++ = c;
   if (':' == (c = getc (fp)))
     {
-      svn_p = true;
+      subversion_style = true;
       *tp++ = c;
       c = getc (fp);
     }
@@ -90,7 +90,7 @@ match (register FILE *fp)
     }
   /* Sanity check: The end is ' ' (or possibly '#' for svn)?  */
   if (! (' ' == tp[-1]
-         || (svn_p && '#' == tp[-1])))
+         || (subversion_style && '#' == tp[-1])))
     return c;
   /* Append trailing KDELIM.  */
   *tp++ = c;

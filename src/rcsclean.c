@@ -37,7 +37,7 @@
 static void
 cleanup (int *exitstatus, struct fro **workptr)
 {
-  if (FLOW (erroneousp))
+  if (FLOW (erroneous))
     *exitstatus = exit_failure;
   fro_zclose (&FLOW (from));
   fro_zclose (workptr);
@@ -190,7 +190,7 @@ rcsclean_main (const char *cmd, int argc, char **argv)
 
   dounlock = perform & unlockflag;
 
-  if (FLOW (erroneousp))
+  if (FLOW (erroneous))
     cleanup (&exitstatus, &workptr);
   else
     for (; 0 < argc; cleanup (&exitstatus, &workptr), ++argv, --argc)
