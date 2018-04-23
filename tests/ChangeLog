@@ -1,5 +1,12 @@
 2018-04-23  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v int] Add a fake comma-v w/ ancient date.
+
+	* fake/ancient: New file.
+	* fake/ancient.make: New file.
+
+2018-04-23  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add case for merge(1) w/ invalid options, arguments test.
 
 	* t181: ...here, w/ command-line arg ‘-pqr’.
