@@ -46,6 +46,18 @@ named || problem 'rcs -nNAME: failed to update RCS file'
 must 'rcs -nWONDERFUL $w'
 named && problem 'rcs -nNAME failed to update RCS file'
 
+##
+# Check that trying to set an invalid name (embedded '.') fails.
+##
+
+bout=$wd/bad-name-out
+berr=$wd/bad-name-err
+
+rcs -nnot.good $w 1>$bout 2>$berr \
+    && problem 'rcs -n w/ invalid name did not fail'
+noiselessness_rules $bout 'rcs -n'
+silence_means_death $berr 'rcs -n'
+
 exit 0
 
 # t600 ends here

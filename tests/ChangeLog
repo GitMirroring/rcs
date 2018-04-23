@@ -1,5 +1,11 @@
 2018-04-23  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add case to ‘rcs -n’ test.
+
+	* t600: ...here, with invalid symbolic name.
+
+2018-04-23  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add case for ‘rcs -s’.
 
 	* t607: ...here, where state includes '.',
