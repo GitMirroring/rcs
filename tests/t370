@@ -95,6 +95,9 @@ try 2 -d '2010-04;2012-04' b.d/19,v
 try 4 -d '2010-04<2012-04' b.d/19,v
 try 0 -d '2010-04>2012-04' b.d/19,v
 
+try 1 -d '1980<' ancient
+try 0 -d '2000<' ancient
+
 exit 0
 
 # t370 ends here
