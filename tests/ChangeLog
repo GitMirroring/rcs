@@ -1,5 +1,12 @@
 2018-04-23  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add case for ‘rcs -s’.
+
+	* t607: ...here, where state includes '.',
+	and revision is specified also as '.'.
+
+2018-04-23  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add two cases for ‘rlog -d’.
 
 	* t370: ...here, using a comma-v w/ two-digit year.
