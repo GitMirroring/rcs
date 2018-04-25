@@ -1,3 +1,11 @@
+2018-04-25  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Add abstraction: get_cwd_filenames
+
+	* rcsclean.c (get_directory): Delete func.
+	(valid_filename_p, get_cwd_filenames): New static funcs.
+	(rcsclean_main): Use ‘get_cwd_filenames’.
+
 2018-04-23  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int C] Drop trailing "p" or "_p" from boolean var names.
