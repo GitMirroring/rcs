@@ -27,7 +27,7 @@
 
 
 # Specification in the form of a command-line invocation:
-#   gnulib-tool --import --lib=libgnu --source-base=lib --m4-base=m4 --doc-base=doc --tests-base=tests --aux-dir=build-aux --conditional-dependencies --no-libtool --macro-prefix=gl --no-vc-files _Exit close closedir dirent double-slash-root errno exitfail extensions fcntl fcntl-h findprog fstat ftruncate getcwd getlogin_r getopt-gnu gettime git-version-gen hash-pjw inline largefile memchr mempcpy mkstemp obstack obstack-printf open opendir progname readdir readlink same-inode scandir sigaction signal signal-h snippet/_Noreturn snippet/arg-nonnull snippet/unused-parameter snprintf sprintf-posix ssize_t stat stat-time stdarg stdbool stdint stdio stdlib string strsignal sys_stat sys_types sys_wait time time_r timespec tzset unistd unistd-safer unlink utimens vararrays vla waitpid xalloc xalloc-die
+#   gnulib-tool --import --lib=libgnu --source-base=lib --m4-base=m4 --doc-base=doc --tests-base=tests --aux-dir=build-aux --conditional-dependencies --no-libtool --macro-prefix=gl --no-vc-files _Exit close closedir dirent double-slash-root errno exitfail extensions fcntl fcntl-h findprog fstat ftruncate getcwd getlogin_r getopt-gnu gettime git-version-gen hash-pjw inline largefile memchr mempcpy mkstemp obstack obstack-printf open progname readdir readlink same-inode scandir sigaction signal signal-h snippet/_Noreturn snippet/arg-nonnull snippet/unused-parameter snprintf sprintf-posix ssize_t stat stat-time stdarg stdbool stdint stdio stdlib string strsignal sys_stat sys_types sys_wait time time_r timespec tzset unistd unistd-safer unlink utimens vararrays vla waitpid xalloc xalloc-die
 
 # Specification in the form of a few gnulib-tool.m4 macro invocations:
 gl_LOCAL_DIR([])
@@ -59,7 +59,6 @@ gl_MODULES([
   obstack
   obstack-printf
   open
-  opendir
   progname
   readdir
   readlink
