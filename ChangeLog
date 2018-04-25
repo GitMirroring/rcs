@@ -1,3 +1,9 @@
+2018-04-25  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[build] Use gnulib module ‘xalloc-die’.
+
+	* m4/gnulib-cache.m4 (gl_MODULES): Add ‘xalloc-die’.
+
 2018-04-20  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[doc] Sprinkle w/ cindex entries.
