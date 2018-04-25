@@ -58,11 +58,9 @@ cd ..
 $hey set -x
 must 'cp `bundled_commav one` $v'
 must 'co -l $w'
-touch -t 199910111213.14 $v
-cp -p $v $v.SAVE
-stat -c '%y - %n' $v $v.SAVE && sed 's/^/|/' $v
+must 'touch -t 199910111213.14 $v'
+must 'cp -p $v $v.SAVE'
 must 'rcsclean -T -u $w'
-stat -c '%y - %n' $v $v.SAVE && sed 's/^/|/' $v
 test 0 = `./btdt mtimecmp $v $v.SAVE` \
     || problem 'rcsclean -T did not preserve the RCS file mtime'
 
