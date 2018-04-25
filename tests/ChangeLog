@@ -1,5 +1,14 @@
 2018-04-25  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add no-arg case for ‘rcsclean’ test.
+
+	* t790: ...here, w/ no args; check that
+	the working file in cwd is indeed deleted.
+	Prior to everything, at the first ‘cd $wd’,
+	set ‘TMPDIR’ correctly.
+
+2018-04-25  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v int] Remove debugging stat(1) invocations; add ‘must’.
 
 	Omission from 2018-04-23, "Add case to ‘rcsclean’ test".

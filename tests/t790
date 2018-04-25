@@ -18,7 +18,10 @@
 . $srcdir/common
 split_std_out_err no
 
+must 'cp -f `bundled_commav one` $v'
+
 cd $wd
+TMPDIR=.
 
 ##
 # Can we do nothing successfully?
@@ -28,6 +31,17 @@ must 'rcsclean -q'
 must 'rcsclean -kk'
 must 'rcsclean -kk -kk'
 must 'rcsclean -V4'
+
+##
+# Check cwd operational mode (no args).
+##
+must 'co -u x'
+test -f x \
+    || problem 'co failed to create the working file'
+must 'rcsclean'
+test -f x \
+    && problem 'rcsclean failed to remove the working file'
+must 'rm -f x,v'
 
 ##
 # Also check warning.
