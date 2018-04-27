@@ -35,13 +35,16 @@ must 'rcsclean -V4'
 ##
 # Check cwd operational mode (no args).
 ##
-must 'co -u x'
-test -f x \
-    || problem 'co failed to create the working file'
+must 'cp -f x,v y,v'
+must 'co -u x y'
+if ! [ -f x ] || ! [ -f y ] ; then
+    problem 'co failed to create the working file'
+fi
 must 'rcsclean'
-test -f x \
-    && problem 'rcsclean failed to remove the working file'
-must 'rm -f x,v'
+if [ -f x ] || [ -f y ] ; then
+    problem 'rcsclean failed to remove the working file'
+fi
+must 'rm -f x,v y,v'
 
 ##
 # Also check warning.
