@@ -116,6 +116,7 @@ exit 0
   t810 ; ‘ci -l -d -T’ => RCS file mtime set to epoch (fixed in 5.8.1)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
   t807 ; rlog +/- summation w/ NUL in ed script
+  t808 ; ‘rlog -w’ defaults to user login
 
 * 5.8.1
   t301 ; ‘integrity’ syntax underspecified (fixed in 5.8.2)
@@ -124,41 +125,48 @@ exit 0
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
   t807 ; rlog +/- summation w/ NUL in ed script
+  t808 ; ‘rlog -w’ defaults to user login
 
 * 5.8.2
   t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
   t807 ; rlog +/- summation w/ NUL in ed script
+  t808 ; ‘rlog -w’ defaults to user login
 
 * 5.9.0
   t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
   t807 ; rlog +/- summation w/ NUL in ed script
+  t808 ; ‘rlog -w’ defaults to user login
 
 * 5.9.1
   t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
   t807 ; rlog +/- summation w/ NUL in ed script
+  t808 ; ‘rlog -w’ defaults to user login
 
 * 5.9.2
   t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
   t807 ; rlog +/- summation w/ NUL in ed script
+  t808 ; ‘rlog -w’ defaults to user login
 
 * 5.9.3
   t314 ; rlog w/ various date-selection, timezone-output options
   ;; t805 under OSX (see "bletcherous hack" above)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
   t807 ; rlog +/- summation w/ NUL in ed script
+  t808 ; ‘rlog -w’ defaults to user login
 
 * 5.9.4
   t314 ; rlog w/ various date-selection, timezone-output options
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
   t807 ; rlog +/- summation w/ NUL in ed script
+  t808 ; ‘rlog -w’ defaults to user login
 
 * end matter
 *** Local variables:

@@ -1,5 +1,14 @@
 2018-04-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add test to check that ‘rlog -w’ defaults to user login.
+
+	* t808: New file.
+	* Makefile.am (TESTS, XFAIL_TESTS): Add t808.
+	* known-failures.in (5.8, 5.8.1, 5.8.2)
+	(5.9.0, 5.9.1, 5.9.2, 5.9.3, 5.9.4): Add t808.
+
+2018-04-27  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add case for ‘rlog -w’ test.
 
 	* t370: ...here, where the ‘-w’ arg includes commas.
