@@ -124,6 +124,7 @@ Common elements
 * State option::
 * Working file mtime option: minus-M.
 * Misc common options::
+* Delim-separated list::
 * Environment::
 
 Hacking
@@ -697,6 +698,7 @@ if it exists, to find the associated @repo{}.
 * State option::
 * Working file mtime option: minus-M.
 * Misc common options::
+* Delim-separated list::
 * Environment::
 @end menu
 
@@ -913,8 +915,8 @@ This particular message is handled specially
 Some commands accept an option of the form @option{-s@var{state}}
 to specify a state (@pxref{ci}, @pxref{co}).
 For @rcscommand{frob} (@pxref{rcs}), you can also specify a revision.
-For @rcscommand{log} (@pxref{rlog}), you can specify a
-comma-separated list of states.
+For @rcscommand{log} (@pxref{rlog}), you can specify
+more than one state (@pxref{Delim-separated list}).
 
 @cindex default state
 RCS uses @code{Exp} (for ``experimental'') as the default state,
@@ -1054,6 +1056,88 @@ candidates:
 Note that the last candidate is impossible (and is in fact discarded),
 because the working and RCS files cannot have the same name.
 @end table
+
+@node Delim-separated list
+@subsection Delim-separated list
+
+@cindex delim-separated list
+@cindex list, comma-separated
+
+Some options that require (or allow) additional information
+can take multiple items of that information in the form of
+a @dfn{delim-separated list}, a concatenation of items
+with one or more delimiter characters between adjacent items.
+Multiple adjacent delim characters count as a single delimiter.
+
+Most often you will use comma (@code{,} or @UCS{2C}),
+but RCS also permits others, depending on context.
+In the following table,
+``SPC'' is the space character (@UCS{20}),
+``LF'' is the linefeed character (@UCS{0A}),
+``TAB'' is the tab character (@UCS{09}),
+and
+``semi'' is @code{;} (@UCS{3B}).
+
+@multitable @columnfractions .25 .75
+@headitem context
+@tab permitted delimiter characters, notes
+
+@item @t{co -j@var{joins}}
+@tab SPC TAB comma@*
+@var{joins} is a delim-separated list, each item of which is
+a @dfn{join pair} of the form @var{rev}@t{:}@var{rev}.
+@xref{co}.
+
+@item @t{rcs -a@var{accessors}}@*
+@t{rcs -e@var{accessors}}
+@tab SPC LF TAB comma@*
+@var{accessors} is a delim-separated list of logins.
+@xref{rcs}.
+
+@item @t{rcs -o@var{revspecs}}@*
+@t{rlog -r@var{revspecs}}
+@tab semi comma@*
+@dfn{revspecs} is a delim-separated list, each item of which has
+one of the forms:
+
+@example
+REV
+REV1:          REV1-
+REV1:REV2      REV1-REV2
+@end example
+
+@noindent
+The variants in the second column use hyphen (@code{-}, @UCS{2D}).
+They are obsolete and should be avoided.
+They are ambiguous in the presence of symbolic branch and revision
+names that include a hyphen in the name (@pxref{Revision options}).
+
+@xref{rcs}, @xref{rlog}.
+Note that although the ``join pair'' for @rcscommand{co -j}
+above is identical to a @code{REV1:REV2} revspec,
+the set of delim characters is different.
+
+@item @t{rlog -l@var{lockers}}@*
+@t{rlog -w@r{[}@var{authors}@r{]}}
+@tab SPC TAB LF semi comma@*
+Both @var{lockers} and @var{authors} are a delim-separated list of logins.
+Note that @var{authors} is completely optional.
+@xref{rlog}.
+
+@item @t{rlog -s@var{states}}
+@tab SPC TAB LF semi comma@*
+@var{states} is a delim-separated list of states (@pxref{State option}).
+@xref{rlog}.
+
+@item @t{rlog -d@var{dates}}
+@tab SPC TAB LF semi comma@*
+@var{dates} is a delim-separated list of
+date/time specifications (@pxref{Date option}).
+@xref{rlog}.
+@end multitable
+
+Maintainer's Note: This embarrassment of choice for delim characters
+will probably be reduced to simply one character in RCS 6: comma.
 
 @node Environment
 @subsection Environment
@@ -1467,10 +1551,10 @@ unless a revision is removed.
 @xref{Misc common options}.
 
 @item -a@var{logins}
-Append @var{logins} (comma-separated list of usernames) to access-list.
+Append @var{logins} (@pxref{Delim-separated list}) to access-list.
 
 @item -e[@var{logins}]
-Erase @var{logins} (comma-separated list of usernames) from access-list.
+Erase @var{logins} (@pxref{Delim-separated list}) from access-list.
 If @var{logins} is omitted, clear the access-list.
 
 @item -A@var{file-name}
@@ -1741,19 +1825,19 @@ respectively, to specify inclusive ranges.
 @var{dates} may also be a list of semicolon-separated specs.
 
 @item -l[@var{who}]
-Select revisions locked by @var{who} (comma-separated list of usernames)
+Select revisions locked by @var{who} (@pxref{Delim-separated list})
 only, or by anyone if @var{who} is omitted.
 
 @item -r[@var{revs}]
-Select revisions in @var{revs}, a comma-separated list of
-range specs, one of: @var{rev}, @code{@var{rev}:},
+Select revisions in @var{revs} (@pxref{Delim-separated list}),
+one of: @var{rev}, @code{@var{rev}:},
 @code{:@var{rev}}, @code{@var{rev1}:@var{rev2}}.
 
 @item -s@var{state}[,@var{state}...]
 Select revisions with specified state(s) (@pxref{State option}).
 
 @item -w[@var{who}]
-Select revisions checked in by @var{who} (comma-separated list of usernames),
+Select revisions checked in by @var{who} (@pxref{Delim-separated list}),
 or by the user if @var{who} is omitted.
 
 @item -V

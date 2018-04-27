@@ -1,3 +1,14 @@
+2018-04-27  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[doc] Document "delim-separated list"; tabulate delims.
+
+	* doc/rcs.texi (Top) [detailmenu]: Add
+	"Delim-separated list" to "Common elements" section.
+	(Common elements): Add "Delim-separated list" to menu.
+	(State option): Add xref to "Delim-separated list".
+	(Delim-separated list): New node/subsection.
+	(rcs, rlog): Add pxref to "Delim-separated list".
+
 2018-04-25  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[build] Drop gnulib module ‘opendir’.
