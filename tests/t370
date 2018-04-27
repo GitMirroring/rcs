@@ -75,6 +75,7 @@ try 0 -l zow b.d/11,v
 try 0 -w ttn empty
 try 9 -w ttn b.d/1112,v
 try 0 -w zow b.d/1112,v
+try 18 -w ',zurg,ttn,,zurg' b
 
 ##
 # Check ‘rlog -sSTATE’.

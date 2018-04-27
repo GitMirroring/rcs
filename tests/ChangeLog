@@ -1,5 +1,11 @@
 2018-04-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[v] Add case for ‘rlog -w’ test.
+
+	* t370: ...here, where the ‘-w’ arg includes commas.
+
+2018-04-27  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Expand no-arg case for ‘rcsclean’ test.
 
 	* t790: ...here, to two files.
