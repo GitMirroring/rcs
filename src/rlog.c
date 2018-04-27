@@ -352,7 +352,7 @@ getauthor (char *argv, struct criteria *criteria)
   if (c == '\0')
     {
       tp = extend (tp, getusername (false), PLEXUS);
-      return;
+      goto done;
     }
 
   while (c != '\0')
@@ -364,6 +364,7 @@ getauthor (char *argv, struct criteria *criteria)
       *argv = '\0';
       if (c == '\0')
         {
+        done:
           criteria->authors = box.next;
           return;
         }

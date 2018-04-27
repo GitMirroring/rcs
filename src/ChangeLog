@@ -1,3 +1,12 @@
+2018-04-27  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	rlog: Fix bug: For ‘-w’, default to user login.
+
+	Regression introduced 2010-05-03, "Use ‘struct link’ more".
+
+	* rlog.c (getauthor): Ensure list finalization
+	and outarg update also when no logins are specified.
+
 2018-04-25  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Add abstraction: get_cwd_filenames
