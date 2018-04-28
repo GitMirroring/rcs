@@ -1,3 +1,9 @@
+2018-04-28  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[build] Use gnulib module ‘strtok_r’.
+
+	* m4/gnulib-cache.m4 (gl_MODULES): Add ‘strtok_r’.
+
 2018-04-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[doc] Document "delim-separated list"; tabulate delims.
