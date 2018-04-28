@@ -144,45 +144,34 @@ jpush (char const *rev, struct jstuff *js)
 }
 
 static char *
-addjoin (char *joinrev, struct jstuff *js)
-/* Add the number of ‘joinrev’ to ‘js->ls’; return address
-   of char past ‘joinrev’, or NULL if no such revision exists.  */
+addjoin (char *spec, struct jstuff *js)
+/* Tokenize ‘spec’; try to resolve the first token to an
+   existing delta; if found, ‘jpush’ its fully-numeric revno
+   and return the "rest" of ‘spec’ (position after first token).
+   If no delta can be determined, return NULL.  */
 {
-  register char *j;
-  register struct delta *d;
-  char terminator;
+  const char delims[] = " \t\n:,;";
+  char *eot, save;
+  struct delta *cool;
   struct cbuf numrev;
 
-  j = joinrev;
-  for (;;)
-    {
-      switch (*j++)
-        {
-        default:
-          continue;
-        case 0:
-        case ' ':
-        case '\t':
-        case '\n':
-        case ':':
-        case ',':
-        case ';':
-          break;
-        }
-      break;
-    }
-  terminator = *--j;
-  *j = '\0';
-  d = NULL;
-  if (fully_numeric_no_k (&numrev, joinrev))
-    d = delta_from_ref (numrev.string);
-  *j = terminator;
-  if (d)
-    {
-      jpush (d->num, js);
-      return j;
-    }
-  return NULL;
+  /* Locate end of token.  */
+  eot = spec + strcspn (spec, delims);
+
+  /* Save the delim, jam a terminating NUL there for the sake of
+     ‘fully_numeric_no_k’, and restore it after the call.  Blech.  */
+  save = *eot;
+  *eot = '\0';
+  cool = (fully_numeric_no_k (&numrev, spec)
+          ? delta_from_ref (numrev.string)
+          : NULL);
+  *eot = save;
+
+  if (! cool)
+    return NULL;
+
+  jpush (cool->num, js);
+  return eot;
 }
 
 static char const *
