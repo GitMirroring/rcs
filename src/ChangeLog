@@ -1,5 +1,11 @@
 2018-04-29  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[C int] Remove unnecessary ‘else’.
+
+	* rcsfnms.c (isSLASH): ...here, after ‘return’ in THEN branch.
+
+2018-04-29  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[C int] Use ‘strspn’, ‘strtok_r’ more.
 
 	* co.c (ks_hws): New static string.
