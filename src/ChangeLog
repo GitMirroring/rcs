@@ -1,5 +1,16 @@
 2018-04-29  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[C int] Use ‘strspn’, ‘strtok_r’ more.
+
+	* co.c (ks_hws): New static string.
+	(SKIP_HWS): New macro.
+	(addjoin): Skip horizontal ws at start of ‘spec’;
+	prior to returning ‘eot’, make it skip horizontal ws.
+	(preparejoin): Rename 1st arg to ‘argv’;
+	use ‘strtok_r’; use ‘SKIP_HWS’.
+
+2018-04-29  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Simplify ‘co -j’ common ancestor logic.
 
 	The change 2010-04-27, "New abstractions: extend, wextend"

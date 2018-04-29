@@ -37,6 +37,10 @@
 #include "b-isr.h"
 #include "b-peer.h"
 
+static const char ks_hws[] = " \t";
+
+#define SKIP_HWS(var)  var += strspn (var, ks_hws)
+
 struct work
 {
   struct stat st;
@@ -155,7 +159,8 @@ addjoin (char *spec, struct jstuff *js)
   struct delta *cool;
   struct cbuf numrev;
 
-  /* Locate end of token.  */
+  /* Locate bounds of token.  */
+  SKIP_HWS (spec);
   eot = spec + strcspn (spec, delims);
 
   /* Save the delim, jam a terminating NUL there for the sake of
@@ -171,6 +176,7 @@ addjoin (char *spec, struct jstuff *js)
     return NULL;
 
   jpush (cool->num, js);
+  SKIP_HWS (eot);
   return eot;
 }
 
@@ -214,11 +220,25 @@ getancestor (char const *r1, char const *r2)
 }
 
 static bool
-preparejoin (register char *j, struct jstuff *js)
-/* Parse join list ‘j’ and place pointers to the
-   revision numbers into ‘js->ls’.
-   Set ‘js->lastidx’ to the last index of the list.  */
+preparejoin (register char *argv, struct jstuff *js)
+/* Parse join pairs from ‘argv’; ‘jpush’ their revision numbers.
+   Set ‘js->lastidx’ to the last index of the list.
+   Return ‘true’ if all went well, otherwise ‘false’.  */
 {
+  /* This is a two level parse, w/ whitespace complications:
+     top-level is comma-delimited (straightforward), but
+     join pairs are of the form: HWS REV1 HWS [":" HWS REV2 HWS]
+     where HWS is optional horizontal whitespace (SPC, TAB).
+     Also, the first "pair" can be comprised solely of REV1;
+     in that case, the ":" and REV2 are also optional.
+
+     Most of the HWS skipping is done in subroutine ‘addjoin’.
+
+     TODO: Investigate why on addjoin "failure", it's OK to
+     simply return ‘false’ (and not going through ‘done’).  */
+
+  const char ks_comma[] = ",";
+  char *s, *save, *j;
   bool rv = true;
 
   js->jstuff = make_space ("jstuff");
@@ -231,21 +251,15 @@ preparejoin (register char *j, struct jstuff *js)
     }
 
   js->lastidx = -1;
-  for (;;)
+  for (s = argv;
+       (j = strtok_r (s, ks_comma, &save));
+       s = NULL)
     {
-      while ((*j == ' ') || (*j == '\t') || (*j == ','))
-        j++;
-      if (*j == '\0')
-        break;
       if (!(j = addjoin (j, js)))
         return false;
-      while ((*j == ' ') || (*j == '\t'))
-        j++;
-      if (*j == ':')
+      if (*j++ == ':')
         {
-          j++;
-          while ((*j == ' ') || (*j == '\t'))
-            j++;
+          SKIP_HWS (j);
           if (*j == '\0')
             goto incomplete;
           if (!(j = addjoin (j, js)))
