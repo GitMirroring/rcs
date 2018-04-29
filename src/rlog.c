@@ -33,6 +33,8 @@
 #include "b-fb.h"
 #include "b-fro.h"
 
+static char const ks_delims[] = ", \t\n;";
+
 struct revrange
 {
   char const *beg;
@@ -64,6 +66,25 @@ struct criteria
   struct link *states;
 };
 
+#define PUSH(x,ls)  ls = prepend (x, ls, PLEXUS)
+
+static bool
+tokenize (char *argv, struct link **chain)
+/* Tokenize (destructively) ‘argv’ using ‘ks_delims’.
+   Push tokens on ‘chain’ (LIFO).
+   Return true if any tokens were parsed.  */
+{
+  struct link *before = *chain;
+  char *s, *save, *token;
+
+  for (s = argv;
+       (token = strtok_r (s, ks_delims, &save));
+       s = NULL)
+    PUSH (token, *chain);
+
+  return *chain != before;
+}
+
 static void
 cleanup (int *exitstatus)
 {
@@ -74,40 +95,9 @@ cleanup (int *exitstatus)
 
 static void
 getlocker (char *argv, struct criteria *criteria)
-/* Get the login names of lockers from command line
-   and store in ‘criteria->lockers’.  */
+/* Parse logins from ‘argv’; store in ‘criteria->lockers’.  */
 {
-  register char c;
-  struct link box, *tp;
-
-  argv--;
-  while ((c = *++argv) == ',' || c == ' ' || c == '\t' || c == '\n'
-         || c == ';')
-    continue;
-  if (c == '\0')
-    {
-      criteria->lockers = NULL;
-      return;
-    }
-
-  box.next = criteria->lockers;
-  tp = &box;
-  while (c != '\0')
-    {
-      tp = extend (tp, argv, PLEXUS);
-      while ((c = *++argv) && c != ',' && c != ' ' && c != '\t' && c != '\n'
-             && c != ';')
-        continue;
-      *argv = '\0';
-      if (c == '\0')
-        {
-          criteria->lockers = box.next;
-          return;
-        }
-      while ((c = *++argv) == ',' || c == ' ' || c == '\t' || c == '\n'
-             || c == ';')
-        continue;
-    }
+  tokenize (argv, &criteria->lockers);
 }
 
 /* TODO: Move into b-fro.c, since counting lines is not sensitive to
@@ -338,78 +328,21 @@ exttree (struct delta *root, bool lockflag,
 
 static void
 getauthor (char *argv, struct criteria *criteria)
-/* Get the author's name from command line and store in ‘criteria->authors’.  */
+/* Parse logins from ‘argv’; store in ‘criteria->authors’.
+   If none specified, default to the user login.  */
 {
-  register int c;
-  struct link box, *tp;
-
-  argv--;
-  while ((c = *++argv) == ',' || c == ' ' || c == '\t' || c == '\n'
-         || c == ';')
-    continue;
-  box.next = criteria->authors;
-  tp = &box;
-  if (c == '\0')
-    {
-      tp = extend (tp, getusername (false), PLEXUS);
-      goto done;
-    }
-
-  while (c != '\0')
-    {
-      tp = extend (tp, argv, PLEXUS);
-      while ((c = *++argv) && c != ',' && c != ' ' && c != '\t' && c != '\n'
-             && c != ';')
-        continue;
-      *argv = '\0';
-      if (c == '\0')
-        {
-        done:
-          criteria->authors = box.next;
-          return;
-        }
-      while ((c = *++argv) == ',' || c == ' ' || c == '\t' || c == '\n'
-             || c == ';')
-        continue;
-    }
+  if (! tokenize (argv, &criteria->authors))
+    PUSH (getusername (false),
+          criteria->authors);
 }
 
 static void
 getstate (char *argv, struct criteria *criteria)
-/* Get the states of revisions from command line
-   and store in ‘criteria->states’.  */
+/* Parse states from ‘argv’; store in ‘criteria->states’.
+   Signal error if none specified.  */
 {
-  register char c;
-  struct link box, *tp;
-
-  argv--;
-  while ((c = *++argv) == ',' || c == ' ' || c == '\t' || c == '\n'
-         || c == ';')
-    continue;
-  if (c == '\0')
-    {
-      PERR ("missing state attributes after -s options");
-      return;
-    }
-
-  box.next = criteria->states;
-  tp = &box;
-  while (c != '\0')
-    {
-      tp = extend (tp, argv, PLEXUS);
-      while ((c = *++argv) && c != ',' && c != ' ' && c != '\t' && c != '\n'
-             && c != ';')
-        continue;
-      *argv = '\0';
-      if (c == '\0')
-        {
-          criteria->states = box.next;
-          return;
-        }
-      while ((c = *++argv) == ',' || c == ' ' || c == '\t' || c == '\n'
-             || c == ';')
-        continue;
-    }
+  if (! tokenize (argv, &criteria->states))
+    PERR ("missing state attributes after -s option");
 }
 
 static void
@@ -525,8 +458,6 @@ extdate (struct delta *root, struct date_selection *datesel)
 
   return revno;
 }
-
-#define PUSH(x,ls)  ls = prepend (x, ls, PLEXUS)
 
 static void
 getdatepair (char *argv, struct date_selection *datesel)

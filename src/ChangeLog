@@ -1,3 +1,12 @@
+2018-04-29  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Add abstraction: tokenize
+
+	* rlog.c (ks_delims): New static string.
+	(PUSH): Move macro earlier in file; nfc.
+	(tokenize): New static func.
+	(getlocker, getauthor, getstate): Use ‘tokenize’.
+
 2018-04-28  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[C int] Rewrite func ‘addjoin’ to use ‘strcspn’.
