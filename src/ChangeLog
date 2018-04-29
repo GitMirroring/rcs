@@ -1,5 +1,13 @@
 2018-04-29  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Consolidate identical ‘RFATAL’ calls.
+
+	* co.c (preparejoin): Add label ‘incomplete’ to
+	second call; use ‘goto’ for first; restructure flow
+	slightly to check error condition earlier.
+
+2018-04-29  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[C int] Rewrite func ‘getaccessor’ to use ‘strtok_r’.
 
 	* rcs.c (ks_ws_comma): New static string.

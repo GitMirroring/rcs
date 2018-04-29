@@ -246,15 +246,10 @@ preparejoin (register char *j, struct jstuff *js)
           j++;
           while ((*j == ' ') || (*j == '\t'))
             j++;
-          if (*j != '\0')
-            {
-              if (!(j = addjoin (j, js)))
-                return false;
-            }
-          else
-            {
-              RFATAL ("join pair incomplete");
-            }
+          if (*j == '\0')
+            goto incomplete;
+          if (!(j = addjoin (j, js)))
+            return false;
         }
       else
         {
@@ -273,6 +268,7 @@ preparejoin (register char *j, struct jstuff *js)
             }
           else
             {
+            incomplete:
               RFATAL ("join pair incomplete");
             }
         }
