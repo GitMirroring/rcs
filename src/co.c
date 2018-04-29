@@ -257,14 +257,11 @@ preparejoin (register char *j, struct jstuff *js)
             {
               char const *two = js->tp->entry;
 
-              /* Derive common ancestor.  */
-              if (! (js->tp->entry = getancestor (js->d->num, two)))
-                {
-                  rv = false;
-                  goto done;
-                }
               /* Common ancestor missing.  */
               jpush (two, js);
+              /* Derive common ancestor.  */
+              if (! (js->tp->entry = getancestor (js->d->num, two)))
+                rv = false;
             }
           else
             {
@@ -275,7 +272,6 @@ preparejoin (register char *j, struct jstuff *js)
     }
   if (js->lastidx < 1)
     RFATAL ("empty join");
- done:
 
   js->ls = pointer_array (PLEXUS, 1 + js->lastidx);
   js->tp = js->head.next;

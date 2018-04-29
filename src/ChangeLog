@@ -1,5 +1,23 @@
 2018-04-29  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Simplify ‘co -j’ common ancestor logic.
+
+	The change 2010-04-27, "New abstractions: extend, wextend"
+	introduced a small logic optimization unrelated to its primary
+	purpose: Do search then push.  In the case where the search
+	fails, the push is not necessary, anyway.  However, in that
+	case, we require a ‘goto’.
+
+	This change (reversion) allows us to eliminate the ‘goto’.
+	As a tiny side benefit, doing the push first (unshadowed
+	by the result of the search) helps the coverage numbers.
+
+	* co.c (preparejoin): Revert the order of sub-operations
+	to push-search from search-push; on search failure, don't
+	bother w/ ‘goto’ as that is now implicit in the control flow.
+
+2018-04-29  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Consolidate identical ‘RFATAL’ calls.
 
 	* co.c (preparejoin): Add label ‘incomplete’ to
