@@ -32,6 +32,8 @@
 #include "b-feph.h"
 #include "b-fro.h"
 
+static const char ks_ws_comma[] = " \n\t,";
+
 struct u_log
 {
   char const *revno;
@@ -168,36 +170,28 @@ getchaccess (struct adminstuff *dc,
 }
 
 static void
-getaccessor (struct adminstuff *dc, char *opt, enum changeaccess command)
-/* Get the accessor list of options ‘-e’ and ‘-a’; store in ‘chaccess’.  */
+getaccessor (struct adminstuff *dc, char *argv, enum changeaccess command)
+/* Parse logins from ‘argv’ for ‘command’; call ‘getchaccess’ w/ them.
+   If none specified, either signal error (‘command’ is ‘append’)
+   or call ‘getchaccess’ w/ NULL (‘command’ is ‘erase’).  */
 {
-  register int c;
-  register char *sp;
+  char *s, *save, *who;
+  bool any;
 
-  sp = opt;
-  while ((c = *++sp) == ' ' || c == '\n' || c == '\t' || c == ',')
-    continue;
-  if (c == '\0')
+  for (any = false, s = argv + 2 /* skip "-[ae]" */;
+       (who = strtok_r (s, ks_ws_comma, &save));
+       any = true, s = NULL)
     {
-      if (command == erase && sp - opt == 1)
-        {
-          getchaccess (dc, NULL, command);
-          return;
-        }
-      PERR ("missing login name after option -a or -e");
-      return;
+      checkid (who, 0);
+      getchaccess (dc, who, command);
     }
 
-  while (c != '\0')
-    {
-      size_t len;
-
-      getchaccess (dc, SHSNIP (&len, sp, checkid (sp, ',')), command);
-      sp += len;
-      c = *sp;
-      while (c == ' ' || c == '\n' || c == '\t' || c == ',')
-        c = (*++sp);
-    }
+  if (! any)
+    switch (command)
+      {
+      case append: PERR ("missing login name after option -a");
+      case erase:  getchaccess (dc, NULL, command);
+      }
 }
 
 static void
@@ -1161,7 +1155,7 @@ rcs_main (const char *cmd, int argc, char **argv)
 
         case 'a':
           /* Add new accessor.  */
-          getaccessor (&dc, *argv + 1, append);
+          getaccessor (&dc, *argv, append);
           break;
 
         case 'A':
@@ -1182,7 +1176,7 @@ rcs_main (const char *cmd, int argc, char **argv)
 
         case 'e':
           /* Remove accessors.  */
-          getaccessor (&dc, *argv + 1, erase);
+          getaccessor (&dc, *argv, erase);
           break;
 
         case 'l':
