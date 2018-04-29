@@ -656,10 +656,9 @@ removerevs (struct adminstuff *dc)
       if (length == 2)
         {
           temp = SEARCH (target->num, 1);
-          if (different)
-            dc->cuttail = target;
-          else
-            dc->cuttail = target->ilk;
+          dc->cuttail = different
+            ? target
+            : target->ilk;
         }
       else
         {

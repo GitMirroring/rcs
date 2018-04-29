@@ -505,10 +505,9 @@ co_main (const char *cmd, int argc, char **argv)
         case 'w':
           if (author)
             redefined ('w');
-          if (*a)
-            author = a;
-          else
-            author = getcaller ();
+          author = (*a)
+            ? a
+            : getcaller ();
           break;
 
         case 'x':

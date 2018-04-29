@@ -929,24 +929,26 @@ ci_main (const char *cmd, int argc, char **argv)
         bud.d.name = NULL;
 
         /* Set author.  */
-        if (author)
+        bud.d.author =
           /* Given by ‘-w’.  */
-          bud.d.author = author;
-        else if (bud.keep && (pv = PREV (author)))
-            /* Preserve old author if possible.  */
-          bud.d.author = pv;
-        else
-          /* Otherwise use caller's id.  */
-          bud.d.author = getcaller ();
+          (author
+           ? author
+           /* Preserve old author if possible.  */
+           : (bud.keep && (pv = PREV (author))
+              ? pv
+              /* Otherwise use caller's id.  */
+              : getcaller ()));
 
         /* Set state.  */
-        bud.d.state = default_state;
-        if (state)
+        bud.d.state =
           /* Given by ‘-s’.  */
-          bud.d.state = state;
-        else if (bud.keep && (pv = PREV (state)))
-          /* Preserve old state if possible.  */
-          bud.d.state = pv;
+          (state
+           ? state
+           /* Preserve old state if possible.  */
+           : (bud.keep && (pv = PREV (state))
+              ? pv
+              /* default */
+              : default_state));
 
         /* Compute date.  */
         bud.work_mtime = get_stat_mtime (&work.st);

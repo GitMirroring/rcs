@@ -1,5 +1,14 @@
 2018-04-29  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[C int] Replace some ‘if’..‘else’ assignments w/ ‘?:’.
+
+	* ci.c (ci_main): ...here, for ‘bud.d.author’, ‘bud.d.state’.
+	* co.c (co_main): Likewise, for ‘author’.
+	* rcs.c (removerevs): Likewise, for ‘dc->cuttail’.
+	* rlog.c (getnumericrev): Likewise, for ‘e.string’.
+
+2018-04-29  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[C int] Remove unnecessary ‘else’.
 
 	* rcsfnms.c (isSLASH): ...here, after ‘return’ in THEN branch.

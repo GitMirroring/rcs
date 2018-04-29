@@ -606,10 +606,9 @@ getnumericrev (bool branchflag, struct criteria *criteria)
         case 2:                         /* -rREV: */
           if (!fully_numeric_no_k (&s, from->beg))
             goto freebufs;
-          if (2 > (n = countnumflds (s.string)))
-            e.string = "";
-          else
-            e.string = SHSNIP (&e.size, s.string, strrchr (s.string, '.'));
+          e.string = (2 > (n = countnumflds (s.string)))
+            ? ""
+            : SHSNIP (&e.size, s.string, strrchr (s.string, '.'));
           break;
 
         case 3:                         /* -r:REV */
