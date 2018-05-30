@@ -1,3 +1,10 @@
+2018-05-30  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[doc] Mention file HACKING.
+
+	* doc/rcs.texi (Reporting bugs):
+	...here, in the context of coding standards.
+
 2018-04-28  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[build] Use gnulib module ‘strtok_r’.

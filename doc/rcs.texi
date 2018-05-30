@@ -2328,7 +2328,8 @@ better to include too much than to leave out something important.
 Patches are welcome; if possible, please make them with
 @samp{git format-patch} and
 include @file{ChangeLog} entries (@pxref{Change Log,,, emacs, The GNU
-Emacs Manual}).  Please follow the existing coding style.
+Emacs Manual}).
+Please see file @file{HACKING} in the repo, for coding standards.
 
 
 @c ---------------------------------------------------------------------------
