@@ -24,6 +24,4 @@ EXTRA_DIST = build-aux/extract-help m4/gnulib-cache.m4
 dist-hook:
 	echo $(VERSION) > $(distdir)/build-aux/.version
 
-ACLOCAL_AMFLAGS = -I m4
-
 # Makefile.am ends here

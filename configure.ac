@@ -21,6 +21,7 @@
 AC_INIT([GNU RCS],
 	m4_esyscmd([build-aux/git-version-gen build-aux/.version 's/^/v/']),
 	[bug-rcs@gnu.org])
+AC_CONFIG_MACRO_DIR([m4])
 AC_CONFIG_HEADERS([lib/config.h])
 AC_CONFIG_AUX_DIR([build-aux])
 AM_INIT_AUTOMAKE([1.12.2 no-define no-dist-gzip dist-lzip dist-xz serial-tests])
