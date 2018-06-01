@@ -337,11 +337,11 @@ enum markers
 #define EMPTYLOG "*** empty log message ***"
 
 /* Buffer sizes for time/date funcs.
-   The first 16 is for the year, good through AD 9,999,999,999,999,999.
-   [I can't wait for RCS to outlive the universe.  :-D  --ttn]
+   The six is for the year, good through AD 999,999.
+   (This was chosen so that ‘FULLDATESIZE’ + 1 = 32.)
    The second is basically ‘(1+ (length ".MM.DD.HH.MM.SS"))’.
    9 is max len of time zone string, e.g. "+12:34:56".  */
-#define DATESIZE            (16 + 16)
+#define DATESIZE            (6 + 16)
 #define FULLDATESIZE        (DATESIZE + 9)
 
 struct maybe;

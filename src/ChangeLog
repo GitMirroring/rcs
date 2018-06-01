@@ -1,3 +1,9 @@
+2018-06-01  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Arrange for ‘FULLDATESIZE’ + 1 to be 32.
+
+	* base.h (DATESIZE): Bump down year component to 6.
+
 2018-04-29  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[C int] Replace some ‘if’..‘else’ assignments w/ ‘?:’.
