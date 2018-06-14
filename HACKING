@@ -100,8 +100,10 @@ It lives in the repo but is not included in the distribution.
     ;    alloca-opt
     ;    assure
     ;    at-internal
+    ;    builtin-expect
     ;    chdir
     ;    chdir-long
+    ;    clock-time
     ;    cloexec
     ;  close
     ;  closedir
@@ -123,6 +125,7 @@ It lives in the repo but is not included in the distribution.
     ;  fcntl
     ;  fcntl-h
     ;    fd-hook
+    ;    fd-safer-flag
     ;    fdopendir
     ;    filename
     ;    filenamecat-lgpl
@@ -143,10 +146,12 @@ It lives in the repo but is not included in the distribution.
     ;    getopt-posix
     ;    getprogname
     ;    gettext-h
+    ;  gettime
     ;    gettimeofday
     ;  git-version-gen
     ;  hash-pjw
     ;    havelib
+    ;    host-cpu-c-abi
     ;    include_next
     ;  inline
     ;    intprops
@@ -155,9 +160,11 @@ It lives in the repo but is not included in the distribution.
     ;    isnanl-nolibm
     ;  largefile
     ;    limits-h
+    ;    localtime-buffer
     ;    lock
     ;    lstat
     ;    malloc-posix
+    ;    malloca
     ;    math
     ;  memchr
     ;  mempcpy
@@ -173,7 +180,7 @@ It lives in the repo but is not included in the distribution.
     ;    openat
     ;    openat-die
     ;    openat-h
-    ;  opendir
+    ;    opendir
     ;    pathmax
     ;    printf-frexp
     ;    printf-frexpl
@@ -186,7 +193,7 @@ It lives in the repo but is not included in the distribution.
     ;    rewinddir
     ;  same-inode
     ;    save-cwd
-    ;    secure_getenv
+    ;  scandir
     ;  sigaction
     ;  signal
     ;  signal-h
@@ -202,6 +209,7 @@ It lives in the repo but is not included in the distribution.
     ;  sprintf-posix
     ;  ssize_t
     ;  stat
+    ;  stat-time
     ;  stdarg
     ;  stdbool
     ;    stddef
@@ -214,6 +222,7 @@ It lives in the repo but is not included in the distribution.
     ;    strerror-override
     ;  string
     ;  strsignal
+    ;  strtok_r
     ;  sys_stat
     ;    sys_time
     ;  sys_types
@@ -222,11 +231,15 @@ It lives in the repo but is not included in the distribution.
     ;    threadlib
     ;  time
     ;  time_r
+    ;  timespec
     ;    tls
     ;  tzset
     ;  unistd
     ;  unistd-safer
     ;  unlink
+    ;    utime
+    ;    utime-h
+    ;  utimens
     ;  vararrays
     ;    vasnprintf
     ;    verify
@@ -234,7 +247,7 @@ It lives in the repo but is not included in the distribution.
     ;  waitpid
     ;    wchar
     ;  xalloc
-    ;    xalloc-die
+    ;  xalloc-die
     ;    xalloc-oversized
     ;    xconcat-filename
     ;    xsize
