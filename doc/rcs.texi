@@ -1209,7 +1209,7 @@ are set, RCS queries the host for, and uses, your login.
 @macro ineffectual {opts}
 @noindent
 These options have no effect, and are included solely for consistency
-with other comamnds (@pxref{Environment}): \opts\.
+with other commands (@pxref{Environment}): \opts\.
 @end macro
 
 @node ci

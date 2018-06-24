@@ -1,3 +1,10 @@
+2018-06-24  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[doc] Fix typo: Spell "commands" correctly.
+
+	* doc/rcs.texi (Environment): ...here.
+	Reported by Tim Chase.
+
 2018-06-01  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[build int] Use ‘AC_CONFIG_MACRO_DIR’.
