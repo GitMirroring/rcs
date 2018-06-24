@@ -2045,9 +2045,12 @@ The sets of keywords and identifiers can overlap.
 @item
 @cindex dates, file format
 Dates, which appear after the @code{date} keyword, are of the form
-@code{Y.mm.dd.hh.mm.ss}, where @code{Y} is the year, @code{mm} the month
-(01--12), @code{dd} the day (01--31), @code{hh} the hour (00--23),
-@code{mm} the minute (00--59), and @code{ss} the second (00--60).
+@code{Y.m.d.H.M.S}, where @code{Y} is the year, @code{m} the month
+(01--12), @code{d} the day (01--31), @code{H} the hour (00--23),
+@code{M} the minute (00--59), and @code{S} the second (00--60).
+(These correspond to @code{strftime} format strings, with
+the exception of @code{Y}, which depends on the particular year.)
+
 @code{Y} contains just the last two digits of the year for years from
 1900 through 1999, and all the digits of years thereafter.
 Dates use the Gregorian calendar; times use UTC.

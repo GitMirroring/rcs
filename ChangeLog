@@ -1,5 +1,12 @@
 2018-06-24  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[doc] Use ‘strftime’ format strings in date format explanation.
+
+	* doc/rcs.texi (comma-v particulars): ...here.
+	Suggested by Tim Chase.
+
+2018-06-24  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[doc] Fix typo: Spell "commands" correctly.
 
 	* doc/rcs.texi (Environment): ...here.
