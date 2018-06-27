@@ -541,7 +541,7 @@ putstring (register FILE *out, struct cbuf s, bool log)
     {
       delim = memchr (sp, SDELIM, ss);
       span = delim
-        ? delim - sp + 1U
+        ? (size_t) (delim - sp) + 1U
         : ss;
 
       awrite (sp, span, out);
