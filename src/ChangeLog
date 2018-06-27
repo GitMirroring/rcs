@@ -1,5 +1,13 @@
 2018-06-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int C] Remove ‘ALL_NONNULL’ decl from ‘fro_close’.
+
+	Oversight from 2018-04-03, "Add {ALL,ARG}_NONNULL to func decls".
+
+	* b-fro.h (fro_close): ...here.
+
+2018-06-27  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[C int] Add cast to ‘size_t’.
 
 	This avoids a GCC 4.9 warning.

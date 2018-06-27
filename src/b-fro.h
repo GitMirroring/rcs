@@ -72,7 +72,7 @@ extern struct fro *fro_open (char const *filename, char const *type,
 extern void fro_zclose (struct fro **p)
   ALL_NONNULL;
 extern void fro_close (struct fro *f)
-  ALL_NONNULL;
+  ;
 extern off_t fro_tello (struct fro *f)
   ALL_NONNULL;
 extern void fro_move (struct fro *f, off_t change)
