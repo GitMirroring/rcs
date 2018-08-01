@@ -12,6 +12,8 @@ It lives in the repo but is not included in the distribution.
 ***** (b) [[rh:1387436]] => [[repo:ef8fe24]] + [[repo:6bb3cb6]]
 ***** (r) NUL in ed script => [[repo:937c44e]]
 ***** (b) [[svbug:52288]] => [[repo:0af6e82]] through [[repo:d389280]]
+***** (d) spell "commands" correctly => [[repo:cee2e3f]]
+***** (d) use ‘strftime’-style for date explanation => [[repo:d79a7cc]]
 * entropy: [[http://hydra.nixos.org/jobset/gnu/rcs-master][hydra]] ([[http://hydra.nixos.org/project/gnu][gnu]])
 * coding standards
 *** documentation
