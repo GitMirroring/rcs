@@ -38,11 +38,11 @@ It lives in the repo but is not included in the distribution.
                :test 'equal)
     #+END_SRC
 *** man/b-* and man/*.?in
-    :ELISP:
-    (pushnew '("rcs[^/]*/man/\\(b-.+\\|.+[.][0-9]in\\)$" . nroff-mode)
-             auto-mode-alist
-             :test 'equal)
-    :END:
+    #+BEGIN_SRC emacs-lisp
+      (pushnew '("rcs[^/]*/man/\\(b-.+\\|.+[.][0-9]in\\)$" . nroff-mode)
+               auto-mode-alist
+               :test 'equal)
+    #+END_SRC
 *** bootstrap
 ***** gnulib-tool must be somewhere on PATH
 ***** do "sh autogen.sh"
@@ -89,10 +89,10 @@ It lives in the repo but is not included in the distribution.
     Unfortunately, gnulib-tool has no ‘--print-installation’ command.
     Thus, we create (informational, not distributed) file [[file:.gnulib-utility][.gnulib-utility]]
     as a side-effect of running [[file:autogen.sh][autogen.sh]].
-    :ELISP:
-    (defun org-dblock-write:insert-file (plist)
-      (insert-file-contents (plist-get plist :filename)))
-    :END:
+    #+BEGIN_SRC emacs-lisp
+      (defun org-dblock-write:insert-file (plist)
+        (insert-file-contents (plist-get plist :filename)))
+    #+END_SRC
 
 *** what (updated every so often and on release)
     #+BEGIN: insert-file :filename ".gnulib-utility"
