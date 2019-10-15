@@ -62,7 +62,7 @@ unlock (struct delta *delta)
   return false;
 }
 
-int
+static int
 valid_filename_p (const struct dirent *ent)
 /* Filter out ".", "..", and comma-v filenames.
    This func is a predicate for ‘get_cwd_filenames’, q.v.  */

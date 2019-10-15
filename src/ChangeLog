@@ -1,3 +1,11 @@
+2019-10-15  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Declare ‘valid_filename_p’ static.
+
+	Omission from 2018-04-25, "Add abstraction: get_cwd_filenames".
+
+	* rcsclean.c (valid_filename_p): ...here.
+
 2018-06-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int C] Remove ‘ALL_NONNULL’ decl from ‘fro_close’.
