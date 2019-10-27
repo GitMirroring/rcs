@@ -39,6 +39,7 @@ TESTS = \
  t010 \
  t030 \
  t050 \
+ t070 \
  t150 \
  t151 \
  t153 \
@@ -97,6 +98,8 @@ TESTS = \
  t810 \
  t900 \
  t999
+
+XFAIL_TESTS += t070
 
 EXTRA_DIST = $(TESTS) \
  common common-d common-i common-kn common-v \

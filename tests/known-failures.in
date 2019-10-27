@@ -106,6 +106,7 @@ exit 0
   t802 ; ‘ci -dYYYY-wWW-D’ => "invalid date/time format" (fixed in 5.8)
 
 * 5.8
+  t070 ; default RCS file search regression (fixed in 5.10.0)
   t301 ; ‘integrity’ syntax underspecified (fixed in 5.8.2)
   t314 ; rlog w/ various date-selection, timezone-output options
   t320 ; ‘rlog -zLT’ => uninitialized ‘struct tm’ (fixed in 5.8.1)
@@ -119,6 +120,7 @@ exit 0
   t808 ; ‘rlog -w’ defaults to user login
 
 * 5.8.1
+  t070 ; default RCS file search regression (fixed in 5.10.0)
   t301 ; ‘integrity’ syntax underspecified (fixed in 5.8.2)
   t314 ; rlog w/ various date-selection, timezone-output options
   t803 ; sym deref w/ common prefix (fixed in 5.8.2)
@@ -128,6 +130,7 @@ exit 0
   t808 ; ‘rlog -w’ defaults to user login
 
 * 5.8.2
+  t070 ; default RCS file search regression (fixed in 5.10.0)
   t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
@@ -135,6 +138,7 @@ exit 0
   t808 ; ‘rlog -w’ defaults to user login
 
 * 5.9.0
+  t070 ; default RCS file search regression (fixed in 5.10.0)
   t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
@@ -142,6 +146,7 @@ exit 0
   t808 ; ‘rlog -w’ defaults to user login
 
 * 5.9.1
+  t070 ; default RCS file search regression (fixed in 5.10.0)
   t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
@@ -149,6 +154,7 @@ exit 0
   t808 ; ‘rlog -w’ defaults to user login
 
 * 5.9.2
+  t070 ; default RCS file search regression (fixed in 5.10.0)
   t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
@@ -156,6 +162,7 @@ exit 0
   t808 ; ‘rlog -w’ defaults to user login
 
 * 5.9.3
+  t070 ; default RCS file search regression (fixed in 5.10.0)
   t314 ; rlog w/ various date-selection, timezone-output options
   ;; t805 under OSX (see "bletcherous hack" above)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
@@ -163,6 +170,7 @@ exit 0
   t808 ; ‘rlog -w’ defaults to user login
 
 * 5.9.4
+  t070 ; default RCS file search regression (fixed in 5.10.0)
   t314 ; rlog w/ various date-selection, timezone-output options
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.9.5)
   t807 ; rlog +/- summation w/ NUL in ed script
