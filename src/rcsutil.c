@@ -93,7 +93,7 @@ gnurcs_init (struct program const *program)
   top->program = program;
   BE (pe) = WOE
     ? "\\,v"
-    : ",v";
+    : ",v/";
   ISR_SCRATCH = isr_init (&BE (quiet));
   init_ephemstuff ();
   BE (maketimestuff) = ZLLOC (1, struct maketimestuff);

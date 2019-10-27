@@ -1,3 +1,12 @@
+2019-10-27  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	Fix bug: Include trailing slash in default ‘-x’ value.
+
+	Regression introduced 2010-03-03, "Reduce
+	dependency-transitivity of src/Makefile variables."
+
+	* rcsutil.c (gnurcs_init): ...here, for ‘BE (pe)’.
+
 2019-10-15  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Declare ‘valid_filename_p’ static.

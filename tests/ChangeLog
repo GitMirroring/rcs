@@ -1,5 +1,14 @@
 2019-10-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	Fix bug: Include trailing slash in default ‘-x’ value.
+
+	Regression introduced 2010-03-03, "Reduce
+	dependency-transitivity of src/Makefile variables."
+
+	* Makefile.am (XFAIL_TESTS): Remove t070.
+
+2019-10-27  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[v] Add test to check default RCS file search.
 
 	* t070: New file.
