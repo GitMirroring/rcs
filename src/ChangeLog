@@ -1,3 +1,9 @@
+2019-10-28  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Assume 2nd arg to ‘reap’ is non-NULL.
+
+	* b-feph.c (reap): Remove NULL check, early return.
+
 2019-10-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	Fix bug: Include trailing slash in default ‘-x’ value.

@@ -173,9 +173,6 @@ reap (size_t count, struct sff all[VLA_ELEMS (count)],
 {
   enum maker m;
 
-  if (!all)
-    return;
-
   for (size_t i = 0; i < count; i++)
     if (notmade != (m = all[i].disposition))
       {
