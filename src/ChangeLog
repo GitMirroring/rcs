@@ -1,5 +1,11 @@
 2019-10-28  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[int] Declare ‘die’ to be ‘exiting’.
+
+	* b-complain.c (die): ...here.
+
+2019-10-28  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Assume 2nd arg to ‘reap’ is non-NULL.
 
 	* b-feph.c (reap): Remove NULL check, early return.

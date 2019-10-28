@@ -109,6 +109,7 @@ generic_error (char const *who, char const *fmt, ...)
   COMPLAIN_PLUS_NEWLINE ();
 }
 
+exiting
 static void
 die (void)
 {
