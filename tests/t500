@@ -1,6 +1,6 @@
 # t500 --- does ‘rcs -i -kSUBST’ set the ‘expand’ keyword?
 #
-# Copyright (C) 2016-2018 Thien-Thi Nguyen
+# Copyright (C) 2016-2019 Thien-Thi Nguyen
 #
 # This program is free software: you can redistribute it and/or
 # modify it under the terms of the GNU General Public License as

@@ -1,6 +1,6 @@
 # Validate RCS behavior.
 
-# Copyright (C) 2010-2018 Thien-Thi Nguyen
+# Copyright (C) 2010-2019 Thien-Thi Nguyen
 #
 # This file is part of GNU RCS.
 #
