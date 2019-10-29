@@ -30,16 +30,17 @@ must 'cp `bundled_commav b.d/1612.cou` $w'
 muck='rcsmerge -p -kk'
 
 ##
-# * Check some invalid-input cases.
+# * Check some invalid-input cases.  We mix in ‘-z’, ‘-T’ and ‘-V’
+#   for coverage, mostly -- they are no-op here.
 ##
 
-$muck $v \
+$muck -zLT -T $v \
     && problem 'rcsmerge did not fail for missing base revision number'
 
-$muck $w $v \
+$muck -V3 $w $v \
     && problem 'rcsmerge did not fail for missing base revision number'
 
-$muck -r2 $w $v \
+$muck -V4 r2 $w $v \
     && problem 'rcsmerge did not fail for bad revision number'
 
 ##
