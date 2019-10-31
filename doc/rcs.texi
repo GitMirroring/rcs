@@ -736,6 +736,8 @@ This is the symbolic name of a revision, as assigned previously by a
 @command{ci -n} or @command{ci -N} command.
 
 @item $
+@cindex $, special revision
+@cindex special revision $
 The command computes the effective revision by examining the values of
 keyword expansions in the working file.
 @end table

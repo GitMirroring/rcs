@@ -1,3 +1,9 @@
+2019-10-31  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[doc] Index the special revision ‘$’.
+
+	* doc/rcs.texi (Revision options): ...here, w/ two @cindex entries.
+
 2018-06-24  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[doc] Use ‘strftime’ format strings in date format explanation.
