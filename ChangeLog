@@ -1,3 +1,9 @@
+2019-11-12  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[doc] Index concept of "trunk".
+
+	* doc/rcs.texi (Concepts): ...here.
+
 2019-10-31  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[doc] Index the special revision ‘$’.

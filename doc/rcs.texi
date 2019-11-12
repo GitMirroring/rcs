@@ -264,6 +264,7 @@ due to its name often ending in @file{,v} (e.g., @file{a.c,v}).
 @cindex branch number
 @cindex number, revision
 @cindex number, branch
+@cindex trunk
 A @dfn{revision number} is a branch number followed by a dot followed by
 an integer, and a @dfn{branch number} is an odd number of integers
 separated by dot.  A revision number with one dot (implying a branch
