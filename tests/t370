@@ -29,12 +29,14 @@ try ()
     yes=$3
     fv=$4
 
-    $hey echo "* $count $flag $yes $fv"
+    $hey echo "* $count $flag '$yes' $fv"
     cp -f `bundled_commav $fv` $v
     $hey set -x
 
     cmd="rlog $flag$yes"
-    must '$cmd $v 1>$rout 2>$rerr'
+    # Don't use $cmd here.  Instead, spell it out so that
+    # we can use doublequotes to enable ‘yes’ w/ embedded space.
+    must 'rlog "$flag$yes" $v 1>$rout 2>$rerr'
     silence_means_death $rout "$cmd"
     noiselessness_rules $rerr "$cmd"
     sel="`sed '/.*selected revisions: /!d;s///' $rout`"
@@ -95,6 +97,9 @@ try 1 -d 2010-04 b.d/19,v
 try 2 -d '2010-04;2012-04' b.d/19,v
 try 4 -d '2010-04<2012-04' b.d/19,v
 try 0 -d '2010-04>2012-04' b.d/19,v
+
+try 15 -d '<2010-04-18 09:39.04' b.d/1117,v
+try 16 -d '<2010-04-18 09:39.05' b.d/1117,v
 
 try 1 -d '1980<' ancient
 try 0 -d '2000<' ancient

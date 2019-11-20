@@ -1,3 +1,12 @@
+2019-11-20  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[v cov] Exercise decimal number parsing in date/time.
+
+	* t370 (try): Rework rlog(1) invocation to enable
+	parameter ‘yes’ to include spaces.
+	[top-level]: Add two test cases specifying a date/time
+	w/ a fractional minute.
+
 2019-10-29  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v cov] Invoke rcsmerge w/ no-op ‘-z’, ‘-T’ and ‘-V’.
