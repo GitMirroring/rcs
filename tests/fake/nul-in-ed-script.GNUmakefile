@@ -1,6 +1,6 @@
 # nul-in-ed-script.GNUmakefile --- make nul-in-ed-script
 
-# Copyright (C) 2016-2019 Thien-Thi Nguyen
+# Copyright (C) 2016-2020 Thien-Thi Nguyen
 #
 # This file is part of GNU RCS.
 #

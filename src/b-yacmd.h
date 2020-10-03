@@ -1,6 +1,6 @@
 /* b-yacmd.h --- yet another command
 
-   Copyright (C) 2013-2019 Thien-Thi Nguyen
+   Copyright (C) 2013-2020 Thien-Thi Nguyen
 
    This file is part of GNU RCS.
 
