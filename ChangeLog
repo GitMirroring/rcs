@@ -1,3 +1,11 @@
+2020-10-04  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[build] Replace ‘AC_PROG_CC_C99’ w/ ‘AC_PROG_CC’.
+
+	* configure.ac: ...here.
+	Suggested by autoupdate (GNU Autoconf) 2.69c.
+	(ac_cv_prog_cc_c99): Delete variable value check.
+
 2019-11-12  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[doc] Index concept of "trunk".

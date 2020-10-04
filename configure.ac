@@ -248,11 +248,8 @@ AS_IF([test x"$PIC" = x],
                       ["pic -n" "gpic -n" "pic -D" "pic"],
                       [pic])])
 
-AC_PROG_CC_C99
-# The var ‘ac_cv_prog_cc_c99’ records options required to place compiler
-# in "C99 mode".  It may be empty if that is the default compiler mode.
-AS_IF([test x"$ac_cv_prog_cc_c99" = x],[:],
-      [RCS_MUSTHAVE([ac_cv_prog_cc_c99],[a C99-capable compiler])])
+AC_PROG_CC
+
 AS_IF([test x"$EXEEXT" = x],[:],
   [AC_DEFINE_UNQUOTED([EXEEXT],["$EXEEXT"],
      [The extension (including leading dot) of executable files.])])
