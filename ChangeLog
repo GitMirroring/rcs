@@ -1,5 +1,12 @@
 2020-10-04  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	[build int] Put ‘AC_INIT’ args all on one line.
+
+	* configure.ac (AC_INIT): ...here.
+	Suggested by autoupdate (GNU Autoconf) 2.69c.
+
+2020-10-04  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[build] Replace ‘AC_PROG_CC_C99’ w/ ‘AC_PROG_CC’.
 
 	* configure.ac: ...here.
