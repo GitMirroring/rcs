@@ -176,6 +176,8 @@ exit 0
   t807 ; rlog +/- summation w/ NUL in ed script
   t808 ; ‘rlog -w’ defaults to user login
 
+* 5.10.0
+
 * end matter
 *** Local variables:
 *** mode: org

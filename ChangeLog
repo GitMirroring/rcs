@@ -1,3 +1,7 @@
+2020-10-20  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	Release: 5.10.0
+
 2020-10-04  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[build int] Put ‘AC_INIT’ args all on one line.

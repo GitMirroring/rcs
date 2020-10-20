@@ -1,3 +1,7 @@
+2020-10-20  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	Release: 5.10.0
+
 2019-10-28  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Declare ‘die’ to be ‘exiting’.

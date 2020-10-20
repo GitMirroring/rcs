@@ -1,3 +1,7 @@
+2020-10-20  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	Release: 5.10.0
+
 2019-11-20  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v cov] Exercise decimal number parsing in date/time.
