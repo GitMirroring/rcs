@@ -98,11 +98,15 @@ It lives in the repo but is not included in the distribution.
     #+BEGIN: insert-file :filename ".gnulib-utility"
     ;  _Exit
     ;    absolute-header
+    ;    access
     ;    alignof
     ;    alloca-opt
     ;    assure
     ;    at-internal
+    ;    attribute
+    ;    basename-lgpl
     ;    builtin-expect
+    ;    c99
     ;    chdir
     ;    chdir-long
     ;    clock-time
@@ -114,7 +118,6 @@ It lives in the repo but is not included in the distribution.
     ;  dirent
     ;    dirfd
     ;    dirname-lgpl
-    ;    dosname
     ;  double-slash-root
     ;    dup
     ;    dup2
@@ -147,22 +150,22 @@ It lives in the repo but is not included in the distribution.
     ;  getopt-gnu
     ;    getopt-posix
     ;    getprogname
+    ;    getrandom
     ;    gettext-h
     ;  gettime
     ;    gettimeofday
     ;  git-version-gen
     ;  hash-pjw
-    ;    havelib
-    ;    host-cpu-c-abi
     ;    include_next
     ;  inline
     ;    intprops
+    ;    inttypes-incomplete
     ;    isnand-nolibm
     ;    isnanf-nolibm
     ;    isnanl-nolibm
     ;  largefile
+    ;    libc-config
     ;    limits-h
-    ;    localtime-buffer
     ;    lock
     ;    lstat
     ;    malloc-posix
@@ -171,6 +174,8 @@ It lives in the repo but is not included in the distribution.
     ;  memchr
     ;  mempcpy
     ;    memrchr
+    ;    minmax
+    ;    mkdir
     ;  mkstemp
     ;    msvc-inval
     ;    msvc-nothrow
@@ -212,6 +217,8 @@ It lives in the repo but is not included in the distribution.
     ;  ssize_t
     ;  stat
     ;  stat-time
+    ;    std-gnu11
+    ;    stdalign
     ;  stdarg
     ;  stdbool
     ;    stddef
@@ -225,6 +232,7 @@ It lives in the repo but is not included in the distribution.
     ;  string
     ;  strsignal
     ;  strtok_r
+    ;    sys_random
     ;  sys_stat
     ;    sys_time
     ;  sys_types
@@ -248,6 +256,11 @@ It lives in the repo but is not included in the distribution.
     ;  vla
     ;  waitpid
     ;    wchar
+    ;    windows-mutex
+    ;    windows-once
+    ;    windows-recmutex
+    ;    windows-rwlock
+    ;    windows-tls
     ;  xalloc
     ;  xalloc-die
     ;    xalloc-oversized
