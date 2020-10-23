@@ -1,3 +1,14 @@
+2020-10-23  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Rewrite "conditional literal" as ‘if’ statement.
+
+	This addresses the error reported by clang in Hydra build
+	<https://hydra.nixos.org/build/128899024/log>.
+
+	* b-excwho.c (set_uid_to): Rewrite "STRING" + CONDITIONAL-OFFSET
+	construct as arg to ‘PFATAL’, as an ‘if’ statement w/ two separate
+	string literals in two separate ‘PFATAL’ calls.
+
 2020-10-20  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	Release: 5.10.0

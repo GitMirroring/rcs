@@ -123,7 +123,10 @@ set_uid_to (uid_t u)
       if (BE (already_setuid))
         return;
       BE (already_setuid) = true;
-      PFATAL ("root setuid not supported" + (u ? 5 : 0));
+      if (u)
+        PFATAL ("setuid not supported");
+      else
+        PFATAL ("root setuid not supported");
     }
 }
 #endif  /* defined HAVE_SETUID */
