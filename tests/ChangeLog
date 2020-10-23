@@ -1,3 +1,12 @@
+2020-10-23  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[v] Don't test signal handling if stdin not ok.
+
+	<https://mail.gnu.org/archive/html/bug-rcs/2020-10/msg00014.html>
+
+	* t632: If stdin is not open and connected to
+	a tty, skip the signal handling portion of the test.
+
 2020-10-20  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	Release: 5.10.0
