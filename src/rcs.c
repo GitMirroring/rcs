@@ -1026,7 +1026,7 @@ buildeltatext (struct adminstuff *dc,
         *++diffp = "--binary";
       *++diffp = "-";
       *++diffp = FLOW (result);
-      *++diffp = '\0';
+      *++diffp = NULL;
       if (DIFF_TROUBLE == runv (fileno (fcut), diffname, diffv))
         RFATAL ("diff failed");
       Ozclose (&fcut);

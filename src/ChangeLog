@@ -1,3 +1,14 @@
+2020-10-24  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Use ‘NULL’ instead of '\0'.
+
+	This addresses a warning reported by clang in Hydra build
+	<https://hydra.nixos.org/build/128950484/log>.
+
+	* co.c (buildjoin): ...here.
+	* rcs.c (buildeltatext): Likewise.
+	* rcsdiff.c (rcsdiff_main): Likewise.
+
 2020-10-23  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Rewrite "conditional literal" as ‘if’ statement.

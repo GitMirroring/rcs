@@ -331,7 +331,7 @@ buildjoin (char const *initialfile, struct jstuff *js)
     *p++ = js->zone;
   *p++ = quietarg;
   *p++ = REPO (filename);
-  *p = '\0';
+  *p = NULL;
 
   mergev[1] = find_peer_prog (js->merge);
   mergev[2] = mergev[4] = "-L";
@@ -370,7 +370,7 @@ buildjoin (char const *initialfile, struct jstuff *js)
       *p++ = initialfile;
       *p++ = rev2;
       *p++ = rev3;
-      *p = '\0';
+      *p = NULL;
       if (DIFF_TROUBLE == runv (-1, NULL, mergev))
           goto badmerge;
       i = i + 2;

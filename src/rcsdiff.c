@@ -394,7 +394,7 @@ rcsdiff_main (const char *cmd, int argc, char **argv)
         if (zonearg)
           *pp++ = zonearg;
         *pp++ = REPO (filename);
-        *pp = '\0';
+        *pp = NULL;
 
         diffp = diffpend;
         if (OPEN_O_BINARY
