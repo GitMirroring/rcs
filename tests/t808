@@ -24,8 +24,14 @@ rerr=$wd/rerr
 
 user=`whoami`
 
-test "$user" \
-    || problem 'far out, man ... whoami failed!'
+if ! test "$user" ; then
+   : 'far out, man ... whoami failed!'
+   user=jrluser
+   USER=$user
+   export USER
+   LOGNAME=$user
+   export LOGNAME
+fi
 
 must 'sed -e s/ttn/trulynobody/g \
           -e s/zurg/$user/g      \

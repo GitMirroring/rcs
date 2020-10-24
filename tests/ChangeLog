@@ -1,3 +1,10 @@
+2020-10-24  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[v] Try to handle whoami(1) returning no info.
+
+	* t808 (user): If whoami(1) returns no info, no longer error out.
+	Instead, jam a value, and set env vars ‘LOGNAME’ and ‘USER’, as well.
+
 2020-10-23  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v] Don't test signal handling if stdin not ok.
