@@ -100,6 +100,16 @@ For rlog tests, use the RCS files in fake/ and direct text manipulation
 
 Use `COMMAND` instead of $(COMMAND) for the sake of old shells.
 
+
+Editing Convenience
+-------------------
+
+Here is some Emacs Lisp that will place the tests in Shell Script mode:
+
+  (pushnew '("rcs[^/]*/tests/t[0-9][0-9][0-9]$" . shell-script-mode)
+           auto-mode-alist
+           :test 'equal)
+
 
 Copyright (C) 2010-2020 Thien-Thi Nguyen
 
