@@ -276,9 +276,9 @@ It lives in the repo but is not included in the distribution.
       (cl-loop
        with explicit = 0
        with count = 0
-       do (incf count)
+       do (cl-incf count)
        when (looking-at " +;  [^ ]")
-       do (incf explicit)
+       do (cl-incf explicit)
        do (forward-line 1)
        until (looking-at " +#")
        finally return (format "%2.0f%% (%d / %d)"
