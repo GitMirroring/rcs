@@ -1,3 +1,11 @@
+2021-04-05  Paul Eggert  <eggert@cs.ucla.edu>
+
+	[int] Don’t use SIGSTKSZ in #if
+	Problem reported by Christoph Karl in:
+	https://lists.gnu.org/r/bug-rcs/2021-04/msg00000.html
+	* b-isr.c (ISR_STACK_SIZE): Remove.
+	(isr_init): Don’t assume SIGSTKSZ is a preprocessor constant.
+
 2020-10-24  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Use ‘NULL’ instead of '\0'.
