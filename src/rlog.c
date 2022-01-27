@@ -127,8 +127,28 @@ count_a_d (long *a, long *d, struct atat *edits)
 
   for (char const *p = s.string; p < end; p++)
     {
-      bool add = ('a' == *p++);
+      bool add = ('a' == *p);
       long count;
+
+      /* Sanity check.  */
+      if (! add && 'd' != *p)
+        {
+          long adjust = 0;
+          char const *before = s.string;
+          size_t remaining = p - before;
+
+          while (remaining && (before = memchr (before, '\n', remaining)))
+            {
+              before++;
+              adjust++;
+              remaining = p - before;
+            }
+          complain ("\n");
+          fatal_syntax (adjust + edits->lno,
+                        "unexpected byte in edit script: 0x%02x",
+                        *p);
+        }
+      p++;
 
       /* Skip the line number.  */
       p = strchr (p, ' ');

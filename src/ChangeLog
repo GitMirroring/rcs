@@ -1,5 +1,16 @@
 2022-01-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	rlog: Handle unexpected byte in edit script
+
+	Reported by Ray Bellis:
+	https://mail.gnu.org/r/bug-rcs/2022-01/msg00000.html
+
+	* rlog.c (count_a_d): If the edit script stanza
+	does not start w/ the expected 'a' or 'd' dispatch,
+	display error message with diagnostic and abort.
+
+2022-01-27  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[int] Move USED_IF_HAVE_MADVISE to beginning of param decl
 
 	* b-fro.c (fro_trundling): ...here, for arg ‘sequential’.
