@@ -1,3 +1,10 @@
+2022-01-27  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[build] Drop gnulib module snippet/unused-parameter
+
+	* m4/gnulib-cache.m4 (gl_MODULES):
+	Delete ‘snippet/unused-parameter’.
+
 2020-12-26  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[build int] Don't m4-quote 2nd arg of AC_INIT.

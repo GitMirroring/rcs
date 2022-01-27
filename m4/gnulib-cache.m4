@@ -75,7 +75,6 @@
 #  signal-h \
 #  snippet/_Noreturn \
 #  snippet/arg-nonnull \
-#  snippet/unused-parameter \
 #  snprintf \
 #  sprintf-posix \
 #  ssize_t \
@@ -146,7 +145,6 @@ gl_MODULES([
   signal-h
   snippet/_Noreturn
   snippet/arg-nonnull
-  snippet/unused-parameter
   snprintf
   sprintf-posix
   ssize_t
