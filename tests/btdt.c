@@ -128,7 +128,7 @@ char const xorlf_usage[] =
   "";
 
 int
-xorlf_do_it (int argc, char *argv[VLA_ELEMS (argc)] RCS_UNUSED)
+xorlf_do_it (int argc, RCS_UNUSED char *argv[VLA_ELEMS (argc)])
 {
   int c;
 

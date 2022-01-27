@@ -1,3 +1,9 @@
+2022-01-27  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Move RCS_UNUSED to beginning of param decl
+
+	* btdt.c (xorlf_do_it): ...here, for arg ‘argv’.
+
 2020-10-24  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v] Try to handle whoami(1) returning no info.
