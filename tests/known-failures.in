@@ -97,6 +97,7 @@ exit 0
 * 5.7
   t150 ; no ‘--version’ / ‘--help’
   t300 ; trailing junk incorrectly ignored
+  t303 ; rlog w/ non-'a', non-'d' dispatch in edit script
   t311 ; cannot handle [0-9]+ for state, author
   t313 ; rlog omits trailing newline for midline description
   t314 ; rlog w/ various date-selection, timezone-output options
@@ -108,6 +109,7 @@ exit 0
 * 5.8
   t070 ; default RCS file search regression (fixed in 5.10.0)
   t301 ; ‘integrity’ syntax underspecified (fixed in 5.8.2)
+  t303 ; rlog w/ non-'a', non-'d' dispatch in edit script
   t314 ; rlog w/ various date-selection, timezone-output options
   t320 ; ‘rlog -zLT’ => uninitialized ‘struct tm’ (fixed in 5.8.1)
        ; NB: test fails reliably only for x86-64 -- YMMV!
@@ -122,6 +124,7 @@ exit 0
 * 5.8.1
   t070 ; default RCS file search regression (fixed in 5.10.0)
   t301 ; ‘integrity’ syntax underspecified (fixed in 5.8.2)
+  t303 ; rlog w/ non-'a', non-'d' dispatch in edit script
   t314 ; rlog w/ various date-selection, timezone-output options
   t803 ; sym deref w/ common prefix (fixed in 5.8.2)
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
@@ -131,6 +134,7 @@ exit 0
 
 * 5.8.2
   t070 ; default RCS file search regression (fixed in 5.10.0)
+  t303 ; rlog w/ non-'a', non-'d' dispatch in edit script
   t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.10.0)
@@ -139,6 +143,7 @@ exit 0
 
 * 5.9.0
   t070 ; default RCS file search regression (fixed in 5.10.0)
+  t303 ; rlog w/ non-'a', non-'d' dispatch in edit script
   t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.10.0)
@@ -147,6 +152,7 @@ exit 0
 
 * 5.9.1
   t070 ; default RCS file search regression (fixed in 5.10.0)
+  t303 ; rlog w/ non-'a', non-'d' dispatch in edit script
   t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.10.0)
@@ -155,6 +161,7 @@ exit 0
 
 * 5.9.2
   t070 ; default RCS file search regression (fixed in 5.10.0)
+  t303 ; rlog w/ non-'a', non-'d' dispatch in edit script
   t314 ; rlog w/ various date-selection, timezone-output options
   t804 ; revert on unchanged on a branch (fixed in 5.9.3)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.10.0)
@@ -163,6 +170,7 @@ exit 0
 
 * 5.9.3
   t070 ; default RCS file search regression (fixed in 5.10.0)
+  t303 ; rlog w/ non-'a', non-'d' dispatch in edit script
   t314 ; rlog w/ various date-selection, timezone-output options
   ;; t805 under OSX (see "bletcherous hack" above)
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.10.0)
@@ -171,12 +179,14 @@ exit 0
 
 * 5.9.4
   t070 ; default RCS file search regression (fixed in 5.10.0)
+  t303 ; rlog w/ non-'a', non-'d' dispatch in edit script
   t314 ; rlog w/ various date-selection, timezone-output options
   t806 ; invalid RCS file: missing string for desc, log, text (fixed in 5.10.0)
   t807 ; rlog +/- summation w/ NUL in ed script
   t808 ; ‘rlog -w’ defaults to user login
 
 * 5.10.0
+  t303 ; rlog w/ non-'a', non-'d' dispatch in edit script
 
 * end matter
 *** Local variables:
