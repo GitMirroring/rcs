@@ -304,7 +304,7 @@ fro_must_getbyte (int *c, struct fro *f)
 #endif
 
 void
-fro_trundling (bool sequential USED_IF_HAVE_MADVISE, struct fro *f)
+fro_trundling (USED_IF_HAVE_MADVISE bool sequential, struct fro *f)
 /* Advise the mmap machinery (if applicable) that access to ‘f’
    is sequential if ‘sequential’, otherwise normal.  */
 {
