@@ -39,6 +39,7 @@
 #  --macro-prefix=gl \
 #  --no-vc-files \
 #  _Exit \
+#  attribute \
 #  close \
 #  closedir \
 #  dirent \
@@ -109,6 +110,7 @@
 gl_LOCAL_DIR([])
 gl_MODULES([
   _Exit
+  attribute
   close
   closedir
   dirent
