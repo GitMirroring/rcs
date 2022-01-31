@@ -56,11 +56,7 @@
 
 #define RCS_UNUSED  MAYBE_UNUSED
 
-#if __GNUC__ >= 3 || (__GNUC__ == 2 && __GNUC_MINOR__ >= 7)
-#define printf_string(m, n)  __attribute__ ((__format__ (printf, m, n)))
-#else
-#define printf_string(m, n)
-#endif
+#define printf_string(m, n)  ATTRIBUTE_FORMAT ((printf, m, n))
 
 /* Keyword substitution modes.  The order must agree with ‘kwsub_pool’.  */
 enum kwsub
