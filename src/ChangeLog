@@ -1,3 +1,10 @@
+2022-01-31  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[int] Use ‘MAYBE_UNUSED’ from gnulib module ‘attribute’
+
+	* base.h: #include "attribute.h".
+	(RCS_UNUSED): ...here, instead of ‘_GL_UNUSED’.
+
 2022-01-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	rlog: Handle unexpected byte in edit script

@@ -26,6 +26,7 @@
 #include <stdio.h>
 #include <sys/types.h>
 #include <sys/stat.h>
+#include "attribute.h"
 #include "vla.h"
 
 #ifdef HAVE_LIMITS_H
@@ -53,7 +54,7 @@
 #define ARG_NONNULL(which)  _GL_ARG_NONNULL (which)
 #define ALL_NONNULL         _GL_ARG_NONNULL ()
 
-#define RCS_UNUSED  _GL_UNUSED
+#define RCS_UNUSED  MAYBE_UNUSED
 
 #if __GNUC__ >= 3 || (__GNUC__ == 2 && __GNUC_MINOR__ >= 7)
 #define printf_string(m, n)  __attribute__ ((__format__ (printf, m, n)))
