@@ -51,8 +51,8 @@
 
 /* GCC attributes  */
 
-#define ARG_NONNULL(which)  _GL_ARG_NONNULL (which)
-#define ALL_NONNULL         _GL_ARG_NONNULL ()
+#define ARG_NONNULL(which)  ATTRIBUTE_NONNULL (which)
+#define ALL_NONNULL         ATTRIBUTE_NONNULL ()
 
 #define RCS_UNUSED  MAYBE_UNUSED
 
