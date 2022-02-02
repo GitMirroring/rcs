@@ -103,10 +103,12 @@ It lives in the repo but is not included in the distribution.
     ;    alloca-opt
     ;    assure
     ;    at-internal
-    ;    attribute
+    ;  attribute
     ;    basename-lgpl
     ;    builtin-expect
     ;    c99
+    ;    calloc-gnu
+    ;    calloc-posix
     ;    chdir
     ;    chdir-long
     ;    clock-time
@@ -138,11 +140,13 @@ It lives in the repo but is not included in the distribution.
     ;    float
     ;    fpieee
     ;    fpucw
+    ;    free-posix
     ;    frexp-nolibm
     ;    frexpl-nolibm
     ;  fstat
     ;    fstatat
     ;  ftruncate
+    ;    gen-header
     ;  getcwd
     ;    getcwd-lgpl
     ;    getdtablesize
@@ -156,6 +160,8 @@ It lives in the repo but is not included in the distribution.
     ;    gettimeofday
     ;  git-version-gen
     ;  hash-pjw
+    ;    ialloc
+    ;    idx
     ;    include_next
     ;  inline
     ;    intprops
@@ -168,6 +174,7 @@ It lives in the repo but is not included in the distribution.
     ;    limits-h
     ;    lock
     ;    lstat
+    ;    malloc-gnu
     ;    malloc-posix
     ;    malloca
     ;    math
@@ -189,6 +196,7 @@ It lives in the repo but is not included in the distribution.
     ;    openat-h
     ;    opendir
     ;    pathmax
+    ;    pipe-posix
     ;    printf-frexp
     ;    printf-frexpl
     ;    printf-safe
@@ -196,7 +204,9 @@ It lives in the repo but is not included in the distribution.
     ;    raise
     ;  readdir
     ;  readlink
+    ;    realloc-gnu
     ;    realloc-posix
+    ;    reallocarray
     ;    rewinddir
     ;  same-inode
     ;    save-cwd
@@ -210,7 +220,6 @@ It lives in the repo but is not included in the distribution.
     ;  snippet/_Noreturn
     ;  snippet/arg-nonnull
     ;    snippet/c++defs
-    ;  snippet/unused-parameter
     ;    snippet/warn-on-use
     ;  snprintf
     ;  sprintf-posix
