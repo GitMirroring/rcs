@@ -1,5 +1,9 @@
 2022-02-03  Thien-Thi Nguyen  <ttn@gnu.org>
 
+	Release: 5.10.1
+
+2022-02-03  Thien-Thi Nguyen  <ttn@gnu.org>
+
 	[dist] Don't create .xz tarballs
 
 	* configure.ac (AM_INIT_AUTOMAKE): Drop option ‘dist-xz’.

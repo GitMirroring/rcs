@@ -1,3 +1,7 @@
+2022-02-03  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	Release: 5.10.1
+
 2022-01-27  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[v] Add test to check rlog handling of bad byte in edit script

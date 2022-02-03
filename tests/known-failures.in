@@ -188,6 +188,8 @@ exit 0
 * 5.10.0
   t303 ; rlog w/ non-'a', non-'d' dispatch in edit script
 
+* 5.10.1
+
 * end matter
 *** Local variables:
 *** mode: org

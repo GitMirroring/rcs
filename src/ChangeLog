@@ -1,3 +1,7 @@
+2022-02-03  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	Release: 5.10.1
+
 2022-01-31  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	[int] Use ‘ATTRIBUTE_FORMAT’ from gnulib module ‘attribute’
