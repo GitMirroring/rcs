@@ -1,3 +1,9 @@
+2022-02-16  Thien-Thi Nguyen  <ttn@gnu.org>
+
+	[build int] Delete unused shell var
+
+	* configure.ac (pretest_p): Delete.
+
 2022-02-03  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	Release: 5.10.1
