@@ -50,7 +50,7 @@ BUILT_SOURCES = $(subs:=.help) $(executables:=.help) super.help
 rcs_SOURCES = rcs.c $(subs:=.c) super.c
 
 LDADD = libparts.a -L$(top_builddir)/lib -lgnu
-LDADD += $(LIB_CLOCK_GETTIME)
+LDADD += $(CLOCK_TIME_LIB) $(GETLOGIN_LIB) $(GETRANDOM_LIB) $(LIBINTL)
 
 ## This is segregated in case we want to conditionalize, later.
 LDADD += $(LIBTHREAD)
