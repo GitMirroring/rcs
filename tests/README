@@ -111,7 +111,8 @@ Here is some Emacs Lisp that will place the tests in Shell Script mode:
            :test 'equal)
 
 
-Copyright (C) 2010-2022 Thien-Thi Nguyen
+Copyright 2024 Free Software Foundation, Inc.
+Copyright 2010-2022 Thien-Thi Nguyen
 
 Copying and distribution of this file, with or without modification,
 are permitted provided the copyright notice and this notice are preserved.

@@ -1,6 +1,7 @@
 /* b-anchor.c --- constant data and their lookup funcs
 
-   Copyright (C) 2010-2022 Thien-Thi Nguyen
+   Copyright 2024 Free Software Foundation, Inc.
+   Copyright 2010-2022 Thien-Thi Nguyen
 
    This file is part of GNU RCS.
 

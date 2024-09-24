@@ -1,7 +1,8 @@
 #!/bin/sh
 # ancient.make --- make ancient
 
-# Copyright (C) 2018-2022 Thien-Thi Nguyen
+# Copyright 2024 Free Software Foundation, Inc.
+# Copyright 2018-2022 Thien-Thi Nguyen
 #
 # This file is part of GNU RCS.
 #

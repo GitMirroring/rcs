@@ -292,7 +292,7 @@ B12:	triangle_down("1.2")
 .PE
 .\}
 .PP
-.ds EY 1990, 1991, 1992, 1993, 1994, 1995
+.ds EY 1990\(en1995
 .so b-identification
 .SH "SEE ALSO"
 .BR ci (1),

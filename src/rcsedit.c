@@ -1,8 +1,9 @@
 /* RCS stream editor
 
-   Copyright (C) 2010-2022 Thien-Thi Nguyen
-   Copyright (C) 1990, 1991, 1992, 1993, 1994, 1995 Paul Eggert
-   Copyright (C) 1982, 1988, 1989 Walter Tichy
+   Copyright 2024 Free Software Foundation, Inc.
+   Copyright 2010-2022 Thien-Thi Nguyen
+   Copyright 1990-1995 Paul Eggert
+   Copyright 1982, 1988, 1989 Walter Tichy
 
    This file is part of GNU RCS.
 

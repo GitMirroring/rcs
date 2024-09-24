@@ -1,6 +1,7 @@
 /* b-complain.c --- various ways of writing to standard error
 
-   Copyright (C) 2010-2022 Thien-Thi Nguyen
+   Copyright 2024 Free Software Foundation, Inc.
+   Copyright 2010-2022 Thien-Thi Nguyen
 
    This file is part of GNU RCS.
 

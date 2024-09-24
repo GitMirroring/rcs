@@ -1,7 +1,8 @@
 /* Return ‘time_t’ from ‘struct partime’ returned by partime.
 
-   Copyright (C) 2010-2022 Thien-Thi Nguyen
-   Copyright (C) 1993, 1994, 1995 Paul Eggert
+   Copyright 2024 Free Software Foundation, Inc.
+   Copyright 2010-2022 Thien-Thi Nguyen
+   Copyright 1993-1995 Paul Eggert
 
    This file is part of GNU RCS.
 
