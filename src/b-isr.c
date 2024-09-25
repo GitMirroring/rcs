@@ -28,7 +28,7 @@
 #include "base.h"
 #include <errno.h>
 #include <signal.h>
-#include <unistd.h>
+#include "rcs-unistd.h"
 #include <string.h>
 #ifdef HAVE_SIGINFO_H
 #include <siginfo.h>

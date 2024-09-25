@@ -32,7 +32,7 @@
 #ifdef HAVE_SYS_MMAN_H
 #include <sys/mman.h>
 #endif
-#include <unistd.h>
+#include "rcs-unistd.h"
 #include "unistd-safer.h"
 #include "b-complain.h"
 #include "b-divvy.h"

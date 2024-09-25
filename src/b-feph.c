@@ -25,7 +25,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
+#include "rcs-unistd.h"
 #include "unistd-safer.h"
 #include "b-complain.h"
 #include "b-divvy.h"

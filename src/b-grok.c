@@ -23,7 +23,7 @@
 #include <stdarg.h>
 #include <string.h>
 #include <ctype.h>
-#include <unistd.h>
+#include "rcs-unistd.h"
 #include "hash-pjw.h"
 #include "b-complain.h"
 #include "b-divvy.h"
