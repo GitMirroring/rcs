@@ -30,7 +30,7 @@
 #include <time.h>
 #include <ctype.h>
 #include <stdlib.h>
-#include "rcs-unistd.h"
+#include <unistd.h>
 #include <sys/wait.h>
 #include <fcntl.h>
 #include "b-complain.h"

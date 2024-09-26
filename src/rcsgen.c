@@ -25,7 +25,7 @@
 #include <string.h>
 #include <stdarg.h>
 #include <errno.h>
-#include "rcs-unistd.h"
+#include <unistd.h>
 #include "b-complain.h"
 #include "b-divvy.h"
 #include "b-esds.h"

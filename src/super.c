@@ -22,7 +22,7 @@
 #include "base.h"
 #include <string.h>
 #include <stdlib.h>
-#include "rcs-unistd.h"
+#include <unistd.h>
 #include "super.help"
 #include "b-divvy.h"
 #include "b-complain.h"

@@ -24,7 +24,7 @@
 #include "base.h"
 #include <stdarg.h>
 #include <errno.h>
-#include "rcs-unistd.h"
+#include <unistd.h>
 #include "unistd-safer.h"
 #include "b-complain.h"
 

@@ -24,7 +24,7 @@
 #include "base.h"
 #include <string.h>
 #include <stdlib.h>
-#include "rcs-unistd.h"
+#include <unistd.h>
 #ifdef HAVE_PWD_H
 #include <pwd.h>
 #endif

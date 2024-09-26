@@ -30,7 +30,7 @@
 #include "base.h"
 #include <string.h>
 #include <errno.h>
-#include "rcs-unistd.h"
+#include <unistd.h>
 #include <stdlib.h>
 #ifdef HAVE_UTIME_H
 #include <utime.h>

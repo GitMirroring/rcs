@@ -26,7 +26,7 @@
 #include <errno.h>
 #include <ctype.h>                      /* isdigit */
 #include <stdlib.h>
-#include "rcs-unistd.h"
+#include <unistd.h>
 #include "same-inode.h"
 #include "stat-time.h"
 #include "timespec.h"
