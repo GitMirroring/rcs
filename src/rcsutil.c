@@ -320,12 +320,6 @@ accumulate_arg_quoted (struct divvy *space, int c, register char const *s)
 
 #endif  /* !defined HAVE_WORKING_FORK */
 
-#ifndef EXEEXT
-#define EXECV  execv
-#else
-#define EXECV  execvp
-#endif
-
 int
 runv (int infd, char const *outname, char const **args)
 /* Run a command.
@@ -361,13 +355,13 @@ runv (int infd, char const *outname, char const **args)
                               O_CREAT | O_TRUNC | O_WRONLY)))
             exit_diff_trouble ("%s: %s: cannot create",
                                args[1], outname);
-        EXECV (args[1], (char **) (args + 1));
+        execvp (args[1], (char **) (args + 1));
         notfound = args[1];
 #ifdef RCS_SHELL
         if (errno == ENOEXEC)
           {
             args[0] = notfound = RCS_SHELL;
-            EXECV (args[0], (char **) args);
+            execvp (args[0], (char **) args);
           }
 #endif
 

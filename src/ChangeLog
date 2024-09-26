@@ -1,3 +1,12 @@
+2024-09-26  Paul Eggert  <eggert@cs.ucla.edu>
+
+	[maint] Stop using findprog
+	* b-peer.c: Do not include findprog.h.
+	(EXEEXT): Default to empty.
+	(find_peer_prog): Just act as though EXEEXT had been set.
+	* rcsutil.c (EXECV): Remove.
+	(runv): Just use execvp.
+
 2022-02-03  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	Release: 5.10.1

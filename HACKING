@@ -98,9 +98,10 @@ It lives in the repo but is not included in the distribution.
     #+BEGIN: insert-file :filename ".gnulib-utility"
     ;  _Exit
     ;    absolute-header
-    ;    access
+    ;    alignasof
     ;    alignof
     ;    alloca-opt
+    ;    assert-h
     ;    assure
     ;    at-internal
     ;  attribute
@@ -115,7 +116,6 @@ It lives in the repo but is not included in the distribution.
     ;    cloexec
     ;  close
     ;  closedir
-    ;    concat-filename
     ;    d-ino
     ;  dirent
     ;    dirfd
@@ -125,8 +125,10 @@ It lives in the repo but is not included in the distribution.
     ;    dup2
     ;  errno
     ;    error
+    ;    error-h
     ;  exitfail
     ;  extensions
+    ;    extensions-aix
     ;    extern-inline
     ;    fchdir
     ;  fcntl
@@ -136,7 +138,6 @@ It lives in the repo but is not included in the distribution.
     ;    fdopendir
     ;    filename
     ;    filenamecat-lgpl
-    ;  findprog
     ;    float
     ;    fpieee
     ;    fpucw
@@ -172,16 +173,17 @@ It lives in the repo but is not included in the distribution.
     ;  largefile
     ;    libc-config
     ;    limits-h
-    ;    lock
     ;    lstat
     ;    malloc-gnu
     ;    malloc-posix
     ;    malloca
     ;    math
+    ;    mbszero
     ;  memchr
     ;  mempcpy
     ;    memrchr
     ;    minmax
+    ;    mixin/printf-posix
     ;    mkdir
     ;  mkstemp
     ;    msvc-inval
@@ -190,6 +192,7 @@ It lives in the repo but is not included in the distribution.
     ;    nocrash
     ;  obstack
     ;  obstack-printf
+    ;    once
     ;  open
     ;    openat
     ;    openat-die
@@ -201,6 +204,8 @@ It lives in the repo but is not included in the distribution.
     ;    printf-frexpl
     ;    printf-safe
     ;  progname
+    ;    pthread-h
+    ;    pthread-once
     ;    raise
     ;  readdir
     ;  readlink
@@ -211,6 +216,7 @@ It lives in the repo but is not included in the distribution.
     ;  same-inode
     ;    save-cwd
     ;  scandir
+    ;    sched
     ;  sigaction
     ;  signal
     ;  signal-h
@@ -227,14 +233,13 @@ It lives in the repo but is not included in the distribution.
     ;  stat
     ;  stat-time
     ;    std-gnu11
-    ;    stdalign
     ;  stdarg
     ;  stdbool
+    ;    stdckdint
     ;    stddef
     ;  stdint
     ;  stdio
     ;  stdlib
-    ;    stpcpy
     ;    strdup-posix
     ;    strerror
     ;    strerror-override
@@ -249,6 +254,7 @@ It lives in the repo but is not included in the distribution.
     ;    tempname
     ;    threadlib
     ;  time
+    ;    time-h
     ;  time_r
     ;  timespec
     ;    tls
@@ -263,17 +269,15 @@ It lives in the repo but is not included in the distribution.
     ;    vasnprintf
     ;    verify
     ;  vla
+    ;    vsnzprintf
+    ;    vszprintf
     ;  waitpid
     ;    wchar
-    ;    windows-mutex
     ;    windows-once
-    ;    windows-recmutex
-    ;    windows-rwlock
     ;    windows-tls
     ;  xalloc
     ;  xalloc-die
     ;    xalloc-oversized
-    ;    xconcat-filename
     ;    xsize
 
     #+END:

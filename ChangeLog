@@ -1,3 +1,13 @@
+2024-09-26  Paul Eggert  <eggert@cs.ucla.edu>
+
+	[maint] Stop using findprog
+	* HACKING: Update to match current Gnulib and our changes.
+	* m4/gnulib-cache.m4: Stop using the findprog module,
+	as it drags in ‘access’, which can ‘#define access rpl_access’,
+	which messes with our use of ‘access’. Problem reported
+	by Collin Funk in:
+	https://lists.gnu.org/r/bug-rcs/2024-09/msg00002.html
+
 2022-02-03  Thien-Thi Nguyen  <ttn@gnu.org>
 
 	Release: 5.10.1

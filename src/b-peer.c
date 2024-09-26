@@ -22,7 +22,6 @@
 #include "base.h"
 #include <stdlib.h>
 #include <string.h>
-#include "findprog.h"
 #include "b-complain.h"
 #include "b-divvy.h"
 
@@ -38,37 +37,17 @@ one_beyond_last_dir_sep (const char *name)
     : NULL;
 }
 
+#ifndef EXEEXT
+# define EXEEXT
+#endif
+
 char const *
 find_peer_prog (struct symdef *prog)
 {
   if (! prog->underlying)
     {
       size_t len;
-
-#ifndef EXEEXT
-
-      /* Find the driver's invocation directory, once.  */
-      if (! BE (invdir))
-        {
-          char const *name = find_in_path (PROGRAM (invoke));
-          char const *end = one_beyond_last_dir_sep (name);
-
-          if (!end)
-            PFATAL ("cannot determine directory (in PATH) of `%s'", name);
-          BE (invdir) = intern (PLEXUS, name, end - name);
-          if (name != PROGRAM (invoke))
-            free ((void *) name);
-        }
-
-      /* Concat the invocation directory with the base name.  */
-      accf (PLEXUS, "%s%s", BE (invdir), prog->meaningful);
-
-#else  /* EXEEXT */
-
       accf (PLEXUS, "%s" EXEEXT, prog->meaningful);
-
-#endif /* EXEEXT */
-
       prog->underlying = finish_string (PLEXUS, &len);
     }
 

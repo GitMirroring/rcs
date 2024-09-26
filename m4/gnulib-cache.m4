@@ -49,7 +49,6 @@
 #  extensions \
 #  fcntl \
 #  fcntl-h \
-#  findprog \
 #  fstat \
 #  ftruncate \
 #  getcwd \
@@ -120,7 +119,6 @@ gl_MODULES([
   extensions
   fcntl
   fcntl-h
-  findprog
   fstat
   ftruncate
   getcwd
