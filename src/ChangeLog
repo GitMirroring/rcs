@@ -1,5 +1,11 @@
 2024-09-26  Paul Eggert  <eggert@cs.ucla.edu>
 
+	[maint] Stop using ‘access’
+	It’s wrong for setuid scripts, and using faccessat would
+	drag in more Gnulib code.  Simply use ‘open’ to test readability.
+	* super.c (access_file_for_read): New function.
+	(main): Use it instead of ‘access’.
+
 	[maint] Stop using findprog
 	* b-peer.c: Do not include findprog.h.
 	(EXEEXT): Default to empty.

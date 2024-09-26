@@ -20,6 +20,7 @@
 */
 
 #include "base.h"
+#include <fcntl.h>
 #include <string.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -224,6 +225,14 @@ huh (const char *what, const char *argv1)
 
 #define HUH(what)  huh (what, argv[1])
 
+static int
+access_file_for_read (char const *name)
+{
+  /* Do not use 'faccessat' as that would drag in more Gnulib modules.  */
+  int fd = open (name, O_RDONLY | OPEN_O_BINARY);
+  return fd < 0 ? fd : close (fd);
+}
+
 DECLARE_PROGRAM (super, TYAG_IMMEDIATE);
 
 int
@@ -307,7 +316,7 @@ main (int argc, char *argv[VLA_ELEMS (argc)])
          TODO: Move "usage is obsolescent" handling from rcs.c to here,
          zonk the heuristic, and be happy (maybe).  */
       else if (strchr (cmd, SLASH)
-               || ! PROB (access (cmd, R_OK)))
+               || ! PROB (access_file_for_read (cmd)))
         goto legacy;
 
       /* No luck, sorry.  */
