@@ -1,5 +1,10 @@
 2024-09-26  Paul Eggert  <eggert@cs.ucla.edu>
 
+	[maint] Don’t assume MMAP_SIGNAL != SIGBUS
+	Problem reported by Collin Funk in:
+	https://lists.gnu.org/r/bug-rcs/2024-09/msg00004.html
+	* configure.ac (MMAP_SIGNAL): Define only if nonzero.
+
 	[maint] Stop using findprog
 	* HACKING: Update to match current Gnulib and our changes.
 	* m4/gnulib-cache.m4: Stop using the findprog module,

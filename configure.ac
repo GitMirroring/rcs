@@ -476,8 +476,10 @@ AC_CACHE_CHECK([signal received if referencing nonexistent part of mmapped file]
     rcs_cv_mmap_signal=$res
 ])
 ])])
-AC_DEFINE_UNQUOTED([MMAP_SIGNAL],[${rcs_cv_mmap_signal-0}],
-  [Signal received if referencing nonexistent part of mmapped file.])
+AS_IF([test "$rcs_cv_mmap_signal" != 0],
+  [AC_DEFINE_UNQUOTED([MMAP_SIGNAL], [$rcs_cv_mmap_signal],
+     [If defined, the signal received if referencing
+      the nonexistent part of an mmapped file.])])
 
 AC_CACHE_CHECK([if `wait' can handle ignored SIGCHLD],[rcs_cv_tolerant_wait],[
 AC_RUN_IFELSE([AC_LANG_PROGRAM([[

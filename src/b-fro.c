@@ -40,6 +40,14 @@
 #include "b-fro.h"
 #include "b-isr.h"
 
+/* True if MMAP_SIGNAL is defined.  Do not use MMAP_SIGNAL's value, as
+   that would need <signal.h> to be included.  */
+#ifdef MMAP_SIGNAL
+enum { defined_MMAP_SIGNAL = true };
+#else
+enum { defined_MMAP_SIGNAL = false };
+#endif
+
 static void
 mmap_deallocate (struct fro *f)
 {
@@ -82,7 +90,7 @@ fro_open (char const *name, char const *type, struct stat *status)
   /* Determine the read method.  */
   f->rm = (unlimited
            || (status->st_size >> 10) < BE (mem_limit))
-    ? (MMAP_SIGNAL && status->st_size
+    ? (defined_MMAP_SIGNAL && status->st_size
        ? RM_MMAP
        : RM_MEM)
     : RM_STDIO;
@@ -102,7 +110,7 @@ fro_open (char const *name, char const *type, struct stat *status)
   switch (f->rm)
     {
     case RM_MMAP:
-      if (MMAP_SIGNAL)
+      if (defined_MMAP_SIGNAL)
         {
           if (s != status->st_size)
             PFATAL ("%s: too large", name);

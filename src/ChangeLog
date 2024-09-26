@@ -1,5 +1,11 @@
 2024-09-26  Paul Eggert  <eggert@cs.ucla.edu>
 
+	[maint] Don’t assume MMAP_SIGNAL != SIGBUS
+	Problem reported by Collin Funk in:
+	https://lists.gnu.org/r/bug-rcs/2024-09/msg00004.html
+	* b-fro.c (defined_MMAP_SIGNAL): New constant.
+	(fro_open): Use it instead of testing MMAP_SIGNAL’s value.
+
 	[maint] Stop using ‘access’
 	It’s wrong for setuid scripts, and using faccessat would
 	drag in more Gnulib code.  Simply use ‘open’ to test readability.
