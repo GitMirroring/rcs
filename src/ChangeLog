@@ -1,5 +1,10 @@
 2024-12-07  Paul Eggert  <eggert@cs.ucla.edu>
 
+	Pacify gcc in b-complain.c
+	* b-complain.c: Include b-complain.h, so we check spec vs code.
+	(fatal_syntax): Use %zu, not %ld, for size_t.
+	* b-complain.h (vcomplain): Add printf_string.
+
 	Pacify gcc -Wsuggest-attribute=pure in b-anchor.c
 	* base.h (looking_at, recognize_kwsub, str2expmode, recognize_keyword):
 	Use ATTRIBUTE_PURE.

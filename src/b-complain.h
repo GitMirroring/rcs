@@ -24,7 +24,8 @@
 
 extern void unbuffer_standard_error (void);
 extern void vcomplain (char const *fmt, va_list args)
-  ALL_NONNULL;
+  ALL_NONNULL
+  printf_string (1, 0);
 extern void complain (char const *fmt, ...)
   ARG_NONNULL ((1))
   printf_string (1, 2);

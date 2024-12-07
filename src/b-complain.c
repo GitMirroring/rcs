@@ -20,6 +20,7 @@
 */
 
 #include "base.h"
+#include "b-complain.h"
 #include <stdarg.h>
 #include <errno.h>
 
@@ -132,7 +133,7 @@ fatal_syntax (size_t lno, char const *fmt, ...)
 {
   complain ("%s: %s:", PROGRAM (name), REPO (filename));
   if (lno)
-    complain ("%ld:", lno);
+    complain ("%zu:", lno);
   complain (" ");
   COMPLAIN_PLUS_NEWLINE ();
   die ();
