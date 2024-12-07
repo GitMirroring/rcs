@@ -385,7 +385,7 @@ m4_pushdef([GOOD],[test ! -f conftest-A && test -f conftest-B])dnl
 m4_pushdef([HMMM],[./conftest$EXEEXT && GOOD])dnl
   ZONK
 AC_RUN_IFELSE([AC_LANG_PROGRAM([[
-#include <unistd.h>
+#include <stdio.h>
 ]],[
   return 0 > rename ("conftest-A", "conftest-B");
 ])
@@ -486,6 +486,7 @@ AC_RUN_IFELSE([AC_LANG_PROGRAM([[
 #include <sys/types.h>
 #include <errno.h>
 #include <signal.h>
+#include <stdio.h>
 #include <sys/wait.h>
 #include <unistd.h>
 ]],[
