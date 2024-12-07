@@ -514,7 +514,7 @@ enterstring (struct editstuff *es, struct atat *atat)
                   es->corr = 0;
                   return;
                 }
-              /* fall into */
+	      FALLTHROUGH;
             default:
               amidline = true;
               break;
@@ -617,7 +617,7 @@ editstring (struct editstuff *es, struct atat const *script,
                   case 1:
                     if (i == 1)
                       return;
-                    /* fall into */
+                    FALLTHROUGH;
                   case -1:
                     EDIT_SCRIPT_SHORT ();
                   }
