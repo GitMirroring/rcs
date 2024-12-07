@@ -784,7 +784,7 @@ int rcsfcmp (struct fro *xfp, struct stat const *xstatp,
   ALL_NONNULL;
 
 /* rcsfnms */
-char const *basefilename (char const *p)
+ATTRIBUTE_PURE char const *basefilename (char const *p)
   ALL_NONNULL;
 char const *rcssuffix (char const *name)
   ALL_NONNULL;
