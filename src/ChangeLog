@@ -1,5 +1,8 @@
 2024-12-07  Paul Eggert  <eggert@cs.ucla.edu>
 
+	Pacify gcc in maketime.h
+	* maketime.h (difftm): Add ATTRIBUTE_PURE.
+
 	Pacify gcc in b-peer.c
 	* b-peer.c: Include b-peer.h.
 	* b-peer.h (one_beyond_last_dir_sep): Add ATTRIBUTE_PURE.

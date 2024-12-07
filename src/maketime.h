@@ -45,7 +45,7 @@ struct maketimestuff
 struct tm *local_tm (const time_t *timep, struct tm *result)
   ALL_NONNULL;
 struct tm *time2tm (time_t unixtime, bool localzone);
-time_t difftm (struct tm const *a, struct tm const *b)
+ATTRIBUTE_PURE time_t difftm (struct tm const *a, struct tm const *b)
   ALL_NONNULL;
 time_t str2time (char const *source, time_t default_time, long default_zone)
   ALL_NONNULL;
