@@ -145,7 +145,7 @@ static const struct name_val zone_names[] = {
   {"", -1}
 };
 
-static int
+ATTRIBUTE_PURE static int
 lookup (char const *s, struct name_val const table[])
 /* Look for a prefix of ‘s’ in ‘table’,
    returning val for first matching entry.  */
@@ -212,18 +212,17 @@ parse_fixed (char const *s, int digits, int *res)
    character after the prefix, or 0 if it couldn't be parsed.  */
 {
   int n = 0;
-  char const *lim = s + digits;
 
-  while (s < lim)
+  for (int i = 0; i < digits; i++)
     {
-      unsigned d = *s++ - '0';
+      unsigned d = s[i] - '0';
 
       if (9 < d)
         return NULL;
       n = 10 * n + d;
     }
   *res = n;
-  return s;
+  return s + digits;
 }
 
 static char const *
@@ -556,7 +555,7 @@ parse_pattern_letter (char const *s, int c, struct partime *t)
           && isdigit ((unsigned char) s[1])
           && !isdigit ((unsigned char) s[2]))
         goto case_R;
-      /* fall into */
+      FALLTHROUGH;
     case 'Y':                  /* year in full [4 or more digits] */
       {
         int len = 0;

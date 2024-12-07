@@ -1,5 +1,10 @@
 2024-12-07  Paul Eggert  <eggert@cs.ucla.edu>
 
+	Pacify gcc in partime.c
+	* partime.c (lookup): Add ATTRIBUTE_PURE.
+	(parse_prefix): Use index instead of pointer, to pacify
+	-Wstrict-overflow.
+
 	Pacify gcc in maketime.h
 	* maketime.h (difftm): Add ATTRIBUTE_PURE.
 
