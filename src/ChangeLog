@@ -1,5 +1,8 @@
 2024-12-07  Paul Eggert  <eggert@cs.ucla.edu>
 
+	Pacify gcc in b-fb.c
+	* b-fb.c: Include b-fb.h.
+
 	Pacify gcc in b-excwho.c
 	* b-excwho.c: Include b-excwho.h, so we check spec vs code.
 	(PEBKAC): Define only if used.
