@@ -31,9 +31,10 @@ extern char const *getusername (bool suspicious);
 extern char const *getcaller (void);
 extern bool caller_login_p (char const *login)
   ALL_NONNULL;
-extern struct link *lock_memq (struct link *ls, bool login, void const *x)
+ATTRIBUTE_PURE extern struct link *
+  lock_memq (struct link *ls, bool login, void const *x)
   ALL_NONNULL;
-extern struct rcslock const *lock_on (struct delta const *delta)
+ATTRIBUTE_PURE extern struct rcslock const *lock_on (struct delta const *delta)
   ALL_NONNULL;
 extern void lock_drop (struct link *box, struct link *tp)
   ALL_NONNULL;

@@ -22,6 +22,7 @@
 */
 
 #include "base.h"
+#include "b-excwho.h"
 #include <string.h>
 #include <stdlib.h>
 #include <unistd.h>
@@ -40,12 +41,14 @@
 /* Programmer error: We used to conditionally define the
    func (only when ‘enable’ is defined), so it makes no sense
    to call it otherwise.  */
-#ifdef DEBUG
-#define PEBKAC(enable)  PFATAL ("%s:%d: PEBKAC (%s, %s)",       \
-                                __FILE__, __LINE__,             \
-                                __func__, #enable)
-#else
-#define PEBKAC(enable)  abort ()
+#ifndef HAVE_GETUID
+# ifdef DEBUG
+#  define PEBKAC(enable) PFATAL ("%s:%d: PEBKAC (%s, %s)",       \
+				 __FILE__, __LINE__,             \
+				 __func__, #enable)
+# else
+#  define PEBKAC(enable) abort ()
+# endif
 #endif
 
 #define cacheid(V,E)                            \
@@ -198,7 +201,7 @@ getusername (bool suspicious)
           if (getpwuid_r (ruid (), &pwbuf, buf, BUFSIZ, &pw)
               || &pwbuf != pw
               || !pw->pw_name)
-            PFATAL ("no password entry for userid %d", ruid ());
+            PFATAL ("no password entry for userid %jd", (intmax_t) ruid ());
 
           JAM (str_save (pw->pw_name));
 #endif  /* defined HAVE_GETPWUID_R */

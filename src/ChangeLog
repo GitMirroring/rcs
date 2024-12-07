@@ -1,5 +1,11 @@
 2024-12-07  Paul Eggert  <eggert@cs.ucla.edu>
 
+	Pacify gcc in b-excwho.c
+	* b-excwho.c: Include b-excwho.h, so we check spec vs code.
+	(PEBKAC): Define only if used.
+	(getusername): Don’t assume ruid yields int.
+	* b-excwho.h (lock_memq, lock_on): Add ATTRIBUTE_PURE.
+
 	Pacify gcc in b-divvy.h
 	* b-divvy.h (accf): Add printf_string.
 
