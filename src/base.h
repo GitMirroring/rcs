@@ -721,13 +721,13 @@ extern TINY_DECL (state);
 extern TINY_DECL (strict);
 extern TINY_DECL (symbols);
 extern TINY_DECL (text);
-bool looking_at (struct tinysym const *sym, char const *start)
+ATTRIBUTE_PURE bool looking_at (struct tinysym const *sym, char const *start)
   ALL_NONNULL;
-int recognize_kwsub (struct cbuf const *x)
+ATTRIBUTE_PURE int recognize_kwsub (struct cbuf const *x)
   ALL_NONNULL;
-int str2expmode (char const *s)
+ATTRIBUTE_PURE int str2expmode (char const *s)
   ALL_NONNULL;
-char const *kwsub_string (enum kwsub i);
+ATTRIBUTE_PURE char const *kwsub_string (enum kwsub i);
 bool recognize_keyword (char const *string, struct pool_found *found)
   ALL_NONNULL;
 

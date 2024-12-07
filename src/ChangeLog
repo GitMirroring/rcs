@@ -1,5 +1,9 @@
 2024-12-07  Paul Eggert  <eggert@cs.ucla.edu>
 
+	Pacify gcc -Wsuggest-attribute=pure in b-anchor.c
+	* base.h (looking_at, recognize_kwsub, str2expmode, recognize_keyword):
+	Use ATTRIBUTE_PURE.
+
 	Pacify gcc -Wimplicit-fallthrough=5
 	* ident.c (match, main): Use FALLTHROUGH.
 
