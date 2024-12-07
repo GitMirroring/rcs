@@ -1,5 +1,8 @@
 2024-12-07  Paul Eggert  <eggert@cs.ucla.edu>
 
+	Pacify gcc in b-divvy.h
+	* b-divvy.h (accf): Add printf_string.
+
 	Pacify gcc in b-complain.c
 	* b-complain.c: Include b-complain.h, so we check spec vs code.
 	(fatal_syntax): Use %zu, not %ld, for size_t.

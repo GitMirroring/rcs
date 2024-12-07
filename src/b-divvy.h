@@ -45,7 +45,8 @@ extern void brush_off (struct divvy *divvy, void *ptr)
 extern void forget (struct divvy *divvy)
   ALL_NONNULL;
 extern void accf (struct divvy *divvy, char const *fmt, ...)
-  ARG_NONNULL ((1, 2));
+  ARG_NONNULL ((1, 2))
+  printf_string (2, 3);
 extern void accumulate_nbytes (struct divvy *divvy,
                                char const *start, size_t count)
   ALL_NONNULL;
