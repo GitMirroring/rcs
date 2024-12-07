@@ -95,7 +95,7 @@ pop_context (struct grok *g)
 
 #endif
 
-exiting
+exiting printf_string (2, 3)
 static void
 ignoble (struct grok *g, char const *fmt, ...)
 {
@@ -312,9 +312,8 @@ finish_atat (struct divvy *to)
   return rv;
 }
 
-#define BITPOSMOD64(i)  (1ULL << (i % 64))
-
 #if WITH_NEEDEXP
+# define BITPOSMOD64(i)  (1ULL << (i % 64))
 
 static bool
 atat_ineedexp_many (struct atat *atat, size_t i)
@@ -328,11 +327,10 @@ atat_ineedexp_few (struct atat *atat, size_t i)
   return BITPOSMOD64 (i) & atat->needexp.direct;
 }
 
+# define SETBIT(i,word)  word |= BITPOSMOD64 (i)
+# define MANYP(atat,x)  ((8 * sizeof (atat->needexp.direct)) <= (x))
+
 #endif  /* WITH_NEEDEXP */
-
-#define SETBIT(i,word)  word |= BITPOSMOD64 (i)
-
-#define MANYP(atat,x)  ((8 * sizeof (atat->needexp.direct)) <= (x))
 
 static bool
 maybe_read_atat (struct grok *g, struct atat **res)
@@ -500,7 +498,7 @@ puthash (struct divvy *to, struct notyet *ny, struct hash *ht)
   ht->a[slot] = box.next;
 }
 
-static void *
+ATTRIBUTE_PURE static void *
 gethash (char const *revno, struct hash *ht)
 {
   size_t slot = hash (revno, ht);

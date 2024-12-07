@@ -1,5 +1,10 @@
 2024-12-07  Paul Eggert  <eggert@cs.ucla.edu>
 
+	Pacify gcc in b-grok.c
+	* b-grok.c (finish_atat): Add printf_string.
+	(BITPOSMOD64, SETBIT, MANYP): Define only if used.
+	(gethash): Add ATTRIBUTE_PURE.
+
 	Pacify gcc in b-fb.c
 	* b-fb.c: Include b-fb.h.
 
