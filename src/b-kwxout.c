@@ -53,7 +53,7 @@ afilename (bool base, FILE *out)
             aputs ("\\\\", out);
             break;
           }
-        /* fall into */
+        FALLTHROUGH;
       default:
         aputc (c, out);
         break;
@@ -340,7 +340,7 @@ expandline (struct expctx *ctx)
                     /* End of string.  */
                     goto done;
                 }
-              /* fall into */
+              FALLTHROUGH;
             default:
               aputc (c, out);
               r = 0;
