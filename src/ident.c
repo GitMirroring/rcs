@@ -55,7 +55,7 @@ match (register FILE *fp)
           *tp++ = c;
           if (tp < line + sizeof (line) - 4)
             break;
-          /* fall into */
+	  FALLTHROUGH;
         default:
            /* Anything but 0 or KDELIM or EOF.  */
           return c ? c : '\n';
@@ -83,7 +83,7 @@ match (register FILE *fp)
           *tp++ = c;
           if (tp < line + sizeof (line) - 2)
             break;
-          /* fall into */
+	  FALLTHROUGH;
         case NEWLN:
         case UNKN:
           return c ? c : '\n';
@@ -169,8 +169,7 @@ main (int argc, char *argv[VLA_ELEMS (argc)])
               gnurcs_goodbye ();
               return EXIT_SUCCESS;
             }
-          /* fall through */
-
+	  FALLTHROUGH;
         default:
           bad_option (a - 1);
           gnurcs_goodbye ();
