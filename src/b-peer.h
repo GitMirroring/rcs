@@ -21,7 +21,7 @@
 
 extern struct symdef peer_super;
 
-const char *one_beyond_last_dir_sep (const char *name)
+ATTRIBUTE_PURE const char *one_beyond_last_dir_sep (const char *name)
   ALL_NONNULL;
 char const *find_peer_prog (struct symdef *prog)
   ALL_NONNULL;

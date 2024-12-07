@@ -20,6 +20,7 @@
 */
 
 #include "base.h"
+#include "b-peer.h"
 #include <stdlib.h>
 #include <string.h>
 #include "b-complain.h"
