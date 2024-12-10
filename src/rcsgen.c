@@ -224,9 +224,7 @@ yesorno (bool default_answer, char const *question, ...)
 
   if (!BE (quiet) && ttystdin ())
     {
-      char *ans = default_answer
-        ? "yn"
-        : "ny";
+      char const *ans = default_answer ? "yn" : "ny";
 
       oflush ();
       va_start (args, question);
