@@ -63,10 +63,10 @@ fro_open (char const *name, char const *type, struct stat *status)
   FILE *stream;
   struct stat st;
   off_t s;
-  int fd = fd_safer (open (name, O_RDONLY
-                           | (OPEN_O_BINARY && strchr (type, 'b')
-                              ? OPEN_O_BINARY
-                              : 0)));
+  int open_flags = O_RDONLY;
+  if (OPEN_O_BINARY && strchr (type, 'b'))
+    open_flags |= OPEN_O_BINARY;
+  int fd = fd_safer (open (name, open_flags));
   bool unlimited = MEMORY_UNLIMITED == BE (mem_limit);
 
   if (PROB (fd))
