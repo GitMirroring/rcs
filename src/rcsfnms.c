@@ -127,23 +127,16 @@ basefilename (char const *p)
       }
 }
 
-static size_t
+static ptrdiff_t
 suffixlen (char const *x)
 /* Return the length of ‘x’, an RCS filename suffix.  */
 {
-  register char const *p;
-
-  p = x;
-  for (;;)
-    switch (*p)
+  for (ptrdiff_t i = 0; ; i++)
+    switch (x[i])
       {
       case 0:
       case SLASHes:
-        return p - x;
-
-      default:
-        ++p;
-        continue;
+        return i;
       }
 }
 
@@ -487,7 +480,7 @@ getfullRCSname (void)
     }
 }
 
-bool
+ATTRIBUTE_CONST bool
 isSLASH (int c)
 {
   if (! WOE)
