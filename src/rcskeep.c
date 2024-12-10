@@ -75,19 +75,21 @@ get0val (int c, register struct fro *fp, bool save, bool optional)
         case '\t':
           if (save)
             {
-              val = finish_string (SINGLE, &len);
+	      char *s = finish_string (SINGLE, &len);
 #ifdef KEEPTEST
-              printf ("%s: \"%s\"%s\n", __func__, val,
+	      printf ("%s: \"%s\"%s\n", __func__, s,
                       got1 ? "" : " (but that's just whitespace!)");
 #endif
-              if (!got1)
+	      if (got1)
+		val = s;
+	      else
                 {
-                  brush_off (SINGLE, val);
+		  brush_off (SINGLE, s);
                   val = NULL;
                 }
             }
           if (got1 && !val)
-            val = "non-NULL";
+	    val = (char *) "non-NULL";
           return val;
 
         case KDELIM:
@@ -97,7 +99,7 @@ get0val (int c, register struct fro *fp, bool save, bool optional)
                 brush_off (SINGLE, val);
               return NULL;
             }
-          /* fall into */
+          FALLTHROUGH;
         case '\n':
         case '\0':
           return badly_terminated (save);

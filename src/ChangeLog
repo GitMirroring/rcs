@@ -1,5 +1,10 @@
 2024-12-10  Paul Eggert  <eggert@cs.ucla.edu>
 
+	Pacify gcc in rcskeep.c
+	* rcskeep.c (get0val): Make a local a plain pointer.
+	Cast when converting a literal to char *.
+	Use FALLTHROUGH.
+
 	Pacify gcc in rcsgen.c
 	* rcsgen.c (yesorno): Make a local pointer-to-const.
 
