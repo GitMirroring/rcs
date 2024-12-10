@@ -1,5 +1,8 @@
 2024-12-10  Paul Eggert  <eggert@cs.ucla.edu>
 
+	Pacify gcc in base.h
+	* base.h (rcssuffix, cleanlogmsg): Add ATTRIBUTE_PURE.
+
 	Pacify gcc in b-fro.c
 	* b-fro.c (fro_open): Rework to pacify -Wduplicated-branches.
 

@@ -786,7 +786,7 @@ int rcsfcmp (struct fro *xfp, struct stat const *xstatp,
 /* rcsfnms */
 ATTRIBUTE_PURE char const *basefilename (char const *p)
   ALL_NONNULL;
-char const *rcssuffix (char const *name)
+ATTRIBUTE_PURE char const *rcssuffix (char const *name)
   ALL_NONNULL;
 struct fro *rcsreadopen (struct maybe *m)
   ALL_NONNULL;
@@ -801,7 +801,7 @@ char const *buildrevision (struct wlink const *deltas,
                            struct delta *target,
                            FILE *outfile, bool expandflag)
   ARG_NONNULL ((1, 2));
-struct cbuf cleanlogmsg (char const *m, size_t s)
+ATTRIBUTE_PURE struct cbuf cleanlogmsg (char const *m, size_t s)
   ALL_NONNULL;
 bool ttystdin (void);
 int getcstdin (void);
