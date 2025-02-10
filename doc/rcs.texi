@@ -194,7 +194,7 @@ setuid support.  Ideas for piece tables came from Joe Berkovitz of
 Stratus and @WFT{}.  Matt Cross of Stratus contributed test case
 ideas.  Adam Hammer of Purdue QAed.
 
-Paul Eggert wrote most of the changes for RCS 5.7.  K.@tie{}Richard
+Paul Eggert wrote most of the changes for RCS 5.7 (1995).  K.@tie{}Richard
 Pixley of Cygnus Support contributed several bug fixes.  Robert
 Lupton of Princeton and Daniel Trinkle contributed ideas for
 @samp{$Name} expansion.  Brendan Kehoe of Cygnus Support suggested
@@ -202,7 +202,8 @@ rlog's @option{-N} option.  Paul D.@tie{}Smith of Data General
 suggested improvements in option and error processing.  Adam Hammer
 of Purdue QAed.
 
-Thien-Thi Nguyen is responsible for RCS 5.8.  He modernized the code
+Thien-Thi Nguyen was responsible for RCS 5.8 through 5.10.1 (2011--2022).
+He modernized the code
 base, build system, and manual pages, fixing some bugs on the way.  He
 added standard @option{--help}, @option{--version} processing, and wrote
 the documentation you are reading (gladly taking inspiration from the
