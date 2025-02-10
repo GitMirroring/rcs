@@ -14,7 +14,7 @@
 # See the GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 . $srcdir/common
 split_std_out_err no
@@ -41,7 +41,7 @@ echo | co -l -I $w \
 # (This is skipped if GNU coreutils timeout(1) is not available.)
 ##
 
-# <https://mail.gnu.org/archive/html/bug-rcs/2020-10/msg00014.html>
+# <https://lists.gnu.org/r/bug-rcs/2020-10/msg00014.html>
 # The timeout test needs co(1) to block on input.
 # If stdin is not open and connected to a tty, skip out.
 if test -t 0 ; then

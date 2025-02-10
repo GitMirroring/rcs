@@ -18,7 +18,7 @@
    See the GNU General Public License for more details.
 
    You should have received a copy of the GNU General Public License
-   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+   along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 #include "base.h"
@@ -1481,7 +1481,7 @@ rcs_main (const char *cmd, int argc, char **argv)
            ‘scanlogtext’ from advancing the input pointer to EOF, in
            the process "marking" the intervening log messages to be
            discarded later.  The result is bogus log messages.  See
-           <http://bugs.debian.org/cgi-bin/bugreport.cgi?bug=69193>.  */
+           <https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=69193>.  */
         if (1)
           {
             if (dc.delrev.strt || dc.logs.next)

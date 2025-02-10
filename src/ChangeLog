@@ -122,7 +122,7 @@
 	rlog: Handle unexpected byte in edit script
 
 	Reported by Ray Bellis:
-	https://mail.gnu.org/r/bug-rcs/2022-01/msg00000.html
+	https://lists.gnu.org/r/bug-rcs/2022-01/msg00000.html
 
 	* rlog.c (count_a_d): If the edit script stanza
 	does not start w/ the expected 'a' or 'd' dispatch,
@@ -702,7 +702,7 @@
 
 	This does not fix all recursive calls, just enough to fix
 	likely cases, including the bug report by Haoming Chu at:
-	http://lists.gnu.org/archive/html/bug-rcs/2016-10/msg00002.html
+	https://lists.gnu.org/r/bug-rcs/2016-10/msg00002.html
 	* rlog.c (putadelta): Do not check ‘node->selector’; now the
 	caller’s responsibility.  Remove arg TRUNK; now inferred from
 	other args.  All callers changed.
@@ -725,7 +725,7 @@
 	[int] Fix stack crash and port to non-VLA
 
 	Crash reported by Michael Watters in:
-	http://lists.gnu.org/archive/html/bug-rcs/2016-10/msg00000.html
+	https://lists.gnu.org/r/bug-rcs/2016-10/msg00000.html
 	* b-fro.c: Include xalloc.h.
 	(string_from_atat): Use xnmalloc rather than a variable-length array.
 	VLAs (a) can crash if too big, and (b) are not supported by some C
@@ -901,7 +901,7 @@
 	configure-script bits to set makefile var ‘LIBTHREAD’.  RCS has no
 	concept of threads and does not specify ‘threadlib’ directly; it is a
 	dependency of other Gnulib modules.  Reported by Michael Felt:
-	<http://lists.gnu.org/archive/html/bug-rcs/2015-01/msg00004.html>.
+	<https://lists.gnu.org/r/bug-rcs/2015-01/msg00004.html>.
 
 	* Makefile.am (LDADD): Append $(LIBTHREAD), as well.
 
@@ -910,7 +910,7 @@
 	[C slog] Add abstraction: BOOLEAN
 
 	This silences a warning under AIX.  Reported by Michael Felt:
-	<http://lists.gnu.org/archive/html/bug-rcs/2015-01/msg00007.html>.
+	<https://lists.gnu.org/r/bug-rcs/2015-01/msg00007.html>.
 
 	* base.h (BOOLEAN): New macro.
 	* b-grok.c (maybe_read_atat): Use it.
@@ -2269,7 +2269,7 @@
 	Incidentally, t400, which had started--triggered by changes in
 	gnulib--to fail towards the beginning of 2011-05, now passes.
 	Probably some more investigation is indicated.  See bleating at:
-	http://lists.gnu.org/archive/html/bug-gnulib/2011-06/msg00122.html
+	https://lists.gnu.org/r/bug-gnulib/2011-06/msg00122.html
 
 	* ci.c (main): Use ‘rewind’ directly.
 	* merger.c (merge): Likewise.

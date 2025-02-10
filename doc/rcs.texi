@@ -162,7 +162,7 @@ some of the possibilities.
 @cindex projects, related
 RCS works with versions stored on a single filesystem or machine,
 edited by one person at a time.  Other version control systems, such
-as Bazaar (@url{http:///www.gnu.org/software/bazaar}), CVS,
+as Bazaar (@url{https:///www.gnu.org/software/bazaar}), CVS,
 Subversion, and Git, support distributed access in various ways.
 Which is more appropriate depends on the task at hand.
 
@@ -207,7 +207,7 @@ base, build system, and manual pages, fixing some bugs on the way.  He
 added standard @option{--help}, @option{--version} processing, and wrote
 the documentation you are reading (gladly taking inspiration from the
 paper@footnote{Source (troff) and several output formats are available
-from the @url{http://www.gnu.org/software/rcs/, RCS homepage}.} and
+from the @url{https://www.gnu.org/software/rcs/, RCS homepage}.} and
 manpages originally written by @WFT{}).
 
 @node Concepts
@@ -1444,7 +1444,7 @@ emits a warning.  This option suppresses the warning.
 In addition to the normal keyword pattern, for Subversion 1.2
 (and later) compatibility@footnote{The @dfn{fixed-length keyword syntax}
 is described in detail in
-@uref{http://svnbook.red-bean.com/en/1.5/svn-book.html#svn.advanced.props.special.keywords,
+@uref{https://svnbook.red-bean.com/en/1.5/svn-book.html#svn.advanced.props.special.keywords,
 ,Version Control with Subversion}, chapter ``Advanced Topics'', section
 ``Keyword Substitution''.},
 @rcscommand{ident} also recognizes patterns having one of the forms:
@@ -2308,7 +2308,7 @@ of @code{vc-annotate}, q.v.  ---ttn]
 @cindex reporting bugs
 
 To report bugs or suggest enhancements for GNU RCS, please
-visit its homepage (@url{http://www.gnu.org/software/rcs/})
+visit its homepage (@url{https://www.gnu.org/software/rcs/})
 to find directions on how to ``file a bug report'' online,
 or send electronic mail to @email{help-rcs@@gnu.org}.
 (If you use the web interface, you don't need to also send email,

@@ -16,7 +16,7 @@
    See the GNU General Public License for more details.
 
    You should have received a copy of the GNU General Public License
-   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+   along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 #include "base.h"
@@ -47,13 +47,13 @@ nice_getopt (int argc, char **argv, const struct option *longopts)
    "Copyright 1990-1995 Paul Eggert\n"                          \
    "Copyright 1982, 1988, 1989 Walter F. Tichy, Purdue CS\n"    \
    "License GPLv3+: GNU GPL version 3 or later"                 \
-   " <http://gnu.org/licenses/gpl.html>\n"                      \
+   " <https://gnu.org/licenses/gpl.html>\n"                      \
    "This is free software: you are free"                        \
    " to change and redistribute it.\n"                          \
    "There is NO WARRANTY, to the extent permitted by law.\n")
 
 #define AB(blurb,uri)    blurb ": <" uri ">\n"
-#define GNU(blurb,rest)  AB (blurb, "http://www.gnu.org/" rest)
+#define GNU(blurb,rest)  AB (blurb, "https://www.gnu.org/" rest)
 
 #define BUGME                                           \
   ("\n"                                                 \

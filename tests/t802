@@ -14,7 +14,7 @@
 # See the GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 . $srcdir/common
 split_std_out_err no
@@ -53,7 +53,7 @@ try 2016-w52-6 2016/12/31
 try 2017-w00-7 2017/01/01
 
 ##
-# * Misc, from http://en.wikipedia.org/wiki/ISO_week_date
+# * Misc, from https://en.wikipedia.org/wiki/ISO_week_date
 ##
 must 'rm -f $v && cp `bundled_commav empty` $v'
 

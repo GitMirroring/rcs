@@ -17,7 +17,7 @@
    See the GNU General Public License for more details.
 
    You should have received a copy of the GNU General Public License
-   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+   along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 #include "base.h"
@@ -234,7 +234,7 @@ tm2time (struct tm *tm, bool localzone, int yweek)
            or if a leap year starts on Wednesday.  */
         yweek = 52 + ((4 == nyd) || (leap && 3 == nyd));
 
-      /* Algorithm from <http://en.wikipedia.org/wiki/ISO_week_date>.  */
+      /* Algorithm from <https://en.wikipedia.org/wiki/ISO_week_date>.  */
       doy = yweek * 7 + wday - 3 - ISO_day_of_week (zy, 4);
 
       /* On overflow into the next year, readjust.  */

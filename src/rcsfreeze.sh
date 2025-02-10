@@ -17,7 +17,7 @@
 # See the GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
 ##
 # Usage: rcsfreeze [symbolic-name]
 #
@@ -46,7 +46,7 @@ version='rcsfreeze (GNU RCS) @PACKAGE_VERSION@
 Copyright 2024-2025 Free Software Foundation, Inc.
 Copyright 2010-2022 Thien-Thi Nguyen
 Copyright 1990-1995 Paul Eggert
-License GPLv3+; GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
+License GPLv3+; GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>
 This is free software: you are free to change and redistribute it.
 There is NO WARRANTY, to the extent permitted by law.
 

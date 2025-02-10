@@ -14,7 +14,7 @@
 # See the GNU General Public License for more details.
 #
 # You should have received a copy of the GNU General Public License
-# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
 . $srcdir/common
 split_std_out_err no
@@ -24,7 +24,7 @@ unset TMPDIR
 # Check that using the RM_STDIO code path doesn't truncate
 # the work file on Cygwin due to lost stdio/fd synchronization.
 # This test derives from a 5.8 regression (maybe).
-# See: <http://lists.gnu.org/archive/html/bug-rcs/2014-06/msg00000.html>.
+# See: <https://lists.gnu.org/r/bug-rcs/2014-06/msg00000.html>.
 ##
 
 ##

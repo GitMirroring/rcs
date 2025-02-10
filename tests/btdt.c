@@ -16,7 +16,7 @@
    See the GNU General Public License for more details.
 
    You should have received a copy of the GNU General Public License
-   along with this program.  If not, see <http://www.gnu.org/licenses/>.
+   along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
 #include "base.h"
@@ -218,7 +218,7 @@ main (int argc, char *argv[VLA_ELEMS (argc)])
       printf ("Copyright 2024 Free Software Foundation, Inc.\n");
       printf ("Copyright 2010-2022 Thien-Thi Nguyen\n");
       printf ("License GPLv3+; GNU GPL version 3 or later"
-              " <http://gnu.org/licenses/gpl.html>\n\n");
+              " <https://gnu.org/licenses/gpl.html>\n\n");
       argv[1] = "--help";
       /* fall through */
     }

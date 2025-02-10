@@ -28,7 +28,7 @@
 
 	[v] Don't test signal handling if stdin not ok.
 
-	<https://mail.gnu.org/archive/html/bug-rcs/2020-10/msg00014.html>
+	<https://lists.gnu.org/r/bug-rcs/2020-10/msg00014.html>
 
 	* t632: If stdin is not open and connected to
 	a tty, skip the signal handling portion of the test.
@@ -238,8 +238,8 @@
 	an incorrect result when the underlying filesystem
 	supports timestamps w/ subsecond resolution.
 	See <https://savannah.gnu.org/bugs/index.php?52288>,
-	<http://lists.gnu.org/archive/html/bug-rcs/2017-10/msg00002.html>,
-	<http://lists.gnu.org/archive/html/bug-rcs/2016-07/msg00000.html>.
+	<https://lists.gnu.org/r/bug-rcs/2017-10/msg00002.html>,
+	<https://lists.gnu.org/r/bug-rcs/2016-07/msg00000.html>.
 
 	* btdt.c: #include "stat-time.h", "timespec.h".
 	(mtimecmp_usage): New string.
@@ -459,7 +459,7 @@
 	[v slog] Jam both ‘LOGNAME’ and ‘USER’ env vars.
 
 	‘LOGNAME’ is readonly under AIX.  Reported by Michael Felt:
-	<http://lists.gnu.org/archive/html/bug-rcs/2015-01/msg00019.html>.
+	<https://lists.gnu.org/r/bug-rcs/2015-01/msg00019.html>.
 
 	* t900: ...here.  Also, discard stderr for ‘LOGNAME’ assignment.
 
@@ -511,7 +511,7 @@
 	[v slog] Fix bug: Use printf(1), not yes(1) and head(1).
 
 	This is more portable.  Reported by Christian Wagner:
-	<http://lists.gnu.org/archive/html/bug-rcs/2014-11/msg00000.html>.
+	<https://lists.gnu.org/r/bug-rcs/2014-11/msg00000.html>.
 
 	* t805 <check in 2nd revision>: ...here.
 
@@ -543,7 +543,7 @@
 	the regression manifests only under Cygwin, and the testing
 	machinery doesn't handle platform-specificity at this time.
 	Suggested by Achim Gratz, originally as "t820":
-	<http://lists.gnu.org/archive/html/bug-rcs/2014-06/msg00000.html>.
+	<https://lists.gnu.org/r/bug-rcs/2014-06/msg00000.html>.
 
 	* t805: New file.
 	* Makefile.am (TESTS): Add t805.
@@ -577,7 +577,7 @@
 	[slog] Avoid recursing on ‘main’.
 
 	Reported by Achim Gratz, to avoid infinite loop under Cygwin:
-	<http://lists.gnu.org/archive/html/bug-rcs/2014-08/msg00015.html>.
+	<https://lists.gnu.org/r/bug-rcs/2014-08/msg00015.html>.
 
 	* btdt.c (main): Switch order of --help and --version
 	handling blocks; make --version fall through to --help.
