@@ -1,6 +1,6 @@
 # Configure template for RCS
 
-# Copyright 2024 Free Software Foundation, Inc.
+# Copyright 2024-2025 Free Software Foundation, Inc.
 # Copyright 2010-2022 Thien-Thi Nguyen
 # Copyright 1995 Paul Eggert
 #

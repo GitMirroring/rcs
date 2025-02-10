@@ -52,7 +52,7 @@ Note that @option{-V@var{n}} is @emph{not} a valid option for
 @copying
 This manual is for GNU RCS (version @value{VERSION}, @value{UPDATED}).
 
-Copyright @copyright{} 2024 Free Software Foundation, Inc.
+Copyright @copyright{} 2024--2025 Free Software Foundation, Inc.
 
 Copyright @copyright{} 2010--2022 Thien-Thi Nguyen
 

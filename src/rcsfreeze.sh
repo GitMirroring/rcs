@@ -1,7 +1,7 @@
 #! /bin/sh
 # rcsfreeze - assign a symbolic revision number to a configuration of RCS files
 #
-# Copyright 2024 Free Software Foundation, Inc.
+# Copyright 2024-2025 Free Software Foundation, Inc.
 # Copyright 2010-2022 Thien-Thi Nguyen
 #
 # This file is part of GNU RCS.
@@ -43,7 +43,7 @@
 #       {RCS/}.rscfreeze.log	log messages, most recent first
 ##
 version='rcsfreeze (GNU RCS) @PACKAGE_VERSION@
-Copyright 2024 Free Software Foundation, Inc.
+Copyright 2024-2025 Free Software Foundation, Inc.
 Copyright 2010-2022 Thien-Thi Nguyen
 Copyright 1990-1995 Paul Eggert
 License GPLv3+; GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>

@@ -1,6 +1,6 @@
 /* Return ‘time_t’ from ‘struct partime’ returned by partime.
 
-   Copyright 2024 Free Software Foundation, Inc.
+   Copyright 2024-2025 Free Software Foundation, Inc.
    Copyright 2010-2022 Thien-Thi Nguyen
    Copyright 1993-1995 Paul Eggert
 

@@ -1,6 +1,6 @@
 /* b-peer.c --- finding the ‘execv’able name of a peer program
 
-   Copyright 2024 Free Software Foundation, Inc.
+   Copyright 2024-2025 Free Software Foundation, Inc.
    Copyright 2010-2022 Thien-Thi Nguyen
 
    This file is part of GNU RCS.

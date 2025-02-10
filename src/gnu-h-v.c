@@ -1,6 +1,6 @@
 /* gnu-h-v.c --- GNUish --help and --version handling
 
-   Copyright 2024 Free Software Foundation, Inc.
+   Copyright 2024-2025 Free Software Foundation, Inc.
    Copyright 2010-2022 Thien-Thi Nguyen
 
    This file is part of GNU RCS.
@@ -42,7 +42,7 @@ nice_getopt (int argc, char **argv, const struct option *longopts)
 
 #define COMMAND_VERSION                                         \
   (" (" PACKAGE_NAME ") " PACKAGE_VERSION "\n"                  \
-   "Copyright 2024 Free Software Foundation, Inc.\n"            \
+   "Copyright 2024-2025 Free Software Foundation, Inc.\n"            \
    "Copyright 2010-2022 Thien-Thi Nguyen\n"                     \
    "Copyright 1990-1995 Paul Eggert\n"                          \
    "Copyright 1982, 1988, 1989 Walter F. Tichy, Purdue CS\n"    \

@@ -1,6 +1,6 @@
 /* Merge RCS revisions.
 
-   Copyright 2024 Free Software Foundation, Inc.
+   Copyright 2024-2025 Free Software Foundation, Inc.
    Copyright 2010-2022 Thien-Thi Nguyen
    Copyright 1990-1995 Paul Eggert
    Copyright 1982, 1988, 1989 Walter Tichy
