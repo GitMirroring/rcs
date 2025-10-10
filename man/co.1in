@@ -2,6 +2,18 @@
 .so b-base
 .if n .ds - \%--
 .if t .ds - \(em
+.if !\w@\*(lq@ \{\
+.\" Recent-enough groff an.tmac does not seem to be in use,
+.\" so define the strings lq and rq.
+.	ie \n(.g \{\
+.		ds lq \(lq\"
+.		ds rq \(rq\"
+.	\}
+.	el \{\
+.		ds lq ``
+.		ds rq ''
+.	\}
+.\}
 .TH CO 1 "\*(Dt" "GNU RCS \*(Rv"
 .SH NAME
 co \- check out RCS revisions
